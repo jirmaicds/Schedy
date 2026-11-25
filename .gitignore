@@ -1,0 +1,23 @@
+# Built binaries / packaging output
+*.exe
+build/
+dist/
+*.spec.bak
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local editor/tool folders
+.kilo/
+.vscode/
+.idea/
+
+# Secrets and local env files
+.env
+.env.*
+*.local
+
+# OS files
+Thumbs.db
+Desktop.ini
