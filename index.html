@@ -1816,6 +1816,7 @@ async function verifySessionAndSync(){
   }catch(e){}
 }
 window.addEventListener('online',verifySessionAndSync);
+try{registerSW()}catch(e){}
 (async function initAuth(){
   authToken=tokenRead();
   const {url,key}=await resolveSupabaseConfig();
