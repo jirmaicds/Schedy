@@ -95,6 +95,7 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
       <div class="auth-actions"><button class="btn primary" id="authSubmit" type="submit">Unlock →</button></div>
     </form>
     <button class="auth-link" type="button" id="authReset" hidden>Use a different username</button>
+    <button class="auth-link" type="button" id="authOffline" hidden>View saved schedule offline</button>
     <p class="auth-hint">No email needed. Your PIN can contain letters (A–Z) and numbers (0–9), 4–12 characters. It is stored as a salted hash, not plain text, and can’t be recovered — save it somewhere safe.</p>
   </div>
 </div>
@@ -386,6 +387,9 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
   function snapshotPayload(){return {week:schedule,events,cats,schoolCal,settings}}
   function localSignature(){try{return JSON.stringify(snapshotPayload())}catch(e){return ''}}
   function hasLocalData(){try{const s=loadJSON('bb.sched',{});return Object.values(s||{}).some(v=>Array.isArray(v)&&v.length)||loadJSON('bb.events',[]).length>0||loadJSON('bb.schoolcal',[]).length>0}catch(e){return false}}
+  function localStampRead(){try{return localStorage.getItem('bb.updatedAt')||''}catch(e){return ''}}
+  function localStampWrite(s){try{if(s)localStorage.setItem('bb.updatedAt',s);else localStorage.removeItem('bb.updatedAt')}catch(e){}}
+  function markLocalUpdated(){cloudDirty=true;localStampWrite(new Date().toISOString())}
   function isUnauthorized(err){return /UNAUTHORIZED|invalid session/i.test(String((err&&err.message)||err||''))}
   function isNetworkError(err){return /failed to fetch|networkerror|network error|load failed|fetch|timeout|offline/i.test(String((err&&err.message)||err||''))}
   function cacheLocally(data){
@@ -395,6 +399,7 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
       localStorage.setItem('bb.events',JSON.stringify(data.events||[]));
       localStorage.setItem('bb.cats',JSON.stringify(data.cats||[]));
       localStorage.setItem('bb.schoolcal',JSON.stringify(data.schoolCal||[]));
+      localStampWrite((data&&data.updatedAt)||new Date().toISOString());
     }catch(e){}
   }
   function applyLoadedData(d){
@@ -429,7 +434,7 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
     // load must not overwrite the schedule that another device already uploaded.
     if(!cloudLoaded&&!force)return false;
     const sig=localSignature();
-    if(sig&&sig===lastLocalSignature)return false;
+    if(!force&&sig&&sig===lastLocalSignature)return false;
     const stamp=new Date().toISOString();
     const payload=Object.assign(snapshotPayload(),{updatedAt:stamp});
     cloudSaving=true;
@@ -442,7 +447,7 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
         return false;
       }
       lastCloudStamp=stamp;
-      if(localSignature()===sig){lastLocalSignature=sig;cloudDirty=false}
+      if(localSignature()===sig){lastLocalSignature=sig;cloudDirty=false;localStampWrite(stamp)}
       cloudSaveWarned=false;
       return true;
     }catch(e){console.warn('Supabase save failed:',e);return false}
@@ -472,7 +477,19 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
           if(isUnauthorized(error)){tokenWrite('');cloudReady=false;cloudLoaded=false;setTimeout(()=>authLock(),0)}
         }else{
           cloudChecked=true;cloudLoaded=true;
-          if(result&&result.hasRow&&result.data){d=result.data;lastCloudStamp=(d&&d.updatedAt)||'';applyLoadedData(d);lastLocalSignature=localSignature()}
+          if(result&&result.hasRow&&result.data){
+            d=result.data;
+            const remoteStamp=(d&&d.updatedAt)||'';
+            const localStamp=localStampRead();
+            const localIsNewer=!!(localStamp&&remoteStamp&&Date.parse(localStamp)>Date.parse(remoteStamp));
+            lastCloudStamp=remoteStamp;
+            if(localIsNewer){
+              lastLocalSignature=localSignature();
+              setTimeout(()=>cloudSave(true),0);
+            }else{
+              applyLoadedData(d);lastLocalSignature=localSignature();cacheLocally(d);
+            }
+          }
         }
       }catch(e){console.warn('Supabase load failed:',e)}
       finally{cloudLoading=false}
@@ -532,10 +549,10 @@ const mqPhone=matchMedia('(max-width: 620px)');
 let mobileDay=DAYS[(manilaNow().getDay()+6)%7];
 const onMqChange=()=>render(false);
 if(mqPhone.addEventListener)mqPhone.addEventListener('change',onMqChange);else mqPhone.addListener(onMqChange);
-function save(){try{localStorage.setItem('bb.sched',JSON.stringify(schedule));localStorage.setItem('bb.set',JSON.stringify(settings));}catch(e){}cloudDirty=true;try{if(typeof pySave==='function')pySave();}catch(e){}}
-function saveEvents(){try{localStorage.setItem('bb.events',JSON.stringify(events));}catch(e){}cloudDirty=true;try{pySave();}catch(e){}}
-function saveCats(){try{localStorage.setItem('bb.cats',JSON.stringify(cats));}catch(e){}cloudDirty=true;try{pySave();}catch(e){}}
-function saveSchoolCal(){try{localStorage.setItem('bb.schoolcal',JSON.stringify(schoolCal));}catch(e){}cloudDirty=true;try{pySave();}catch(e){}}
+function save(){try{localStorage.setItem('bb.sched',JSON.stringify(schedule));localStorage.setItem('bb.set',JSON.stringify(settings));}catch(e){}markLocalUpdated();try{if(typeof pySave==='function')pySave();}catch(e){}}
+function saveEvents(){try{localStorage.setItem('bb.events',JSON.stringify(events));}catch(e){}markLocalUpdated();try{pySave();}catch(e){}}
+function saveCats(){try{localStorage.setItem('bb.cats',JSON.stringify(cats));}catch(e){}markLocalUpdated();try{pySave();}catch(e){}}
+function saveSchoolCal(){try{localStorage.setItem('bb.schoolcal',JSON.stringify(schoolCal));}catch(e){}markLocalUpdated();try{pySave();}catch(e){}}
 const idxToday=()=>(manilaNow().getDay()+6)%7;
 const totalClasses=()=>DAYS.reduce((n,d)=>n+schedule[d].length,0);
 const displayList=d=>settings.sortTime?[...schedule[d]].sort((a,b)=>toMin(a.start)-toMin(b.start)):schedule[d].slice();
@@ -1726,13 +1743,13 @@ async function authLock(){
   const t=authToken||tokenRead();
   if(t&&supabaseClient){try{await supabaseClient.rpc('schedy_logout',{p_token:t})}catch(e){}}
   tokenWrite('');nameWrite('');
-  currentAuthUser=null;currentAuthName='';cloudReady=false;cloudLoaded=false;cloudApplying=false;cloudSaving=false;lastCloudStamp='';lastLocalSignature='';cloudSaveWarned=false;
+  currentAuthUser=null;currentAuthName='';cloudReady=false;cloudLoaded=false;cloudApplying=false;cloudSaving=false;cloudDirty=false;lastCloudStamp='';lastLocalSignature='';cloudSaveWarned=false;localStampWrite('');
   document.body.classList.add('auth-locked');
   $('#authScreen').hidden=false;$('#btnLogout').hidden=true;
   try{closeOverlays()}catch(e){}
   try{hideAlarm()}catch(e){}
   $('#authUser').value='';$('#authPin').value='';$('#authConfirm').value='';
-  authMode='login';authRenderMode();
+  authMode='login';authRenderMode();try{syncOfflineButton()}catch(e){}
   setTimeout(()=>{try{$('#authUser').focus()}catch(e){}},0);
 }
 $('#authForm').addEventListener('submit',async e=>{
@@ -1767,6 +1784,10 @@ $('#authForm').addEventListener('submit',async e=>{
   finally{authBusy=false;$('#authSubmit').disabled=false}
 });
 $('#authReset').onclick=()=>{authMode=authMode==='signup'?'login':'signup';authRenderMode();try{$('#authUser').focus()}catch(e){}};
+function syncOfflineButton(){const el=$('#authOffline');if(!el)return;el.hidden=!(navigator.onLine===false&&hasLocalData())}
+window.addEventListener('online',syncOfflineButton);window.addEventListener('offline',syncOfflineButton);
+syncOfflineButton();
+$('#authOffline').onclick=()=>authUnlock(nameRead()||'Offline',null,true);
 $('#btnLogout').onclick=authLock;
 document.addEventListener('keydown',e=>{if(!$('#authScreen').hidden&&e.key==='Escape')e.preventDefault()});
 

@@ -96,6 +96,7 @@ Direct table access is revoked from `anon`/`authenticated`. All access goes thro
 
 - After one successful online visit, a service worker (`schedy-sw.js`) caches the app shell so the page still opens with no connection.
 - The last schedule/events/settings remain in `localStorage`, so a returning signed-in device automatically unlocks in **Offline mode** and shows the saved schedule.
+- If the app is already showing the unlock screen while offline, a **View saved schedule offline** link appears when there is cached data on that device.
 - Edits made offline are kept locally. When the connection returns, the app verifies the session and uploads the offline edits; otherwise it pulls the latest cloud copy.
 - If the device was never signed in on that browser, the offline view still requires the username + PIN once when online.
 
