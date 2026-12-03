@@ -377,15 +377,17 @@ const emptySchedule=()=>Object.fromEntries(DAYS.map(d=>[d,[]]));
 const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch(e){return f}};
   let _pyLoaded=false;
   let supabaseClient=null,currentAuthUser=null,currentAuthName='',authToken='';
-  let cloudReady=false,cloudLoaded=false,cloudApplying=false,cloudLoading=false,cloudSaving=false,lastCloudStamp='',lastLocalSignature='',cloudPollTimer=null,cloudSaveWarned=false;
-  const AUTH_TOKEN_KEY='bb.auth.token.v1', AUTH_NAME_KEY='bb.auth.name.v1';
+  let cloudReady=false,cloudLoaded=false,cloudApplying=false,cloudLoading=false,cloudSaving=false,cloudDirty=false,lastCloudStamp='',lastLocalSignature='',cloudPollTimer=null,cloudSaveWarned=false;
+  const AUTH_TOKEN_KEY='bb.auth.token.v1', AUTH_NAME_KEY='bb.auth.name.v1', SUPABASE_CONFIG_KEY='bb.supabase.config.v1';
   function tokenRead(){try{return localStorage.getItem(AUTH_TOKEN_KEY)||''}catch(e){return ''}}
   function tokenWrite(t){authToken=String(t||'');try{if(authToken)localStorage.setItem(AUTH_TOKEN_KEY,authToken);else localStorage.removeItem(AUTH_TOKEN_KEY)}catch(e){}}
-  function nameRead(){try{return sessionStorage.getItem(AUTH_NAME_KEY)||''}catch(e){return ''}}
-  function nameWrite(n){currentAuthName=String(n||'');try{if(currentAuthName)sessionStorage.setItem(AUTH_NAME_KEY,currentAuthName);else sessionStorage.removeItem(AUTH_NAME_KEY)}catch(e){}}
+  function nameRead(){try{return localStorage.getItem(AUTH_NAME_KEY)||sessionStorage.getItem(AUTH_NAME_KEY)||''}catch(e){return ''}}
+  function nameWrite(n){currentAuthName=String(n||'');try{if(currentAuthName)localStorage.setItem(AUTH_NAME_KEY,currentAuthName);else localStorage.removeItem(AUTH_NAME_KEY)}catch(e){}try{if(currentAuthName)sessionStorage.setItem(AUTH_NAME_KEY,currentAuthName);else sessionStorage.removeItem(AUTH_NAME_KEY)}catch(e){}}
   function snapshotPayload(){return {week:schedule,events,cats,schoolCal,settings}}
   function localSignature(){try{return JSON.stringify(snapshotPayload())}catch(e){return ''}}
+  function hasLocalData(){try{const s=loadJSON('bb.sched',{});return Object.values(s||{}).some(v=>Array.isArray(v)&&v.length)||loadJSON('bb.events',[]).length>0||loadJSON('bb.schoolcal',[]).length>0}catch(e){return false}}
   function isUnauthorized(err){return /UNAUTHORIZED|invalid session/i.test(String((err&&err.message)||err||''))}
+  function isNetworkError(err){return /failed to fetch|networkerror|network error|load failed|fetch|timeout|offline/i.test(String((err&&err.message)||err||''))}
   function cacheLocally(data){
     try{
       localStorage.setItem('bb.sched',JSON.stringify(data.week||emptySchedule()));
@@ -407,6 +409,9 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
   function applyRemote(d,announce){
     const stamp=(d&&d.updatedAt)||'';
     if(stamp&&stamp===lastCloudStamp)return false;
+    // If this device has local edits that have not reached the cloud yet, do not
+    // clobber them with an older remote snapshot. The local save will push up.
+    if(cloudDirty&&localSignature()!==lastLocalSignature)return false;
     lastCloudStamp=stamp;
     cloudApplying=true;
     try{
@@ -417,7 +422,9 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
     return true;
   }
   async function cloudSave(force){
-    if(!cloudReady||!supabaseClient||!authToken||cloudApplying||cloudSaving||(!force&&cloudLoading))return false;
+    if(!cloudReady||!supabaseClient||!authToken||cloudApplying||cloudSaving)return false;
+    if(!force&&navigator.onLine===false)return false;
+    if(!force&&cloudLoading)return false;
     // Never push local data before the cloud copy has been read once: a failed
     // load must not overwrite the schedule that another device already uploaded.
     if(!cloudLoaded&&!force)return false;
@@ -435,15 +442,20 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
         return false;
       }
       lastCloudStamp=stamp;
-      if(localSignature()===sig)lastLocalSignature=sig;
+      if(localSignature()===sig){lastLocalSignature=sig;cloudDirty=false}
       cloudSaveWarned=false;
       return true;
     }catch(e){console.warn('Supabase save failed:',e);return false}
     finally{cloudSaving=false}
   }
+  let cloudSaveTimer=null;
+  function scheduleCloudSave(){
+    if(cloudSaveTimer)clearTimeout(cloudSaveTimer);
+    cloudSaveTimer=setTimeout(()=>{cloudSaveTimer=null;cloudSave()},1500);
+  }
   async function pySave(){
     const data=snapshotPayload();
-    await cloudSave();
+    scheduleCloudSave();
     if(/^https?:$/.test(location.protocol)){
       try{await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});return}catch(e){}
     }
@@ -475,7 +487,8 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
     if(!cloudReady||!supabaseClient||!authToken||cloudPollTimer)return;
     const poll=async()=>{
       if(document.body.classList.contains('auth-locked')){stopCloudSync();return}
-      if(cloudApplying||cloudLoading)return;
+      if(navigator.onLine===false||document.hidden)return;
+      if(cloudApplying||cloudLoading||cloudSaving)return;
       try{
         const {data:result,error}=await supabaseClient.rpc('schedy_load',{p_token:authToken});
         if(error){
@@ -486,11 +499,16 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
         if(result&&result.hasRow&&result.data)applyRemote(result.data,true);
       }catch(e){}
     };
-    cloudPollTimer=setInterval(poll,5000);
+    cloudPollTimer=setInterval(poll,10000);
+    window.addEventListener('online',cloudOnOnline);
+    document.addEventListener('visibilitychange',cloudOnVisible);
   }
+  function cloudOnOnline(){if(cloudReady&&authToken)startCloudSync();}
+  function cloudOnVisible(){if(!document.hidden&&cloudReady&&authToken)startCloudSync();}
   function stopCloudSync(){
-    if(!cloudPollTimer)return;
-    clearInterval(cloudPollTimer);cloudPollTimer=null;
+    if(cloudPollTimer){clearInterval(cloudPollTimer);cloudPollTimer=null}
+    window.removeEventListener('online',cloudOnOnline);
+    document.removeEventListener('visibilitychange',cloudOnVisible);
   }
 function manilaNow(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return new Date(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'),g('second'))}
 const isoOf=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
@@ -514,10 +532,10 @@ const mqPhone=matchMedia('(max-width: 620px)');
 let mobileDay=DAYS[(manilaNow().getDay()+6)%7];
 const onMqChange=()=>render(false);
 if(mqPhone.addEventListener)mqPhone.addEventListener('change',onMqChange);else mqPhone.addListener(onMqChange);
-function save(){try{localStorage.setItem('bb.sched',JSON.stringify(schedule));localStorage.setItem('bb.set',JSON.stringify(settings));}catch(e){}try{if(typeof pySave==='function')pySave();}catch(e){}}
-function saveEvents(){try{localStorage.setItem('bb.events',JSON.stringify(events));}catch(e){}try{pySave();}catch(e){}}
-function saveCats(){try{localStorage.setItem('bb.cats',JSON.stringify(cats));}catch(e){}try{pySave();}catch(e){}}
-function saveSchoolCal(){try{localStorage.setItem('bb.schoolcal',JSON.stringify(schoolCal));}catch(e){}try{pySave();}catch(e){}}
+function save(){try{localStorage.setItem('bb.sched',JSON.stringify(schedule));localStorage.setItem('bb.set',JSON.stringify(settings));}catch(e){}cloudDirty=true;try{if(typeof pySave==='function')pySave();}catch(e){}}
+function saveEvents(){try{localStorage.setItem('bb.events',JSON.stringify(events));}catch(e){}cloudDirty=true;try{pySave();}catch(e){}}
+function saveCats(){try{localStorage.setItem('bb.cats',JSON.stringify(cats));}catch(e){}cloudDirty=true;try{pySave();}catch(e){}}
+function saveSchoolCal(){try{localStorage.setItem('bb.schoolcal',JSON.stringify(schoolCal));}catch(e){}cloudDirty=true;try{pySave();}catch(e){}}
 const idxToday=()=>(manilaNow().getDay()+6)%7;
 const totalClasses=()=>DAYS.reduce((n,d)=>n+schedule[d].length,0);
 const displayList=d=>settings.sortTime?[...schedule[d]].sort((a,b)=>toMin(a.start)-toMin(b.start)):schedule[d].slice();
@@ -1692,15 +1710,16 @@ async function authFail(user,err){
   if(r.failures>=AUTH_MAX_FAIL){r.until=Date.now()+AUTH_COOLDOWN;r.failures=0;authWriteAttempts(key,r);authError(`Too many attempts. Try again in ${AUTH_COOLDOWN/1000} seconds.`)}
   else{authWriteAttempts(key,r);authError(`${authMessage(err)} · ${AUTH_MAX_FAIL-r.failures} attempt(s) left.`)}
 }
-function authUnlock(name,account){
+function authUnlock(name,account,offline){
   nameWrite(name);
-  if(account){currentAuthUser=account;cloudReady=true;lastCloudStamp=''}
+  if(account){currentAuthUser=account;cloudReady=!offline;lastCloudStamp=''}
   document.body.classList.remove('auth-locked');
   $('#authScreen').hidden=true;$('#btnLogout').hidden=false;
   $('#authPin').value='';$('#authConfirm').value='';authClearError();
   if(!authBooted){authBooted=true;bootApp()}
   else{(async()=>{await pyLoad();try{render(true);setTicker(true);updateNowMarks()}catch(e){}})()}
-  startCloudSync();
+  if(offline){try{toast('Offline mode — showing your saved schedule')}catch(e){}}
+  else startCloudSync();
 }
 async function authLock(){
   stopCloudSync();
@@ -1756,9 +1775,7 @@ function bootApp(){
   syncChips();setDayHeader();lastDate=manilaNow().toDateString();
   (async()=>{await pyLoad();render(true);setTicker(true);updateNowMarks();})();
   setInterval(()=>{if(!document.body.classList.contains('auth-locked'))scheduleRemindersSW()},30000);
-  try{window.addEventListener('beforeunload',function(){try{if(typeof save==='function')save();if(typeof saveEvents==='function')saveEvents();if(typeof saveCats==='function')saveCats();if(typeof saveSchoolCal==='function')saveSchoolCal();}catch(e){}});window.addEventListener('pagehide',function(){try{if(typeof save==='function')save();if(typeof saveEvents==='function')saveEvents();if(typeof saveCats==='function')saveCats();if(typeof saveSchoolCal==='function')saveSchoolCal();}catch(e){}});window.addEventListener('unload',function(){try{if(typeof save==='function')save();if(typeof saveEvents==='function')saveEvents();if(typeof saveCats==='function')saveCats();if(typeof saveSchoolCal==='function')saveSchoolCal();}catch(e){}});}catch(e){}
-  setInterval(function(){if(document.body.classList.contains('auth-locked'))return;try{if(typeof pySave==='function')pySave();}catch(e){}},2000);
-}
+  try{window.addEventListener('beforeunload',function(){try{if(typeof save==='function')save();if(typeof saveEvents==='function')saveEvents();if(typeof saveCats==='function')saveCats();if(typeof saveSchoolCal==='function')saveSchoolCal();}catch(e){}});window.addEventListener('pagehide',function(){try{if(typeof save==='function')save();if(typeof saveEvents==='function')saveEvents();if(typeof saveCats==='function')saveCats();if(typeof saveSchoolCal==='function')saveSchoolCal();}catch(e){}});window.addEventListener('unload',function(){try{if(typeof save==='function')save();if(typeof saveEvents==='function')saveEvents();if(typeof saveCats==='function')saveCats();if(typeof saveSchoolCal==='function')saveSchoolCal();}catch(e){}});}catch(e){}}
 async function resolveSupabaseConfig(){
   let url=String(window.SUPABASE_URL||'').trim(),key=String(window.SUPABASE_ANON_KEY||'').trim();
   const missing=()=>!url||!key||/YOUR|PASTE|ANON_KEY/i.test(key)||!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url);
@@ -1768,15 +1785,47 @@ async function resolveSupabaseConfig(){
       if(r.ok){const c=await r.json();url=String(c.url||url).trim();key=String(c.anonKey||c.key||c.anon_key||key).trim()}
     }catch(e){}
   }
+  if(!missing()){
+    try{localStorage.setItem(SUPABASE_CONFIG_KEY,JSON.stringify({url,key}))}catch(e){}
+  }else{
+    try{const cached=JSON.parse(localStorage.getItem(SUPABASE_CONFIG_KEY)||'null');if(cached&&cached.url&&cached.key){url=cached.url;key=cached.key}}catch(e){}
+  }
   return {url,key};
 }
+async function verifySessionAndSync(){
+  authToken=authToken||tokenRead();
+  if(!supabaseClient){
+    try{
+      const {url,key}=await resolveSupabaseConfig();
+      if(url&&key&&window.supabase&&typeof window.supabase.createClient==='function'){
+        supabaseClient=window.supabase.createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+      }
+    }catch(e){}
+  }
+  if(!supabaseClient||!authToken)return;
+  try{
+    const {data,error}=await supabaseClient.rpc('schedy_session',{p_token:authToken});
+    if(error){if(isUnauthorized(error)){tokenWrite('');authLock()}return}
+    if(!data)return;
+    currentAuthUser={id:data.id,username:data.username,displayName:data.displayName||data.username};
+    cloudReady=true;
+    if(cloudDirty){cloudLoaded=true;await cloudSave(true)}
+    else{await pyLoad()}
+    startCloudSync();
+    try{render(true);setTicker(true);updateNowMarks()}catch(e){}
+  }catch(e){}
+}
+window.addEventListener('online',verifySessionAndSync);
 (async function initAuth(){
   authToken=tokenRead();
   const {url,key}=await resolveSupabaseConfig();
+  const canGoOffline=()=>!!authToken&&hasLocalData();
   if(!url||!key||/YOUR|PASTE|ANON_KEY/i.test(key)||!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url)){
+    if(canGoOffline()){authUnlock(nameRead()||'Offline',null,true);return}
     authLock();authError('Supabase config missing. Set SUPABASE_URL and SUPABASE_ANON_KEY in Vercel, or edit supabase-config.js.');return;
   }
   if(!window.supabase||typeof window.supabase.createClient!=='function'){
+    if(canGoOffline()){authUnlock(nameRead()||'Offline',null,true);return}
     authLock();authError('Supabase library failed to load. Check your internet connection.');return;
   }
   try{
@@ -1785,10 +1834,17 @@ async function resolveSupabaseConfig(){
   if(!authToken){authLock();return}
   try{
     const {data,error}=await supabaseClient.rpc('schedy_session',{p_token:authToken});
-    if(error||!data){tokenWrite('');authLock();return}
+    if(error){
+      if(isNetworkError(error)&&hasLocalData()){authUnlock(nameRead()||'Offline',null,true);return}
+      tokenWrite('');authLock();return;
+    }
+    if(!data){tokenWrite('');authLock();return}
     const account={id:data.id,username:data.username,displayName:data.displayName||data.username};
     authUnlock(account.displayName,account);
-  }catch(e){tokenWrite('');authLock()}
+  }catch(e){
+    if((isNetworkError(e)||navigator.onLine===false)&&hasLocalData()){authUnlock(nameRead()||'Offline',null,true);return}
+    tokenWrite('');authLock()
+  }
 })();
 
 </script>

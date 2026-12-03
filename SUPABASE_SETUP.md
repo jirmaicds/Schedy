@@ -86,10 +86,18 @@ Direct table access is revoked from `anon`/`authenticated`. All access goes thro
 ## How sync works
 
 - Schedule, events, categories, school calendar, and settings are one JSON row per account in `public.schedy_data`.
-- The app loads the cloud row at login/session restore and polls `schedy_load` every 5 seconds for changes from other devices.
+- The app loads the cloud row at login/session restore and checks `schedy_load` every 10 seconds for changes from other devices. Checks pause while the tab is hidden or the device is offline.
 - Local browser storage/desktop JSON is kept as a cache. The cloud row is the source of truth once signed in.
-- The app only uploads when local data actually changes, so two devices do not overwrite each other every 2 seconds.
+- The app only uploads when local data actually changes (debounced after you stop editing), so two devices do not overwrite each other every couple of seconds.
+- If you edit while another update is arriving, the local edit wins and is uploaded instead of being replaced by the remote copy.
 - The app will not upload until it has successfully read the cloud row once. This prevents a failed load from overwriting an existing cloud schedule with an empty local copy.
+
+## Offline viewing
+
+- After one successful online visit, a service worker (`schedy-sw.js`) caches the app shell so the page still opens with no connection.
+- The last schedule/events/settings remain in `localStorage`, so a returning signed-in device automatically unlocks in **Offline mode** and shows the saved schedule.
+- Edits made offline are kept locally. When the connection returns, the app verifies the session and uploads the offline edits; otherwise it pulls the latest cloud copy.
+- If the device was never signed in on that browser, the offline view still requires the username + PIN once when online.
 
 ## Schedule not showing on another device
 
