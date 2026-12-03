@@ -735,6 +735,7 @@ async function scheduleRemindersSW(){
 function registerSW(){
   if(!('serviceWorker' in navigator))return;
   navigator.serviceWorker.register('./schedy-sw.js').then(r=>{
+    try{r.update()}catch(e){}
     if('periodicSync' in r){
       r.periodicSync.register('blockboard-reminders',{minInterval:15*60*1000}).catch(()=>{});
     }
