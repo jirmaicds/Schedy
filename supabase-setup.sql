@@ -1,5 +1,6 @@
 -- Custom username + PIN auth for Schedy (no Supabase Auth, no emails, no rate limits).
 -- Run this once in Supabase → SQL Editor. Safe to re-run.
+-- Re-running also repairs an older schedy_data table left by the previous auth version.
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -12,6 +13,22 @@ create table if not exists public.schedy_accounts (
 );
 
 -- One row per device/session. Signing in on a new device does not log out the old one.
+-- Repair a legacy schedy_sessions table (Supabase Auth versions keyed it by user_id).
+do $$
+begin
+  if to_regclass('public.schedy_sessions') is not null
+     and (
+       not exists (select 1 from information_schema.columns
+                    where table_schema='public' and table_name='schedy_sessions' and column_name='token_hash')
+       or not exists (select 1 from information_schema.columns
+                    where table_schema='public' and table_name='schedy_sessions' and column_name='account_id')
+       or not exists (select 1 from information_schema.columns
+                    where table_schema='public' and table_name='schedy_sessions' and column_name='expires_at')
+     ) then
+    execute 'drop table public.schedy_sessions cascade';
+  end if;
+end $$;
+
 create table if not exists public.schedy_sessions (
   token_hash text primary key,
   account_id uuid not null references public.schedy_accounts(id) on delete cascade,
@@ -20,6 +37,30 @@ create table if not exists public.schedy_sessions (
 );
 
 create index if not exists schedy_sessions_account_idx on public.schedy_sessions(account_id);
+
+-- ---------- repair an older schedy_data table ----------
+-- Earlier versions of Schedy used Supabase Auth and stored rows keyed by
+-- user_id. "create table if not exists" does not add the account_id column,
+-- so an old table would make schedy_save/schedy_load fail with
+--   column "account_id" does not exist.
+-- Keep a copy of the old table, then drop it so the new schema below is created.
+do $$
+begin
+  if to_regclass('public.schedy_data') is not null
+     and (
+       not exists (select 1 from information_schema.columns
+                    where table_schema='public' and table_name='schedy_data' and column_name='account_id')
+       or not exists (select 1 from information_schema.columns
+                    where table_schema='public' and table_name='schedy_data' and column_name='data')
+       or not exists (select 1 from information_schema.columns
+                    where table_schema='public' and table_name='schedy_data' and column_name='updated_at')
+     ) then
+    if to_regclass('public.schedy_data_legacy_backup') is null then
+      execute 'create table public.schedy_data_legacy_backup as table public.schedy_data';
+    end if;
+    execute 'drop table public.schedy_data cascade';
+  end if;
+end $$;
 
 create table if not exists public.schedy_data (
   account_id uuid primary key references public.schedy_accounts(id) on delete cascade,

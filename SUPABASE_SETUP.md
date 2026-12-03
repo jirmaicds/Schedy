@@ -89,6 +89,28 @@ Direct table access is revoked from `anon`/`authenticated`. All access goes thro
 - The app loads the cloud row at login/session restore and polls `schedy_load` every 5 seconds for changes from other devices.
 - Local browser storage/desktop JSON is kept as a cache. The cloud row is the source of truth once signed in.
 - The app only uploads when local data actually changes, so two devices do not overwrite each other every 2 seconds.
+- The app will not upload until it has successfully read the cloud row once. This prevents a failed load from overwriting an existing cloud schedule with an empty local copy.
+
+## Schedule not showing on another device
+
+If the schedule only appears on the device where it was uploaded, the database is probably using an old `schedy_data` table from the earlier Supabase Auth version. That old table has a `user_id` column instead of `account_id`, so saves fail with:
+
+```
+column "account_id" does not exist
+```
+
+Fix it by opening **Supabase → SQL Editor** and running `supabase-setup.sql` again. The file now detects the old table, copies it to `public.schedy_data_legacy_backup`, drops the old one, and recreates the correct schema. Then reload the app on every device and sign in again.
+
+To confirm the current table is correct, run:
+
+```sql
+select column_name, data_type
+from information_schema.columns
+where table_schema = 'public' and table_name = 'schedy_data'
+order by ordinal_position;
+```
+
+It must list `account_id`, `data`, and `updated_at`.
 
 ## Forgot PIN?
 

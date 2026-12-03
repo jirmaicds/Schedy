@@ -357,7 +357,7 @@ const emptySchedule=()=>Object.fromEntries(DAYS.map(d=>[d,[]]));
 const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch(e){return f}};
   let _pyLoaded=false;
   let supabaseClient=null,currentAuthUser=null,currentAuthName='',authToken='';
-  let cloudReady=false,cloudApplying=false,cloudLoading=false,lastCloudStamp='',lastLocalSignature='',cloudPollTimer=null;
+  let cloudReady=false,cloudLoaded=false,cloudApplying=false,cloudLoading=false,cloudSaving=false,lastCloudStamp='',lastLocalSignature='',cloudPollTimer=null,cloudSaveWarned=false;
   const AUTH_TOKEN_KEY='bb.auth.token.v1', AUTH_NAME_KEY='bb.auth.name.v1';
   function tokenRead(){try{return localStorage.getItem(AUTH_TOKEN_KEY)||''}catch(e){return ''}}
   function tokenWrite(t){authToken=String(t||'');try{if(authToken)localStorage.setItem(AUTH_TOKEN_KEY,authToken);else localStorage.removeItem(AUTH_TOKEN_KEY)}catch(e){}}
@@ -397,21 +397,29 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
     return true;
   }
   async function cloudSave(force){
-    if(!cloudReady||!supabaseClient||!authToken||cloudApplying||(!force&&cloudLoading))return false;
+    if(!cloudReady||!supabaseClient||!authToken||cloudApplying||cloudSaving||(!force&&cloudLoading))return false;
+    // Never push local data before the cloud copy has been read once: a failed
+    // load must not overwrite the schedule that another device already uploaded.
+    if(!cloudLoaded&&!force)return false;
     const sig=localSignature();
     if(sig&&sig===lastLocalSignature)return false;
     const stamp=new Date().toISOString();
     const payload=Object.assign(snapshotPayload(),{updatedAt:stamp});
+    cloudSaving=true;
     try{
       const {error}=await supabaseClient.rpc('schedy_save',{p_token:authToken,p_data:payload});
       if(error){
         if(isUnauthorized(error))setTimeout(()=>authLock(),0);
-        console.warn('Supabase save failed:',error.message);return false;
+        console.warn('Supabase save failed:',error.message);
+        if(!cloudSaveWarned){cloudSaveWarned=true;try{toast('Cloud sync failed — schedule saved only on this device. Re-run supabase-setup.sql in Supabase.')}catch(e){}}
+        return false;
       }
       lastCloudStamp=stamp;
       if(localSignature()===sig)lastLocalSignature=sig;
+      cloudSaveWarned=false;
       return true;
     }catch(e){console.warn('Supabase save failed:',e);return false}
+    finally{cloudSaving=false}
   }
   async function pySave(){
     const data=snapshotPayload();
@@ -429,10 +437,10 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
       try{
         const {data:result,error}=await supabaseClient.rpc('schedy_load',{p_token:authToken});
         if(error){
-          if(isUnauthorized(error)){tokenWrite('');cloudReady=false;setTimeout(()=>authLock(),0)}
-        }else if(result){
-          cloudChecked=true;
-          if(result.hasRow&&result.data){d=result.data;lastCloudStamp=(d&&d.updatedAt)||'';applyLoadedData(d);lastLocalSignature=localSignature()}
+          if(isUnauthorized(error)){tokenWrite('');cloudReady=false;cloudLoaded=false;setTimeout(()=>authLock(),0)}
+        }else{
+          cloudChecked=true;cloudLoaded=true;
+          if(result&&result.hasRow&&result.data){d=result.data;lastCloudStamp=(d&&d.updatedAt)||'';applyLoadedData(d);lastLocalSignature=localSignature()}
         }
       }catch(e){console.warn('Supabase load failed:',e)}
       finally{cloudLoading=false}
@@ -451,9 +459,10 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
       try{
         const {data:result,error}=await supabaseClient.rpc('schedy_load',{p_token:authToken});
         if(error){
-          if(isUnauthorized(error)){tokenWrite('');cloudReady=false;stopCloudSync();setTimeout(()=>authLock(),0)}
+          if(isUnauthorized(error)){tokenWrite('');cloudReady=false;cloudLoaded=false;stopCloudSync();setTimeout(()=>authLock(),0)}
           return;
         }
+        cloudLoaded=true;
         if(result&&result.hasRow&&result.data)applyRemote(result.data,true);
       }catch(e){}
     };
@@ -1678,7 +1687,7 @@ async function authLock(){
   const t=authToken||tokenRead();
   if(t&&supabaseClient){try{await supabaseClient.rpc('schedy_logout',{p_token:t})}catch(e){}}
   tokenWrite('');nameWrite('');
-  currentAuthUser=null;currentAuthName='';cloudReady=false;cloudApplying=false;lastCloudStamp='';lastLocalSignature='';
+  currentAuthUser=null;currentAuthName='';cloudReady=false;cloudLoaded=false;cloudApplying=false;cloudSaving=false;lastCloudStamp='';lastLocalSignature='';cloudSaveWarned=false;
   document.body.classList.add('auth-locked');
   $('#authScreen').hidden=false;$('#btnLogout').hidden=true;
   try{closeOverlays()}catch(e){}
