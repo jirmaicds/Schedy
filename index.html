@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -113,7 +113,7 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
     <button class="menu-toggle" id="btnMenu" type="button" aria-expanded="false" aria-controls="topActions" aria-label="Show actions" title="Show actions"><span></span><span></span><span></span></button>
   </div>
   <div class="today-band">
-    <div class="tb-left"><span class="kicker">Today is</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><h2 id="bigDay">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â</h2><div class="clock" id="clock">--:-- --</div><span class="next-chip idle" id="nextChip"></span></div><span class="date-line" id="dateLine"></span></div>
+    <div class="tb-left"><span class="kicker">Today is</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><h2 id="bigDay">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â</h2><div class="clock" id="clock">--:-- --</div><span class="next-chip idle" id="nextChip"></span></div><span class="date-line" id="dateLine"></span><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm amber" id="btnShowNotes" type="button">Notes / Reminders</button></div></div>
     
   </div>
 </header>
@@ -1491,6 +1491,7 @@ const btnAddClassQuick=$('#btnAddClassQuick'); if(btnAddClassQuick) btnAddClassQ
 $('#btnEvent').onclick=()=>openEventEditor(null);
 const btnAddTask=$('#btnAddTask'); if(btnAddTask) btnAddTask.onclick=()=>openEventEditor(null,'task');
 const btnAddReminder=$('#btnAddReminder'); if(btnAddReminder) btnAddReminder.onclick=()=>openEventEditor(null,'reminder');
+const btnShowNotes=$('#btnShowNotes'); if(btnShowNotes) btnShowNotes.onclick=()=>{ const n=document.getElementById('notesPanel'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'}); };
 const dz=$('#dz'),dzInput=$('#dzInput');
 dz.onclick=()=>dzInput.click();
 dzInput.onchange=()=>{if(dzInput.files[0])runOCR(dzInput.files[0]);dzInput.value=''};
