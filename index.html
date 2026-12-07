@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BlockBoard — photo → live timetable</title>
+<title>BlockBoard ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â photo ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ live timetable</title>
 <meta name="theme-color" content="#0f1b33">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 body{font-family:var(--body);color:var(--ink);min-height:100vh;background:radial-gradient(1100px 520px at 88% -8%,rgba(43,108,255,.07),transparent 60%),radial-gradient(900px 480px at -8% 108%,rgba(255,197,49,.10),transparent 60%),repeating-linear-gradient(0deg,transparent 0 23px,rgba(15,27,51,.05) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(15,27,51,.05) 23px 24px),var(--paper)}
 button{font-family:inherit;cursor:pointer}::selection{background:var(--amber);color:var(--ink)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .ticker{background:#0c1730;color:var(--amber);overflow:hidden;border-bottom:2px solid #0c1730}.ticker-track{display:inline-flex;white-space:nowrap;animation:tick var(--td,45s) linear infinite;will-change:transform}.ticker-track span{font:600 11.5px/2.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding-right:2.5rem}.ticker:hover .ticker-track{animation-play-state:paused}@keyframes tick{to{transform:translateX(-50%)}}
-.masthead{border-bottom:3px solid var(--ink)}.brand-row{position:relative;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:14px 28px}.brand{display:flex;align-items:center;gap:12px;min-height:46px}.logo{display:grid;grid-template-columns:repeat(2,11px);gap:3px;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}.brand:hover .logo{transform:rotate(90deg)}.logo i{width:11px;height:11px;border:1.5px solid var(--ink)}.logo i:nth-child(1){background:var(--amber)}.logo i:nth-child(2){background:var(--red)}.logo i:nth-child(3){background:var(--blue)}.logo i:nth-child(4){background:var(--green)}.brand h1{font:800 21px var(--disp);letter-spacing:-.02em;line-height:1}.brand .tag{font:600 9.5px var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:3px}.top-actions{display:flex;gap:9px;flex-wrap:wrap;align-self:center;margin-left:auto;margin-right:58px}.menu-toggle{position:absolute;top:14px;right:28px;width:46px;height:46px;border:2px solid var(--ink);background:#fff;border-radius:10px;box-shadow:3px 3px 0 var(--ink);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:none;transition:transform .12s,box-shadow .12s,background .15s}.menu-toggle span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}.menu-toggle:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.menu-toggle:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}.menu-toggle[aria-expanded="true"]{background:var(--amber)}
+.masthead{border-bottom:3px solid var(--ink)}.brand-row{position:relative;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:14px 28px}.brand{display:flex;align-items:center;gap:12px;min-height:46px}.logo{display:grid;grid-template-columns:repeat(2,11px);gap:3px;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}.brand:hover .logo{transform:rotate(90deg)}.logo i{width:11px;height:11px;border:1.5px solid var(--ink)}.logo i:nth-child(1){background:var(--amber)}.logo i:nth-child(2){background:var(--red)}.logo i:nth-child(3){background:var(--blue)}.logo i:nth-child(4){background:var(--green)}.brand h1{font:800 21px var(--disp);letter-spacing:-.02em;line-height:1}.brand .tag{font:600 9.5px var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:3px}.top-actions{display:flex;gap:9px;flex-wrap:wrap;align-self:center;margin-left:auto;margin-right:58px}.menu-toggle{position:absolute;top:14px;right:28px;width:46px;height:46px;border:2px solid var(--ink);background:#fff;border-radius:10px;box-shadow:3px 3px 0 var(--ink);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:none;transition:transform .12s,box-shadow .12s,background .15s}.menu-toggle span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink)}.menu-toggle:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.menu-toggle:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}.menu-toggle[aria-expanded="true"]{background:var(--amber)}
 .today-band{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 10px,transparent 10px 20px),#101d38;color:#fff;padding:26px 28px 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}.kicker{font:600 10.5px var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--amber)}#bigDay{font:800 clamp(2.4rem,7vw,4.8rem)/0.98 var(--disp);letter-spacing:-.025em;text-transform:uppercase;margin-top:6px}.date-line{display:block;margin-top:9px;font:500 12px var(--mono);letter-spacing:.06em;color:#9fb0d8}.tb-right{text-align:right}.clock{font:700 clamp(1.6rem,3.4vw,2.5rem) var(--mono);color:var(--amber);letter-spacing:.02em;font-variant-numeric:tabular-nums}.clock small{font-size:.48em;color:#ffd76a;letter-spacing:.1em;margin-left:5px}.next-chip{display:inline-block;border:1.5px solid rgba(255,197,49,.4);color:#ffd76a;padding:6px 13px;border-radius:8px;font:600 12px var(--mono);letter-spacing:.03em;max-width:460px;text-align:left}.next-chip.now{background:var(--amber);color:#0c1730;border-color:var(--amber);animation:glowPulse 2s ease-in-out infinite}.next-chip.idle{border-color:#45527a;color:#8b9ac4}@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,197,49,.5)}50%{box-shadow:0 0 0 7px rgba(255,197,49,0)}}
 .controls{position:sticky;top:0;z-index:40;background:var(--paper);display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:11px 28px;border-bottom:2px solid var(--ink)}.group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.g-label{font:700 9.5px var(--mono);letter-spacing:.26em;color:var(--muted);margin-right:2px}.tgl{border:2px solid var(--ink);background:transparent;color:var(--ink-soft);border-radius:999px;padding:6px 13px;font:700 10.5px var(--mono);letter-spacing:.1em;transition:.15s}.tgl:hover{background:#fff}.tgl.on{background:var(--ink);color:var(--amber)}.seg{border:2px solid var(--ink);border-radius:9px;overflow:hidden;display:flex}.seg button{border:none;background:#fff;padding:7px 15px;font:700 11px var(--mono);letter-spacing:.12em;color:var(--ink-soft)}.seg button.on{background:var(--amber);color:var(--ink)}.controls .seg{margin-left:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 13px var(--disp);letter-spacing:.02em;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:9px 15px;border-radius:9px;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}.btn.primary{background:var(--ink);color:#ffd75e}.btn.amber{background:var(--amber)}.btn.danger{background:var(--red);color:#fff}.btn.sm{padding:5px 11px;font-size:11.5px;box-shadow:2px 2px 0 var(--ink)}.btn.ghost{box-shadow:none;border-color:#b9bfae;background:transparent}.btn.ghost:hover{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}.btn.ghost.on{background:var(--amber);color:var(--ink);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
@@ -75,7 +75,7 @@ details{margin-top:12px;font:500 12px var(--mono)}summary{cursor:pointer;color:v
 body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,body.auth-locked main,body.auth-locked .overlay{display:none!important}
 @media (max-width:1080px){.brand-row{padding:12px 18px}.menu-toggle{top:12px;right:18px}.controls{padding:10px 18px;gap:12px}main{padding:18px 16px 80px}.board{min-width:0;grid-template-columns:unset;grid-auto-flow:column;grid-auto-columns:clamp(320px,42vw,360px);gap:12px}.board-scroll{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-left:2px;padding-right:18px}.day-col{scroll-snap-align:start}.col-body{min-height:220px}.c-actions{position:static;opacity:1;justify-content:flex-end;margin-top:8px}.c-actions button{width:30px;height:30px;font-size:13px}}
 @media (min-width:1081px){.swipe-hint{display:none}}
-@media (max-width:620px){.ticker-track span{font-size:10px;letter-spacing:.1em}.brand-row{padding:10px 14px;gap:10px}.brand h1{font-size:18px}.brand .tag{letter-spacing:.2em}.top-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-left:0;margin-right:0;align-self:stretch}.menu-toggle{top:10px;right:14px;width:42px;height:42px}.brand{min-height:42px}.top-actions .btn{padding:8px 6px;font-size:11.5px;box-shadow:2px 2px 0 var(--ink)}.top-actions #btnUpload{grid-column:1/-1;font-size:13px}.today-band{padding:18px 14px 22px;flex-direction:column;align-items:flex-start;gap:14px}.tb-right{text-align:left;width:100%}#bigDay{font-size:clamp(2rem,10.5vw,2.9rem)}.clock{font-size:1.8rem}.next-chip{max-width:100%;font-size:11px}.controls{padding:9px 12px;gap:9px 10px}.g-label{display:none}.tgl{padding:5px 10px;font-size:9.5px}.seg{margin-left:0}.seg button{padding:6px 12px}main{padding:14px 12px 70px}.day-tabs{display:flex}.board-scroll{overflow:visible;padding:0}.board{display:block;min-width:0}.col-body{min-height:180px;padding:9px}.day-add{opacity:1;width:28px;height:28px;font-size:14px}.card{padding:12px 12px 12px 16px}.c-subj{font-size:16.5px}.trow{grid-template-columns:62px 16px 1fr;gap:0 10px;padding:13px 12px}.trow .c-actions{grid-column:1/-1;position:static;opacity:1;display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.trow .c-actions button{width:50px;height:40px;font-size:14px}.trow::before{left:78px}.t-time{font-size:12.5px}.t-time small{font-size:9.5px}.t-node{width:16px}.t-node i{width:12px;height:12px;margin-top:2px}.t-body h3{font-size:16.5px}.cal-cell{min-height:48px}.cal-dot{width:6px;height:6px}.hero-empty{grid-template-columns:1fr;gap:22px;padding:24px 2px}.steps li{font-size:13.5px}.he-drop{min-height:210px}.he-cta .btn{flex:1 1 100%}.modal{padding:16px 14px;border-radius:12px;max-height:94vh}#ocrPreview{max-height:34vh}.rv-row{grid-template-columns:1fr 1fr;grid-template-areas:"cb day" "start end" "subj subj" "inst inst" "code room"}.rv-check{align-self:center}.rv-list{max-height:44vh}.rv-foot{flex-direction:column;align-items:stretch}.rv-foot .btn{width:100%}.ed-grid{grid-template-columns:1fr}.span2{grid-column:auto}.ed-foot{flex-direction:column}.ed-foot > div{display:flex;gap:9px;width:100%}.ed-foot .btn{flex:1}.ck-item{padding:9px 78px 9px 30px}.alarm-card{padding:28px 18px}.alarm-card h2{font-size:22px}.toast{font-size:11.5px;bottom:14px}.sc-row-top input[type=date]{flex:1 1 0;min-width:0;width:auto}.exc-add-row{grid-template-columns:1fr 1fr}.ev-acts button{width:50px;height:40px;font-size:14px}.ck-acts button{width:34px;height:34px;font-size:13px}.cat-row button{width:34px;height:34px;font-size:13px}.exc-item button{width:34px;height:34px;font-size:13px}.sc-row-top button{width:36px;height:36px;font-size:13px}.c-actions,.ev-acts{gap:6px}}
+@media (max-width:620px){.ticker-track span{font-size:10px;letter-spacing:.1em}.brand-row{padding:10px 14px;gap:10px}.brand h1{font-size:18px}.brand .tag{letter-spacing:.2em}.top-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-left:0;margin-right:0;align-self:stretch}.menu-toggle{top:10px;right:14px;width:42px;height:42px}.brand{min-height:42px}.top-actions .btn{padding:8px 6px;font-size:11.5px;box-shadow:2px 2px 0 var(--ink)}.today-band{padding:18px 14px 22px;flex-direction:column;align-items:flex-start;gap:14px}.tb-right{text-align:left;width:100%}#bigDay{font-size:clamp(2rem,10.5vw,2.9rem)}.clock{font-size:1.8rem}.next-chip{max-width:100%;font-size:11px}.controls{padding:9px 12px;gap:9px 10px}.g-label{display:none}.tgl{padding:5px 10px;font-size:9.5px}.seg{margin-left:0}.seg button{padding:6px 12px}main{padding:14px 12px 70px}.section-actions{margin:2px 0 12px}.section-title h2{font-size:22px}.section-btns{width:100%}.section-btns .btn{flex:1}.day-tabs{display:flex}.board-scroll{overflow:visible;padding:0}.board{display:block;min-width:0}.col-body{min-height:180px;padding:9px}.day-add{opacity:1;width:28px;height:28px;font-size:14px}.card{padding:12px 12px 12px 16px}.c-subj{font-size:16.5px}.trow{grid-template-columns:62px 16px 1fr;gap:0 10px;padding:13px 12px}.trow .c-actions{grid-column:1/-1;position:static;opacity:1;display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.trow .c-actions button{width:50px;height:40px;font-size:14px}.trow::before{left:78px}.t-time{font-size:12.5px}.t-time small{font-size:9.5px}.t-node{width:16px}.t-node i{width:12px;height:12px;margin-top:2px}.t-body h3{font-size:16.5px}.cal-cell{min-height:48px}.cal-dot{width:6px;height:6px}.hero-empty{grid-template-columns:1fr;gap:22px;padding:24px 2px}.steps li{font-size:13.5px}.he-drop{min-height:180px}.he-cta .btn{flex:1 1 100%}.notes-grid{grid-template-columns:1fr}.notes-head-actions{width:100%}.notes-head-actions .btn{flex:1}.settings-grid{grid-template-columns:1fr}.modal{padding:16px 14px;border-radius:12px;max-height:94vh}#ocrPreview{max-height:34vh}.rv-row{grid-template-columns:1fr 1fr;grid-template-areas:"cb day" "start end" "subj subj" "inst inst" "code room"}.rv-check{align-self:center}.rv-list{max-height:44vh}.rv-foot{flex-direction:column;align-items:stretch}.rv-foot .btn{width:100%}.ed-grid{grid-template-columns:1fr}.span2{grid-column:auto}.ed-foot{flex-direction:column}.ed-foot > div{display:flex;gap:9px;width:100%}.ed-foot .btn{flex:1}.ck-item{padding:9px 78px 9px 30px}.alarm-card{padding:28px 18px}.alarm-card h2{font-size:22px}.toast{font-size:11.5px;bottom:14px}.sc-row-top input[type=date]{flex:1 1 0;min-width:0;width:auto}.exc-add-row{grid-template-columns:1fr 1fr}.ev-acts button{width:50px;height:40px;font-size:14px}.ck-acts button{width:34px;height:34px;font-size:13px}.cat-row button{width:34px;height:34px;font-size:13px}.exc-item button{width:34px;height:34px;font-size:13px}.sc-row-top button{width:36px;height:36px;font-size:13px}.c-actions,.ev-acts{gap:6px}}
 @media (hover:none){.day-add{opacity:1}.c-actions{opacity:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -89,71 +89,96 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
     <p class="auth-sub" id="authSub">Enter your username and PIN to continue.</p>
     <form id="authForm" novalidate>
       <label class="auth-field">Username <input id="authUser" type="text" autocomplete="username" spellcheck="false" maxlength="24" placeholder="Username"></label>
-      <label class="auth-field">PIN <input id="authPin" type="password" autocomplete="current-password" maxlength="12" placeholder="4–12 letters or numbers"></label>
+      <label class="auth-field">PIN <input id="authPin" type="password" autocomplete="current-password" maxlength="12" placeholder="4ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ12 letters or numbers"></label>
       <label class="auth-field" id="authConfirmWrap" hidden>Confirm PIN <input id="authConfirm" type="password" autocomplete="new-password" maxlength="12" placeholder="Type it again"></label>
       <p class="auth-error" id="authError" role="alert" hidden></p>
-      <div class="auth-actions"><button class="btn primary" id="authSubmit" type="submit">Unlock →</button></div>
+      <div class="auth-actions"><button class="btn primary" id="authSubmit" type="submit">Unlock ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢</button></div>
     </form>
     <button class="auth-link" type="button" id="authReset" hidden>Use a different username</button>
     <button class="auth-link" type="button" id="authOffline" hidden>View saved schedule offline</button>
-    <p class="auth-hint">No email needed. Your PIN can contain letters (A–Z) and numbers (0–9), 4–12 characters. It is stored as a salted hash, not plain text, and can’t be recovered — save it somewhere safe.</p>
+    <p class="auth-hint">No email needed. Your PIN can contain letters (AÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œZ) and numbers (0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ9), 4ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ12 characters. It is stored as a salted hash, not plain text, and canÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢t be recovered ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â save it somewhere safe.</p>
   </div>
 </div>
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"><span id="tk1"></span><span id="tk2"></span></div></div>
 <header class="masthead">
   <div class="brand-row">
     <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>
-      <div><h1>BlockBoard</h1><p class="tag">snap it · extract it · live it</p></div></div>
+      <div><h1>BlockBoard</h1><p class="tag">snap it ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· extract it ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· live it</p></div></div>
     <div class="top-actions" id="topActions" hidden>
-      <button class="btn amber" id="btnUpload">▣ Upload schedule image</button>
-      <button class="btn" id="btnSchool">🎓 School Calendar</button>
-      <button class="btn" id="btnAdd">＋ Add class</button>
-      <button class="btn" id="btnEvent">📌 Event / Task</button>
-      <button class="btn ghost sm" id="btnRemind" title="Master notification switch + class lead time">🔕 NOTIFS OFF</button>
-      <button class="btn ghost sm" id="btnAlarm" title="Ringing alarm when a class starts">⏰ ALARM OFF</button>
-      <button class="btn ghost sm" id="btnExport">Export</button>
-      <button class="btn ghost sm" id="btnImport">Import</button>
-      <button class="btn ghost sm" id="btnClear">Clear</button>
-      <button class="btn ghost sm" id="btnLogout" title="Lock the app and sign out" hidden>🔒 Lock</button>
+      <button class="btn" id="btnSchool">School Calendar</button>
+      <button class="btn" id="btnEvent">Note</button>
+      <button class="btn ghost sm" id="btnSettings" title="Open settings">Settings</button>
       <input type="file" id="importFile" accept=".json,.csv,application/json,text/csv" hidden>
     </div>
     <button class="menu-toggle" id="btnMenu" type="button" aria-expanded="false" aria-controls="topActions" aria-label="Show actions" title="Show actions"><span></span><span></span><span></span></button>
   </div>
   <div class="today-band">
-    <div class="tb-left"><span class="kicker">Today is</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><h2 id="bigDay">—</h2><div class="clock" id="clock">--:-- --</div><span class="next-chip idle" id="nextChip"></span></div><span class="date-line" id="dateLine"></span></div>
+    <div class="tb-left"><span class="kicker">Today is</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><h2 id="bigDay">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â</h2><div class="clock" id="clock">--:-- --</div><span class="next-chip idle" id="nextChip"></span></div><span class="date-line" id="dateLine"></span></div>
     
   </div>
 </header>
 <nav class="controls" id="controls" aria-label="Display settings">
   <div class="group"><span class="g-label">SHOW</span>
-    <button class="tgl" data-set="showTime">⏱ TIME</button><button class="tgl" data-set="showCode">CODE</button>
+    <button class="tgl" data-set="showTime">ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â± TIME</button><button class="tgl" data-set="showCode">CODE</button>
     <button class="tgl" data-set="showInstructor">INSTRUCTOR</button><button class="tgl" data-set="showRoom">ROOM</button></div>
   <div class="seg" id="modeSeg">
     <button data-mode="week">WEEK</button><button data-mode="today">TODAY</button><button data-mode="calendar">CALENDAR</button>
   </div>
 </nav>
-<main><section id="board" aria-live="polite"></section></main>
+<main>
+  <div class="section-actions">
+    <div class="section-title"><span class="kicker dark">Schedule</span><h2>Your schedule</h2></div>
+    <div class="section-btns">
+      <button class="btn sm amber" id="btnAddClassQuick" type="button">+ Add class</button>
+    </div>
+  </div>
+  <section id="board" aria-live="polite"></section>
+  <section id="eventsPanelMount" aria-label="Events"></section>
+  <section id="notesPanel" class="notes-panel" aria-label="Notes">
+    <div class="notes-head">
+      <div>
+        <span class="kicker dark">Notes</span>
+        <h2>Tasks &amp; Reminders</h2>
+      </div>
+      <div class="notes-head-actions">
+        <button class="btn sm primary" id="btnAddTask" type="button">+ Task</button>
+        <button class="btn sm" id="btnAddReminder" type="button">+ Reminder</button>
+      </div>
+    </div>
+    <div class="notes-grid">
+      <div class="notes-col">
+        <div class="notes-col-head"><h3>Tasks</h3><span class="day-count" id="taskCount">0</span></div>
+        <div id="taskList" class="notes-list"></div>
+      </div>
+      <div class="notes-col">
+        <div class="notes-col-head"><h3>Reminders</h3><span class="day-count" id="reminderCount">0</span></div>
+        <p class="notes-hint">A reminder is a note with a time.</p>
+        <div id="reminderList" class="notes-list"></div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <div class="overlay" id="ovExtract" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="modal modal-xl" role="dialog" aria-label="Extract schedule from image">
-    <div class="modal-head"><h3>Extract schedule from an image</h3><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+    <div class="modal-head"><h3>Extract schedule from an image</h3><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
     <div class="tabs"><button class="tgl on" data-tab="img">FROM IMAGE (OCR)</button><button class="tgl" data-tab="txt">PASTE TEXT</button></div>
     <div class="extract-grid" id="extractGrid">
       <div id="tabImg">
         <div class="dropzone" id="dz"><b>Drop a screenshot / photo of your schedule here</b>
-          <p>or tap to browse · PNG · JPG · or press Ctrl+V · table headers auto-detected</p>
+          <p>or tap to browse ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· PNG ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· JPG ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· or press Ctrl+V ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· table headers auto-detected</p>
           <input type="file" id="dzInput" accept="image/*" hidden></div>
         <label class="enh"><input type="checkbox" id="enhanceChk" checked> Auto-enhance image before OCR</label>
         <div id="ocrBox" hidden>
-          <div class="img-frame"><img id="ocrPreview" alt="Uploaded schedule — click to zoom" title="Click to zoom"><span class="img-hint">CLICK TO ZOOM</span></div>
-          <div class="pbar"><i id="ocrBar"></i></div><p class="mono-note" id="ocrStatus">Starting…</p>
-          <div style="margin-top:10px"><button class="btn sm" id="retryBtn" hidden>← Try another image</button></div>
+          <div class="img-frame"><img id="ocrPreview" alt="Uploaded schedule ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â click to zoom" title="Click to zoom"><span class="img-hint">CLICK TO ZOOM</span></div>
+          <div class="pbar"><i id="ocrBar"></i></div><p class="mono-note" id="ocrStatus">StartingÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦</p>
+          <div style="margin-top:10px"><button class="btn sm" id="retryBtn" hidden>ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Ãƒâ€šÃ‚Â Try another image</button></div>
           <details id="rawWrap" hidden><summary>View raw OCR text</summary><pre id="rawTxt"></pre></details>
         </div>
       </div>
       <div id="tabTxt" hidden>
-        <textarea id="pasteTxt" placeholder="Paste your schedule text here…"></textarea>
-        <div style="margin-top:10px"><button class="btn primary" id="parseTxtBtn">Parse text →</button></div>
+        <textarea id="pasteTxt" placeholder="Paste your schedule text hereÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦"></textarea>
+        <div style="margin-top:10px"><button class="btn primary" id="parseTxtBtn">Parse text ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢</button></div>
       </div>
       <div id="review" hidden>
         <p class="rv-head">Found <b id="rvCount">0</b> class blocks. <b>Every field is editable</b>.</p>
@@ -161,7 +186,7 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
         <div class="rv-foot">
           <div class="radios"><label><input type="radio" name="rvMode" value="merge" checked> Merge</label>
           <label><input type="radio" name="rvMode" value="replace"> Replace</label></div>
-          <button class="btn primary" id="applyBtn">Add to my schedule ✔</button>
+          <button class="btn primary" id="applyBtn">Add to my schedule ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â</button>
         </div>
       </div>
     </div>
@@ -169,13 +194,13 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 </div>
 
 <div class="overlay lightbox" id="zoomOv" hidden>
-  <div class="lb-bar"><button id="zoomOut">−</button><span id="zoomPct">100%</span><button id="zoomIn">＋</button><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+  <div class="lb-bar"><button id="zoomOut">ÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢</button><span id="zoomPct">100%</span><button id="zoomIn">ÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¼ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹</button><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
   <div class="lb-scroll"><img id="zoomImg" alt="Zoomed schedule"></div>
 </div>
 
 <div class="overlay" id="ovEdit" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="modal" role="dialog" aria-label="Edit class">
-    <div class="modal-head"><h3 id="edTitle">Edit class</h3><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+    <div class="modal-head"><h3 id="edTitle">Edit class</h3><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
     <div class="ed-grid">
       <label class="span2">Subject <input id="edSubject" placeholder="Calculus II"></label>
       <label>Subject code <input id="edCode" placeholder="MATH 210"></label>
@@ -193,22 +218,22 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 
 <div class="overlay" id="ovExc" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="modal" role="dialog" aria-label="Class exceptions">
-    <div class="modal-head"><h3>Exceptions for this class</h3><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+    <div class="modal-head"><h3>Exceptions for this class</h3><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
     <div id="excClsSummary" class="exc-cls-summary"></div>
     <p class="ev-sub" style="margin:0 0 10px">Add an exception for a specific date</p>
     <div class="exc-add-row">
       <label>Date <input type="date" id="excDate"></label>
       <label>Type <select id="excType">
-        <option value="cancel">⏸ Cancel / Skip</option>
-        <option value="online">💻 Online / Virtual</option>
-        <option value="time">⏰ Different time</option>
-        <option value="room">📍 Different room</option>
+        <option value="cancel">ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â¸ Cancel / Skip</option>
+        <option value="online">ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢Ãƒâ€šÃ‚Â» Online / Virtual</option>
+        <option value="time">ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â° Different time</option>
+        <option value="room">ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒâ€šÃ‚Â Different room</option>
       </select></label>
       <label id="excTimeLabel" hidden>Start <input type="time" id="excStart"></label>
       <label id="excTimeEndLabel" hidden>End <input type="time" id="excEnd"></label>
       <label id="excRoomLabel" hidden style="grid-column:1/-1">Room <input type="text" id="excRoom" placeholder="e.g. Zoom / Rm 101"></label>
-      <label class="exc-note-wrap">Note (optional) <input type="text" id="excNote" placeholder="e.g. Prof is sick, field trip…"></label>
-      <div style="grid-column:1/-1;text-align:right"><button class="btn primary sm" id="excAdd">＋ Add exception</button></div>
+      <label class="exc-note-wrap">Note (optional) <input type="text" id="excNote" placeholder="e.g. Prof is sick, field tripÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦"></label>
+      <div style="grid-column:1/-1;text-align:right"><button class="btn primary sm" id="excAdd">ÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¼ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ Add exception</button></div>
     </div>
     <p class="ev-sub">Active exceptions</p>
     <div id="excList" class="exc-existing"></div>
@@ -218,7 +243,7 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 
 <div class="overlay" id="ovEvent" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="modal" role="dialog" aria-label="Event or task">
-    <div class="modal-head"><h3 id="evTitle">New event / task</h3><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+    <div class="modal-head"><h3 id="evTitle">New note</h3><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
     <div class="ed-grid">
       <label>Type <select id="evType"><option value="event">Event</option><option value="task">Task</option></select></label>
       <label>Category <select id="evCat"></select></label>
@@ -229,18 +254,18 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
         <div class="seg" id="evWhenSeg">
           <button type="button" data-when="weekly" class="on">WEEKLY</button>
           <button type="button" data-when="date">ONE-TIME</button>
-          <button type="button" data-when="range">📅 RANGE</button>
+          <button type="button" data-when="range">ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ RANGE</button>
         </div>
       </label>
       <label id="evDayWrap">Day <select id="evDay"></select></label>
       <div class="span2" id="evCalWrap" hidden>
-        <div class="cal"><div class="cal-head2"><button type="button" id="calPrev">‹</button><b id="calTitle">Month</b><button type="button" id="calNext">›</button></div>
+        <div class="cal"><div class="cal-head2"><button type="button" id="calPrev">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¹</button><b id="calTitle">Month</b><button type="button" id="calNext">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Âº</button></div>
         <div class="cal-grid2" id="calGrid"></div></div>
         <p class="mono-note" id="evDateLabel" style="margin-top:7px">Tap a start date, then an end date (optional)</p>
       </div>
-      <label class="span2">Description (optional) <textarea id="evDesc" rows="3" placeholder="Notes, details, location…"></textarea></label>
+      <label class="span2">Description (optional) <textarea id="evDesc" rows="3" placeholder="Notes, details, locationÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦"></textarea></label>
       <label class="span2">Checklist (separate per event/task)
-        <div class="ck-box"><div class="ck-add"><input id="evCkInput" placeholder="Add checklist item…"><button type="button" class="btn sm" id="evCkAdd">＋</button></div>
+        <div class="ck-box"><div class="ck-add"><input id="evCkInput" placeholder="Add checklist itemÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦"><button type="button" class="btn sm" id="evCkAdd">ÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¼ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹</button></div>
         <div class="ck-list" id="evCkList"></div></div></label>
       <label>Remind me <select id="evLead"><option value="0">At start</option><option value="5" selected>5 min before</option><option value="10">10 min</option><option value="15">15 min</option></select></label>
       <label class="ed-check" style="text-transform:none;letter-spacing:0"><input type="checkbox" id="evNotify" checked> Notify me</label>
@@ -252,7 +277,7 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 
 <div class="overlay" id="ovEvView" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="modal" role="dialog" aria-label="Event details">
-    <div class="modal-head"><h3 id="vvTitle">Event</h3><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+    <div class="modal-head"><h3 id="vvTitle">Event</h3><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
     <p style="margin-bottom:10px"><span class="ev-type" id="vvType">EVENT</span></p>
     <p class="mono-note" id="vvWhen" style="margin-bottom:10px"></p>
     <p class="ev-sub" id="vvDesc" style="margin-bottom:14px"></p>
@@ -269,27 +294,27 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 
 <div class="overlay" id="ovCats" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="modal" style="width:min(560px,100%)">
-    <div class="modal-head"><h3>Categories & colors</h3><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+    <div class="modal-head"><h3>Categories & colors</h3><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
     <div class="cat-list" id="catList"></div>
-    <div class="ck-add" style="margin-top:10px"><input id="catName" placeholder="New category name…"><button class="btn sm" id="catAdd">＋</button></div>
+    <div class="ck-add" style="margin-top:10px"><input id="catName" placeholder="New category nameÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦"><button class="btn sm" id="catAdd">ÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¼ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹</button></div>
   </div>
 </div>
 
 <div class="overlay" id="ovSchool" hidden onclick="if(event.target===this)this.hidden=true">
 <div class="modal" style="width:min(640px,100%)">
-<div class="modal-head"><h3>🎓 School Calendar</h3><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+<div class="modal-head"><h3>ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸Ãƒâ€¦Ã‚Â½ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ School Calendar</h3><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
 <div class="dropzone" id="scDrop" style="padding:22px"><b>Upload school calendar image</b>
-<p>OCR scans important dates — review & edit before saving</p>
+<p>OCR scans important dates ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â review & edit before saving</p>
 <input type="file" id="scFile" accept="image/*" hidden></div>
 <div id="scOcrBox" hidden>
-<div class="img-frame"><img id="scPreview" alt="Uploaded school calendar — click to zoom" title="Click to zoom"><span class="img-hint">CLICK TO ZOOM</span></div>
+<div class="img-frame"><img id="scPreview" alt="Uploaded school calendar ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â click to zoom" title="Click to zoom"><span class="img-hint">CLICK TO ZOOM</span></div>
 <div class="pbar"><i id="scBar"></i></div>
-<p class="mono-note" id="scStatus">Starting…</p>
+<p class="mono-note" id="scStatus">StartingÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦</p>
 </div>
 <div id="scReview" hidden>
-<p class="ev-sub">Review scanned dates — edit, tick, then save</p>
+<p class="ev-sub">Review scanned dates ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â edit, tick, then save</p>
 <div id="scReviewList" style="display:flex;flex-direction:column;gap:8px;max-height:240px;overflow:auto"></div>
-<div style="margin-top:10px;text-align:right"><button class="btn primary" id="scApply">Add to school calendar ✔</button></div>
+<div style="margin-top:10px;text-align:right"><button class="btn primary" id="scApply">Add to school calendar ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â</button></div>
 </div>
 <p class="ev-sub" style="margin-top:14px">Saved important dates (edit / delete inline)</p>
 <div id="scList" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -298,24 +323,24 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 
 <div class="overlay" id="ovDayList" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="modal" style="width:min(560px,100%)">
-    <div class="modal-head"><h3 id="dlTitle">Date</h3><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+    <div class="modal-head"><h3 id="dlTitle">Date</h3><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
     <div id="dlList"></div>
   </div>
 </div>
 
 <div class="overlay" id="ovExport" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="modal" style="width:min(430px,100%)">
-    <div class="modal-head"><h3>Export your school calendar</h3><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+    <div class="modal-head"><h3>Export your school calendar</h3><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
     <div class="exp-list">
-      <button type="button" class="btn primary" id="expJSON">💾 .json — backup / re-import</button>
+      <button type="button" class="btn primary" id="expJSON">ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢Ãƒâ€šÃ‚Â¾ .json ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â backup / re-import</button>
     </div>
   </div>
 </div>
 
 <div class="alarm" id="alarmOv" hidden>
-  <div class="alarm-card"><span class="alarm-glyph">⏰</span><p class="alarm-kicker" id="alarmKicker">CLASS IS STARTING</p>
+  <div class="alarm-card"><span class="alarm-glyph">ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â°</span><p class="alarm-kicker" id="alarmKicker">CLASS IS STARTING</p>
     <h2 id="alarmSubj"></h2><p class="alarm-meta" id="alarmMeta"></p>
-    <div class="alarm-actions"><button class="btn sm" id="alarmSnooze">Snooze 5 min</button><button class="btn primary" id="alarmDismiss">I'm up — dismiss</button></div>
+    <div class="alarm-actions"><button class="btn sm" id="alarmSnooze">Snooze 5 min</button><button class="btn primary" id="alarmDismiss">I'm up ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â dismiss</button></div>
   </div>
 </div>
 
@@ -328,7 +353,7 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 </div>
 <div class="overlay" id="ovSchoolEdit" hidden onclick="if(event.target===this)this.hidden=true">
 <div class="modal" style="width:min(480px,100%)">
-<div class="modal-head"><h3>🎓 Edit School Calendar Event date</h3><button type="button" class="x" onclick="bbClose(this)">✕</button></div>
+<div class="modal-head"><h3>ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸Ãƒâ€¦Ã‚Â½ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Edit School Calendar Event date</h3><button type="button" class="x" onclick="bbClose(this)">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>
 <div class="ed-grid">
 <label class="span2">Title <input id="seTitle"></label>
 <label>Start date <input type="date" id="seDate"></label>
@@ -345,7 +370,7 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const ABBR=['MON','TUE','WED','THU','FRI','SAT','SUN'];
 const PALETTE=['#2b6cff','#ff5d55','#14a865','#f59e0b','#db4bb7','#0ea5b7','#7c5cff'];
-const FREE_MSG=['A Monday with zero blocks — rare. Enjoy it.','No classes today. Deep-work o\'clock.','Midweek, no blocks — library or nap?','Thursday free block — club day?','Friday with no classes. Suspicious. Enjoy.','Saturday — no classes. Touch grass.','Sunday — recharge. Tomorrow we ride.'];
+const FREE_MSG=['A Monday with zero blocks ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â rare. Enjoy it.','No classes today. Deep-work o\'clock.','Midweek, no blocks ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â library or nap?','Thursday free block ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â club day?','Friday with no classes. Suspicious. Enjoy.','Saturday ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â no classes. Touch grass.','Sunday ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â recharge. Tomorrow we ride.'];
 const APP_ICON="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23ffc531'/><rect x='18' y='18' width='28' height='28' fill='%230f1b33'/><rect x='54' y='18' width='28' height='28' fill='%23ff5d55'/><rect x='18' y='54' width='28' height='28' fill='%232b6cff'/><rect x='54' y='54' width='28' height='28' fill='%2314a865'/></svg>";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 window.bbClose=function(el){var ov=el&&el.closest?el.closest('.overlay'):null;if(ov)ov.hidden=true;};
@@ -443,7 +468,7 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
       if(error){
         if(isUnauthorized(error))setTimeout(()=>authLock(),0);
         console.warn('Supabase save failed:',error.message);
-        if(!cloudSaveWarned){cloudSaveWarned=true;try{toast('Cloud sync failed — schedule saved only on this device. Re-run supabase-setup.sql in Supabase.')}catch(e){}}
+        if(!cloudSaveWarned){cloudSaveWarned=true;try{toast('Cloud sync failed ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â schedule saved only on this device. Re-run supabase-setup.sql in Supabase.')}catch(e){}}
         return false;
       }
       lastCloudStamp=stamp;
@@ -466,7 +491,7 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
     }
     try{if(window.pywebview&&window.pywebview.api&&typeof window.pywebview.api.save_all==='function'){await window.pywebview.api.save_all(data)}}catch(e2){}
   }
-  async function pyExport(){try{if(typeof totalClasses==='function'&&!totalClasses()&&!events.length&&!schoolCal.length){toast('No schedule yet — add classes before exporting');return;}const data={app:'BlockBoard',type:'blockboard',exported:new Date().toISOString(),week:schedule,events,cats,schoolCal};const r=await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(r.ok){toast('Exported .json ✔');return;}throw new Error('x');}catch(e){try{if(window.pywebview&&window.pywebview.api&&typeof window.pywebview.api.export_json==='function'){const data={app:'BlockBoard',type:'blockboard',exported:new Date().toISOString(),week:schedule,events,cats,schoolCal};const rr=await window.pywebview.api.export_json(data);if(rr&&rr.ok){toast('Exported .json ✔');return;}}}catch(e2){}try{if(typeof exportJSON==='function')exportJSON();}catch(e3){toast('Export failed');}}}
+  async function pyExport(){try{if(typeof totalClasses==='function'&&!totalClasses()&&!events.length&&!schoolCal.length){toast('No schedule yet ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â add classes before exporting');return;}const data={app:'BlockBoard',type:'blockboard',exported:new Date().toISOString(),week:schedule,events,cats,schoolCal};const r=await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(r.ok){toast('Exported .json ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â');return;}throw new Error('x');}catch(e){try{if(window.pywebview&&window.pywebview.api&&typeof window.pywebview.api.export_json==='function'){const data={app:'BlockBoard',type:'blockboard',exported:new Date().toISOString(),week:schedule,events,cats,schoolCal};const rr=await window.pywebview.api.export_json(data);if(rr&&rr.ok){toast('Exported .json ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â');return;}}}catch(e2){}try{if(typeof exportJSON==='function')exportJSON();}catch(e3){toast('Export failed');}}}
   async function pyLoad(){
     let d=null,cloudChecked=false;
     if(cloudReady&&supabaseClient&&authToken){
@@ -576,21 +601,21 @@ function displayListApplied(day,iso){
 }
 function excBannerHTML(eff){
   if(!eff||!eff._exc) return '';
-  const ex=eff._exc; let icon='📝',label='',cls='',detail='';
-  if(ex.type==='online'){icon='💻';label='ONLINE';cls='online';detail=ex.room?(' · '+esc(ex.room)):'';}
-  else if(ex.type==='time'){icon='⏰';label='RESCHEDULED';detail=` · normally ${fmt12(eff.start)} · today ${fmt12(ex.start||eff.start)}–${fmt12(ex.end||eff.end)}`;}
-  else if(ex.type==='room'){icon='📍';label='ROOM CHANGED';detail=' · '+esc(ex.room||'');}
-  else if(ex.type==='cancel'){icon='⏸';label='CANCELLED TODAY';}
-  const note=ex.note?(' · '+esc(ex.note)):'';
+  const ex=eff._exc; let icon='ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒâ€šÃ‚Â',label='',cls='',detail='';
+  if(ex.type==='online'){icon='ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢Ãƒâ€šÃ‚Â»';label='ONLINE';cls='online';detail=ex.room?(' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+esc(ex.room)):'';}
+  else if(ex.type==='time'){icon='ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â°';label='RESCHEDULED';detail=` ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· normally ${fmt12(eff.start)} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· today ${fmt12(ex.start||eff.start)}ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ${fmt12(ex.end||eff.end)}`;}
+  else if(ex.type==='room'){icon='ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒâ€šÃ‚Â';label='ROOM CHANGED';detail=' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+esc(ex.room||'');}
+  else if(ex.type==='cancel'){icon='ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â¸';label='CANCELLED TODAY';}
+  const note=ex.note?(' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+esc(ex.note)):'';
   return `<div class="exc-row-banner ${cls}"><b>${icon} ${label}</b><span>${detail}${note}</span></div>`;
 }
 function excChipHTML(eff){
   if(!eff||!eff._exc) return '';
   const ex=eff._exc;
-  if(ex.type==='cancel') return `<span class="exc-badge cancel">⏸ CANCELLED</span>`;
-  if(ex.type==='online') return `<span class="exc-badge online">💻 ONLINE${ex.room?' · '+esc(ex.room):''}</span>`;
-  if(ex.type==='time') return `<span class="exc-badge time">⏰ ${fmt12(ex.start||eff.start)}–${fmt12(ex.end||eff.end)}</span>`;
-  if(ex.type==='room') return `<span class="exc-badge room">📍 ${esc(ex.room||'')}</span>`;
+  if(ex.type==='cancel') return `<span class="exc-badge cancel">ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â¸ CANCELLED</span>`;
+  if(ex.type==='online') return `<span class="exc-badge online">ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢Ãƒâ€šÃ‚Â» ONLINE${ex.room?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+esc(ex.room):''}</span>`;
+  if(ex.type==='time') return `<span class="exc-badge time">ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â° ${fmt12(ex.start||eff.start)}ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ${fmt12(ex.end||eff.end)}</span>`;
+  if(ex.type==='room') return `<span class="exc-badge room">ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒâ€šÃ‚Â ${esc(ex.room||'')}</span>`;
   return '';
 }
 function colorFor(name){let h=0;for(const ch of String(name||'x').toLowerCase())h=(h*31+ch.charCodeAt(0))>>>0;return PALETTE[h%PALETTE.length]}
@@ -619,14 +644,14 @@ function itemsOnDate(iso){
   return out;
 }
 function eventIsToday(ev){return eventOnDate(ev,todayISO(),DAYS[idxToday()])}
-function ckChip(ev){const l=ev.checklist||[];if(!l.length)return '';return `<span class="ck-count">✓ ${l.filter(x=>x.done).length}/${l.length}</span>`}
+function ckChip(ev){const l=ev.checklist||[];if(!l.length)return '';return `<span class="ck-count">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ ${l.filter(x=>x.done).length}/${l.length}</span>`}
 const BYDAY={Monday:'MO',Tuesday:'TU',Wednesday:'WE',Thursday:'TH',Friday:'FR',Saturday:'SA',Sunday:'SU'};
 function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
 function icsDT(d,t){const [h,m]=String(t||'00:00').split(':').map(Number);return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(h)}${pad(m)}00`}
 function icsDateOnly(d){return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`}
 function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
 function nextWeekday(dayName){const target=DAYS.indexOf(dayName);const n=manilaNow();const cur=(n.getDay()+6)%7;return addDays(n,(target-cur+7)%7)}
-function download(name,mime,content){try{const b=new Blob([content],{type:mime});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{try{document.body.removeChild(a);URL.revokeObjectURL(u)}catch(e){}},15000)}catch(e){console.error(e);try{const dataUri='data:'+mime+';charset=utf-8,'+encodeURIComponent(content);const a=document.createElement('a');a.href=dataUri;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);}catch(e2){console.error(e2);toast('Download failed — try again')}}}
+function download(name,mime,content){try{const b=new Blob([content],{type:mime});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>{try{document.body.removeChild(a);URL.revokeObjectURL(u)}catch(e){}},15000)}catch(e){console.error(e);try{const dataUri='data:'+mime+';charset=utf-8,'+encodeURIComponent(content);const a=document.createElement('a');a.href=dataUri;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);}catch(e2){console.error(e2);toast('Download failed ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â try again')}}}
 function exportICS(){
 const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BlockBoard//EN','CALSCALE:GREGORIAN'];
 const now=manilaNow();const until=icsDateOnly(addDays(now,16*7))+'T235959';
@@ -653,7 +678,7 @@ else{L.push(`DTSTART;VALUE=DATE:${icsDateOnly(d)}`,`DTEND;VALUE=DATE:${icsDateOn
 L.push(`SUMMARY:${icsEsc(s.title)}`,`COLOR:${s.color}`,'END:VEVENT')}
 L.push('END:VCALENDAR');
 download('blockboard-schedule.ics','text/calendar',L.join('\r\n'));
-toast('Exported .ics ✔ — open in Google / Apple Calendar');
+toast('Exported .ics ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â open in Google / Apple Calendar');
 }
 function csvEsc(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function exportCSV(){
@@ -662,12 +687,12 @@ for(const day of DAYS)for(const c of schedule[day])rows.push(['Class',day,'',c.s
 for(const ev of events){const cat=catById(ev.cat);rows.push([ev.type==='task'?'Task':'Event',ev.when==='weekly'?ev.day:'',ev.when==='date'?ev.date:'',ev.start,ev.end||'',ev.title,'','','',catColor(ev),cat?cat.name:'']);}
 for(const s of schoolCal)rows.push(['SchoolDate','',s.date,'',s.endDate||'',s.title,'','','',s.color,'']);
 download('blockboard-schedule.csv','text/csv',rows.map(r=>r.map(csvEsc).join(',')).join('\r\n'));
-toast('Exported .csv ✔ — open in Excel / Sheets');
+toast('Exported .csv ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â open in Excel / Sheets');
 }
 function exportJSON(){
-  if(!totalClasses() && !events.length && !schoolCal.length){toast('No schedule yet — add classes before exporting');return}
+  if(!totalClasses() && !events.length && !schoolCal.length){toast('No schedule yet ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â add classes before exporting');return}
   download('blockboard-schedule.json','application/json',JSON.stringify({app:'BlockBoard',type:'blockboard',exported:new Date().toISOString(),week:schedule,events,cats,schoolCal},null,2));
-  toast(`Exported .json ✔ ${totalClasses()} classes + ${events.length} events + ${schoolCal.length} dates`);
+  toast(`Exported .json ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${totalClasses()} classes + ${events.length} events + ${schoolCal.length} dates`);
 }
 $('#btnExport').onclick=()=>{try{pyExport();}catch(e){console.error(e);try{exportJSON();}catch(e2){toast('Export failed');}}};
 $('#expJSON').onclick=()=>{try{pyExport();$('#ovExport').hidden=true;}catch(e){console.error(e);try{exportJSON();$('#ovExport').hidden=true;}catch(e2){toast('Export failed');}}};
@@ -701,11 +726,11 @@ async function scheduleRemindersSW(){
         const id='cls_'+c.id;
         if(rm>0&&!firedStore.k.includes(id+'pre')){
           const fireAt=new Date(now);fireAt.setHours(Math.floor((s-rm)/60),(s-rm)%60,0,0);
-          if(fireAt>now)reminders.push({id:id+'_pre',fireAt:fireAt.getTime(),title:`In ${rm} min — ${eff.subject}`,body:`${fmt12(eff.start)}${eff.room?' · '+eff.room:''}`});
+          if(fireAt>now)reminders.push({id:id+'_pre',fireAt:fireAt.getTime(),title:`In ${rm} min ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${eff.subject}`,body:`${fmt12(eff.start)}${eff.room?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+eff.room:''}`});
         }
         if(!firedStore.k.includes(id+'start')){
           const fireAt=new Date(now);fireAt.setHours(Math.floor(s/60),s%60,0,0);
-          if(fireAt>now)reminders.push({id:id+'_start',fireAt:fireAt.getTime(),title:`Starting now — ${eff.subject}`,body:`${fmt12(eff.start)} – ${fmt12(eff.end)}${eff.room?' · '+eff.room:''}`});
+          if(fireAt>now)reminders.push({id:id+'_start',fireAt:fireAt.getTime(),title:`Starting now ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${eff.subject}`,body:`${fmt12(eff.start)} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ ${fmt12(eff.end)}${eff.room?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+eff.room:''}`});
         }
       }
       for(const ev of events){
@@ -714,18 +739,18 @@ async function scheduleRemindersSW(){
         const id='ev_'+ev.id;
         if(ev.notify&&ev.lead>0&&!firedStore.k.includes(id+'pre')){
           const fireAt=new Date(now);fireAt.setHours(Math.floor((s-ev.lead)/60),(s-ev.lead)%60,0,0);
-          if(fireAt>now)reminders.push({id:id+'_pre',fireAt:fireAt.getTime(),title:`In ${ev.lead} min — ${ev.title}`,body:`${ev.type==='task'?'Task':'Event'} · ${fmt12(ev.start)}`});
+          if(fireAt>now)reminders.push({id:id+'_pre',fireAt:fireAt.getTime(),title:`In ${ev.lead} min ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${ev.title}`,body:`${ev.type==='task'?'Task':'Event'} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ${fmt12(ev.start)}`});
         }
         if(!firedStore.k.includes(id+'start')){
           const fireAt=new Date(now);fireAt.setHours(Math.floor(s/60),s%60,0,0);
-          if(fireAt>now)reminders.push({id:id+'_start',fireAt:fireAt.getTime(),title:`Starting now — ${ev.title}`,body:`${(ev.when==='date'||ev.when==='range')?fmtDateShort(ev.date)+' · ':''}${fmt12(ev.start)}${ev.end?' – '+fmt12(ev.end):''}`});
+          if(fireAt>now)reminders.push({id:id+'_start',fireAt:fireAt.getTime(),title:`Starting now ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${ev.title}`,body:`${(ev.when==='date'||ev.when==='range')?fmtDateShort(ev.date)+' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ':''}${fmt12(ev.start)}${ev.end?' ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ '+fmt12(ev.end):''}`});
         }
       }
       for(const s of schoolCal){
         if(!s.notify)continue;
         if(schoolOnDate(s,tISO)&&!firedStore.k.includes('sch'+s.id)){
           const fireAt=new Date(now);fireAt.setHours(8,0,0,0);
-          if(fireAt>now)reminders.push({id:'sch_'+s.id+'_start',fireAt:fireAt.getTime(),title:`Today — ${s.title}`,body:'School calendar important date'});
+          if(fireAt>now)reminders.push({id:'sch_'+s.id+'_start',fireAt:fireAt.getTime(),title:`Today ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${s.title}`,body:'School calendar important date'});
         }
       }
     }
@@ -745,10 +770,10 @@ function registerSW(){
 function fireNotify(title,body,obj,kicker){(async()=>{const ok=await pushNotify(title,body);if(!ok){try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}showAlarm(obj,kicker)}})()}
 function markFired(key){const today=manilaNow().toDateString();if(firedStore.d!==today)firedStore={d:today,k:[]};if(firedStore.k.includes(key))return false;firedStore.k.push(key);try{localStorage.setItem('bb.fired',JSON.stringify(firedStore))}catch(e){}return true}
 function ringBeeps(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const t0=audioCtx.currentTime;for(let i=0;i<6;i++){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='square';o.frequency.value=i%2?988:784;g.gain.setValueAtTime(0.0001,t0+i*.42);g.gain.exponentialRampToValueAtTime(.35,t0+i*.42+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+i*.42+.3);o.connect(g);g.connect(audioCtx.destination);o.start(t0+i*.42);o.stop(t0+i*.42+.32)}}catch(e){}}
-function showAlarm(c,kicker){currentAlarm=c;$('#alarmKicker').textContent=kicker||'CLASS IS STARTING';$('#alarmSubj').textContent=(c.subject||c.title||'Reminder')+(c.code?' ['+c.code+']':'');$('#alarmMeta').textContent=`${(c.when==='date'||c.when==='range')?fmtDateShort(c.date)+' · ':''}${fmt12(c.start)}${c.end?' – '+fmt12(c.end):''}${c.room?' · '+c.room:''}${c.instructor?' · '+c.instructor:''}`;$('#alarmOv').hidden=false;ringBeeps();clearInterval(alarmTimer);alarmTimer=setInterval(ringBeeps,3600)}
+function showAlarm(c,kicker){currentAlarm=c;$('#alarmKicker').textContent=kicker||'CLASS IS STARTING';$('#alarmSubj').textContent=(c.subject||c.title||'Reminder')+(c.code?' ['+c.code+']':'');$('#alarmMeta').textContent=`${(c.when==='date'||c.when==='range')?fmtDateShort(c.date)+' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ':''}${fmt12(c.start)}${c.end?' ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ '+fmt12(c.end):''}${c.room?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+c.room:''}${c.instructor?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+c.instructor:''}`;$('#alarmOv').hidden=false;ringBeeps();clearInterval(alarmTimer);alarmTimer=setInterval(ringBeeps,3600)}
 function hideAlarm(){clearInterval(alarmTimer);alarmTimer=null;$('#alarmOv').hidden=true}
 $('#alarmDismiss').onclick=hideAlarm;
-$('#alarmSnooze').onclick=()=>{hideAlarm();if(currentAlarm){const n=manilaNow();snoozed[currentAlarm.id]=n.getHours()*60+n.getMinutes()+5;toast('Snoozed — again in 5 minutes')}};
+$('#alarmSnooze').onclick=()=>{hideAlarm();if(currentAlarm){const n=manilaNow();snoozed[currentAlarm.id]=n.getHours()*60+n.getMinutes()+5;toast('Snoozed ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â again in 5 minutes')}};
 function checkReminders(today,nowMin){
   const nowInt=Math.floor(nowMin);const rm=settings.remindMode;
   const masterOn = rm!=='off';
@@ -756,9 +781,9 @@ function checkReminders(today,nowMin){
     const eff=effectiveClass(c,todayISO());
     if(!eff) continue;
     const s=toMin(eff.start);
-    if(masterOn&&rm>0&&nowInt===s-rm&&markFired(c.id+'pre'))fireNotify(`In ${rm} min — ${eff.subject}${eff.code?' ['+eff.code+']':''}`,`${fmt12(eff.start)}${eff.room?' · '+eff.room:''}`,eff,'CLASS IS STARTING');
+    if(masterOn&&rm>0&&nowInt===s-rm&&markFired(c.id+'pre'))fireNotify(`In ${rm} min ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${eff.subject}${eff.code?' ['+eff.code+']':''}`,`${fmt12(eff.start)}${eff.room?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+eff.room:''}`,eff,'CLASS IS STARTING');
     if(nowInt===s){
-      if(masterOn&&markFired(c.id+'start'))fireNotify(`Starting now — ${eff.subject}`,`${fmt12(eff.start)} – ${fmt12(eff.end)}${eff.room?' · '+eff.room:''}`,eff,'CLASS IS STARTING');
+      if(masterOn&&markFired(c.id+'start'))fireNotify(`Starting now ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${eff.subject}`,`${fmt12(eff.start)} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ ${fmt12(eff.end)}${eff.room?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+eff.room:''}`,eff,'CLASS IS STARTING');
       if(settings.alarmOn&&markFired(c.id+'alarm'))showAlarm(eff,'CLASS IS STARTING');
     }
     if(snoozed[c.id]!==undefined&&nowInt>=snoozed[c.id]){delete snoozed[c.id];showAlarm(eff,'CLASS IS STARTING')}
@@ -766,26 +791,26 @@ function checkReminders(today,nowMin){
   for(const ev of events){
     if(ev.done||!eventIsToday(ev))continue;
     const s=toMin(ev.start);const kicker=ev.type==='task'?'TASK TIME':'EVENT STARTING';
-    if(masterOn&&ev.notify&&ev.lead>0&&nowInt===s-ev.lead&&markFired('ev'+ev.id+'pre'))fireNotify(`In ${ev.lead} min — ${ev.title}`,`${ev.type==='task'?'Task':'Event'} · ${fmt12(ev.start)}`,ev,kicker);
+    if(masterOn&&ev.notify&&ev.lead>0&&nowInt===s-ev.lead&&markFired('ev'+ev.id+'pre'))fireNotify(`In ${ev.lead} min ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${ev.title}`,`${ev.type==='task'?'Task':'Event'} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ${fmt12(ev.start)}`,ev,kicker);
     if(nowInt===s){
-      if(masterOn&&ev.notify&&markFired('ev'+ev.id+'start'))fireNotify(`Starting now — ${ev.title}`,`${(ev.when==='date'||ev.when==='range')?fmtDateShort(ev.date)+' · ':''}${fmt12(ev.start)}${ev.end?' – '+fmt12(ev.end):''}`,ev,kicker);
+      if(masterOn&&ev.notify&&markFired('ev'+ev.id+'start'))fireNotify(`Starting now ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${ev.title}`,`${(ev.when==='date'||ev.when==='range')?fmtDateShort(ev.date)+' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ':''}${fmt12(ev.start)}${ev.end?' ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ '+fmt12(ev.end):''}`,ev,kicker);
       if(settings.alarmOn&&markFired('ev'+ev.id+'alarm'))showAlarm(ev,kicker);
     }
   }
   const tISO=todayISO();
   for(const s of schoolCal){
     if(!s.notify||!masterOn)continue;
-    if(schoolOnDate(s,tISO)){if(markFired('sch'+s.id))fireNotify(`Today — ${s.title}`,'School calendar important date',{title:s.title,when:'date',date:s.date,start:'08:00'},'SCHOOL DATE')}
+    if(schoolOnDate(s,tISO)){if(markFired('sch'+s.id))fireNotify(`Today ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${s.title}`,'School calendar important date',{title:s.title,when:'date',date:s.date,start:'08:00'},'SCHOOL DATE')}
   }
 }
 $('#btnRemind').onclick=async()=>{
   const order=['off',0,5,10,15];const next=order[(order.indexOf(settings.remindMode)+1)%order.length];
   if(next!=='off'){
-    if(!('Notification' in window)){toast('No Notification API — in-app alarm fallback used')}
-    else if(Notification.permission==='default'){const p=await Notification.requestPermission();if(p==='granted'){const ok=await pushNotify('BlockBoard ✔','Notifications ON.');toast(ok?'Notifications ON ✔':'Notifications ON — fallback active')}else toast('Permission not granted — fallback used')}
-    else if(Notification.permission==='denied'){toast('Notifications blocked — fallback used')}
+    if(!('Notification' in window)){toast('No Notification API ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â in-app alarm fallback used')}
+    else if(Notification.permission==='default'){const p=await Notification.requestPermission();if(p==='granted'){const ok=await pushNotify('BlockBoard ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â','Notifications ON.');toast(ok?'Notifications ON ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â':'Notifications ON ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â fallback active')}else toast('Permission not granted ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â fallback used')}
+    else if(Notification.permission==='denied'){toast('Notifications blocked ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â fallback used')}
     else toast(next===0?'Reminder: when class starts':`Reminder: ${next} min before`)
-  }else toast('Reminders OFF — no notifications will be sent');
+  }else toast('Reminders OFF ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â no notifications will be sent');
   settings.remindMode=next;syncChips();save();
 };
 $('#btnAlarm').onclick=()=>{settings.alarmOn=!settings.alarmOn;if(settings.alarmOn){ringBeeps();toast('Alarm ON')}else toast('Alarm off');syncChips();save()};
@@ -854,7 +879,7 @@ $('#importFile').onchange=e=>{
         if(!confirm(`Import from CSV?\nThis will REPLACE your current schedule, events & school dates.\n(${cnt} rows found)`))return;
         schedule=res.week;events=res.evs;schoolCal=res.sch;
         save();saveEvents();saveSchoolCal();render(true);setTicker(true);
-        toast(`Imported ✔ ${cnt} rows from CSV`);
+        toast(`Imported ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${cnt} rows from CSV`);
         return;
       }
       const j=JSON.parse(r.result);const week=j.week||j;
@@ -866,8 +891,8 @@ $('#importFile').onchange=e=>{
       if(!confirm(`Replace current schedule${evArr?' + events':''} with imported file?`))return;
       schedule=Object.assign(emptySchedule(),week);if(evArr)events=evArr;
       save();saveEvents();saveCats();saveSchoolCal();render(true);setTicker(true);
-      toast(`Imported ✔ ${totalClasses()} classes${evArr?` + ${evArr.length} events`:''}`);
-    }catch(err){toast('Import failed — not a valid BlockBoard JSON/CSV')}
+      toast(`Imported ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${totalClasses()} classes${evArr?` + ${evArr.length} events`:''}`);
+    }catch(err){toast('Import failed ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â not a valid BlockBoard JSON/CSV')}
   };
   r.readAsText(f);e.target.value='';
 };
@@ -891,18 +916,18 @@ const NOT_NAME=/^(the|office|department|dept|college|university|school|registrar
 const BAD_TAIL=/^(enrolled|official|unofficial|dropped|withdrawn|cancelled|canceled|waitlisted|waitlist|incomplete|passed|failed|ma|mab)$/i;
 function trimName(s){const w=String(s||'').split(/\s+/);while(w.length&&BAD_TAIL.test(w[w.length-1]))w.pop();return w.join(' ')}
 function looksLikeCodeToken(v,allowPure){v=(v||'').trim();if(/\s/.test(v)||v.length<5||v.length>12||!/^[A-Z][A-Z0-9]{3,11}$/.test(v))return false;return /\d/.test(v)||(allowPure&&/^[A-Z]+$/.test(v))}
-function findDays(line){const found=new Set();let c=line;const range=/\bmon(?:day)?\s*(?:-|–|—|to|thru|through)\s*fri(?:day)?\b/i;if(range.test(c)){['Monday','Tuesday','Wednesday','Thursday','Friday'].forEach(d=>found.add(d));c=c.replace(range,' ')}for(const k in COMBOS){const re=new RegExp('\\b'+k.replace('-','\\-')+'\\b','i');if(re.test(c)){COMBOS[k].forEach(d=>found.add(d));c=c.replace(re,' ')}}c=c.replace(/\b(monday|mon|tuesday|tues|tue|wednesday|wed|thursday|thurs|thur|thu|friday|fri|saturday|sat|sunday|sun)\b/gi,m=>{found.add(DAY_WORDS[m.toLowerCase()]);return ' '});return {days:DAYS.filter(d=>found.has(d)),cleaned:c}}
+function findDays(line){const found=new Set();let c=line;const range=/\bmon(?:day)?\s*(?:-|ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ|ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â|to|thru|through)\s*fri(?:day)?\b/i;if(range.test(c)){['Monday','Tuesday','Wednesday','Thursday','Friday'].forEach(d=>found.add(d));c=c.replace(range,' ')}for(const k in COMBOS){const re=new RegExp('\\b'+k.replace('-','\\-')+'\\b','i');if(re.test(c)){COMBOS[k].forEach(d=>found.add(d));c=c.replace(re,' ')}}c=c.replace(/\b(monday|mon|tuesday|tues|tue|wednesday|wed|thursday|thurs|thur|thu|friday|fri|saturday|sat|sunday|sun)\b/gi,m=>{found.add(DAY_WORDS[m.toLowerCase()]);return ' '});return {days:DAYS.filter(d=>found.has(d)),cleaned:c}}
 function parseDayCell(text){const t=(text||'').trim();const letters=t.toUpperCase().replace(/[^MTWRF]/g,'');const looks=letters.length>=1&&letters.length<=5&&/^[MTWRF][\s,\/\-.|]*$/i.test(t);if(looks){const tCount=(letters.match(/T/g)||[]).length;const ts=tCount>=2?['Tuesday','Thursday']:['Tuesday'];const out=[];let ti=0;for(const l of letters){if(l==='T'){if(ti<ts.length)out.push(ts[ti++])}else if(l==='M')out.push('Monday');else if(l==='W')out.push('Wednesday');else if(l==='R')out.push('Thursday');else if(l==='F')out.push('Friday')}const u=DAYS.filter(d=>out.includes(d));if(u.length)return u}return findDays(t).days}
 function normTime(h,m,ap){h=+h;m=m?+m:0;const a=ap?ap.toLowerCase().replace(/[^apn]/g,''):'';if(a==='p'&&h<12)h+=12;else if(a==='a'&&h===12)h=0;else if(a==='n'&&h<12)h+=12;else if(!a&&h>=1&&h<=7)h+=12;return pad(Math.min(h,23))+':'+pad(m)}
-function findTimes(line){const re=new RegExp('(\\d{1,2})([:.;])?(\\d{2})?\\s*'+AP+'?\\s*(?:-|–|—|~|to|till|until|thru)\\s*(\\d{1,2})([:.;])?(\\d{2})?\\s*'+AP+'?','gi');let m;while((m=re.exec(line))){const h1=+m[1],h2=+m[5];if(h1>23||h2>23)continue;const st=!!(m[2]||m[6]||m[4]||m[8]);const sh=(h1<=12&&h2<=12);if(!st&&!sh)continue;let s=normTime(h1,m[3],m[4]),e=normTime(h2,m[7],m[8]||m[4]);if(toMin(e)<=toMin(s)){const e2=toMin(e)+720;if(e2<1440&&e2>toMin(s))e=minToHHMM(e2)}return {start:s,end:e,raw:m[0]}}const s2=line.match(new RegExp('(\\d{1,2})([:.;])(\\d{2})\\s*'+AP+'?','i'))||line.match(new RegExp('(\\d{1,2})\\s*'+AP+'\\b','i'));if(s2&&+s2[1]<=23){const s=normTime(s2[1],s2[3],s2[4]);return {start:s,end:minToHHMM(Math.min(toMin(s)+60,1439)),raw:s2[0]}}return null}
-function sweepTimeDebris(s){return s.replace(new RegExp('\\d{1,2}[:.;]\\d{2}(\\s*'+AP+')?','gi'),' ').replace(new RegExp('\\b\\d{1,2}\\s*'+AP+'\\b','gi'),' ').replace(/\b\d{1,2}\s*(?:-|–|—|to|thru)\s*\d{1,2}\s*(?:a\.?m\.?|p\.?m\.?)?/gi,' ').replace(/\b\d{4}\s*(?:h|hr)\b/gi,' ').replace(/[|•·▪<>~]/g,' ')}
+function findTimes(line){const re=new RegExp('(\\d{1,2})([:.;])?(\\d{2})?\\s*'+AP+'?\\s*(?:-|ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ|ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â|~|to|till|until|thru)\\s*(\\d{1,2})([:.;])?(\\d{2})?\\s*'+AP+'?','gi');let m;while((m=re.exec(line))){const h1=+m[1],h2=+m[5];if(h1>23||h2>23)continue;const st=!!(m[2]||m[6]||m[4]||m[8]);const sh=(h1<=12&&h2<=12);if(!st&&!sh)continue;let s=normTime(h1,m[3],m[4]),e=normTime(h2,m[7],m[8]||m[4]);if(toMin(e)<=toMin(s)){const e2=toMin(e)+720;if(e2<1440&&e2>toMin(s))e=minToHHMM(e2)}return {start:s,end:e,raw:m[0]}}const s2=line.match(new RegExp('(\\d{1,2})([:.;])(\\d{2})\\s*'+AP+'?','i'))||line.match(new RegExp('(\\d{1,2})\\s*'+AP+'\\b','i'));if(s2&&+s2[1]<=23){const s=normTime(s2[1],s2[3],s2[4]);return {start:s,end:minToHHMM(Math.min(toMin(s)+60,1439)),raw:s2[0]}}return null}
+function sweepTimeDebris(s){return s.replace(new RegExp('\\d{1,2}[:.;]\\d{2}(\\s*'+AP+')?','gi'),' ').replace(new RegExp('\\b\\d{1,2}\\s*'+AP+'\\b','gi'),' ').replace(/\b\d{1,2}\s*(?:-|ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ|ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â|to|thru)\s*\d{1,2}\s*(?:a\.?m\.?|p\.?m\.?)?/gi,' ').replace(/\b\d{4}\s*(?:h|hr)\b/gi,' ').replace(/[|ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“Ãƒâ€šÃ‚Âª<>~]/g,' ')}
 function sweepStatus(s){return s.replace(/\b(enrolled|official|unofficial|dropped|withdrawn|cancelled|canceled|waitlisted|waitlist|incomplete)\b/gi,' ')}
 function sweepUnits(s){return s.replace(/\b\d{1,2}\.\d\b/g,' ')}
-function separateRoom(text){let m;m=String(text).match(/\b(?:([A-Z]{1,3})\s*-\s*)?([A-Z]{1,3})\s+(lab|room|rm|hall|avr|gym)\b(?:\s*[-–]?\s*(\d{1,4}[A-Z]?))?/i);if(m)return {room:m[0].replace(/\s+/g,' ').trim(),raw:m[0]};m=String(text).match(/\b[A-Za-z]{3,8}(lab|room)\b\s*-?\s*(\d{1,4}[A-Z]?)?/i);if(m)return {room:m[0].replace(/\s+/g,' ').trim(),raw:m[0]};m=String(text).match(/\b(room|rm)\.?\s*([A-Za-z0-9\-]{1,12})/i);if(m)return {room:(m[1][0].toUpperCase()+m[1].slice(1)+' '+m[2]).trim(),raw:m[0]};m=String(text).match(/\b(hall|bldg|building|avr|auditorium|library|online|zoom|teams|gym)\b(?:\s*([A-Za-z0-9\-]{1,12}))?/i);if(m)return {room:(m[1][0].toUpperCase()+m[1].slice(1)+(m[2]?' '+m[2]:'')).trim(),raw:m[0]};m=String(text).match(/\b[A-Z]{1,4}-[A-Z]?\d{3,4}[A-Z]?\b/);if(m)return {room:m[0],raw:m[0]};return null}
+function separateRoom(text){let m;m=String(text).match(/\b(?:([A-Z]{1,3})\s*-\s*)?([A-Z]{1,3})\s+(lab|room|rm|hall|avr|gym)\b(?:\s*[-ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ]?\s*(\d{1,4}[A-Z]?))?/i);if(m)return {room:m[0].replace(/\s+/g,' ').trim(),raw:m[0]};m=String(text).match(/\b[A-Za-z]{3,8}(lab|room)\b\s*-?\s*(\d{1,4}[A-Z]?)?/i);if(m)return {room:m[0].replace(/\s+/g,' ').trim(),raw:m[0]};m=String(text).match(/\b(room|rm)\.?\s*([A-Za-z0-9\-]{1,12})/i);if(m)return {room:(m[1][0].toUpperCase()+m[1].slice(1)+' '+m[2]).trim(),raw:m[0]};m=String(text).match(/\b(hall|bldg|building|avr|auditorium|library|online|zoom|teams|gym)\b(?:\s*([A-Za-z0-9\-]{1,12}))?/i);if(m)return {room:(m[1][0].toUpperCase()+m[1].slice(1)+(m[2]?' '+m[2]:'')).trim(),raw:m[0]};m=String(text).match(/\b[A-Z]{1,4}-[A-Z]?\d{3,4}[A-Z]?\b/);if(m)return {room:m[0],raw:m[0]};return null}
 const isInitW=w=>/^[A-Z]\.$/.test(w);const isLinkW=w=>SURNAME_LINKS.has(w.toLowerCase());const isTitleW=w=>/^[A-Z][a-z]/.test(w);
 function extractInstructorInner(rest){let m;m=rest.match(/\b(prof(?:essor)?|doctor|dr|mr|mister|mrs|ms|engr|atty|sir|ma'am|maam|miss|coach|teacher|instructor|adviser)\s*[.:]?\s+([A-Za-z][A-Za-z.\-']*(?:\s+[A-Za-z][A-Za-z.\-']*){0,4})/i);if(m){const words=m[2].trim().split(/\s+/);const kept=[words[0]];let i=1;while(i<words.length){const w=words[i];const sig=isInitW(w)||isLinkW(w);const prevSig=isInitW(kept[kept.length-1])||isLinkW(kept[kept.length-1]);const nxt=words[i+1];const nxtSig=nxt&&(isInitW(nxt)||isLinkW(nxt));if(sig||(isTitleW(w)&&(prevSig||nxtSig))){kept.push(w);i++;continue}break}while(kept.length>1&&(ROMAN.test(kept[kept.length-1])||/^\d/.test(kept[kept.length-1])||ROOM_WORDS.has(kept[kept.length-1].toLowerCase())))kept.pop();if(!kept.length)return {instructor:'',rest};const key=m[1].toLowerCase().replace(/[^a-z]/g,'');const title=TITLE_MAP[key]||m[1];const mw=m[2].trim().split(/\s+/);const left=mw.slice(kept.length).join(' ');return {instructor:title+'. '+kept.join(' '),rest:rest.replace(m[0],' '+left+' ')}}m=rest.match(/\b(?:with|w\/|by)\s+([A-Z][A-Za-z.\-']+(?:\s+[A-Z][A-Za-z.\-']+){0,3})/);if(m&&!NOT_NAME.test(m[1]))return {instructor:m[1].trim(),rest:rest.replace(m[0],' ')};m=rest.match(/\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s*,\s*([A-Z][a-z.]+(?:\s+[A-Z][a-z.]+){0,2})\b/);if(m&&!NOT_NAME.test(m[1]))return {instructor:m[2].replace(/\s+/g,' ').trim()+' '+m[1],rest:rest.replace(m[0],' ')};m=rest.match(/\b(?:[A-Z][a-z]+\s+)?(?:Dela|Delos|De\s+la|De\s+los|San|Santa)\s+[A-Z][a-z]+\b/);if(m&&!/salle|college|university|school|institute/i.test(m[0])&&!NOT_NAME.test(m[0]))return {instructor:m[0].trim(),rest:rest.replace(m[0],' ')};m=rest.match(/\b([A-Z][a-z]+\.?(?:\s+(?:[A-Z][a-z]+\.?|[A-Z]\.))+)\s*(?=Enrolled|Official\b|Unofficial\b)/);if(m&&!NOT_NAME.test(m[1]))return {instructor:m[1].trim(),rest:rest.replace(m[0],' ')};m=rest.match(/\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\s+[A-Z]\.(?:\s*[A-Z][a-z]+)?\b/);if(m&&!NOT_NAME.test(m[0]))return {instructor:m[0].trim(),rest:rest.replace(m[0],' ')};m=rest.match(/\b(?:[A-Z][a-z]?\.\s*){1,3}[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\b/);if(m&&!NOT_NAME.test(m[0]))return {instructor:m[0].trim(),rest:rest.replace(m[0],' ')};return {instructor:'',rest}}
 function extractInstructor(rest){const r=extractInstructorInner(rest);if(r.instructor)r.instructor=trimName(r.instructor);return r}
-function cleanSubject(s){return sweepStatus(sweepUnits(sweepTimeDebris(s))).replace(/\s{2,}/g,' ').replace(/^[\s:,\-–—]+|[\s:,\-–—]+$/g,'').trim()}
+function cleanSubject(s){return sweepStatus(sweepUnits(sweepTimeDebris(s))).replace(/\s{2,}/g,' ').replace(/^[\s:,\-ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â]+|[\s:,\-ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â]+$/g,'').trim()}
 function dedupeParts(p){const o=[];for(const x of p){if(x&&!o.includes(x))o.push(x)}return o}
 function dedupeRoom(r){return [...new Set(String(r||'').split(' / ').map(s=>s.trim()).filter(Boolean))].join(' / ')}
 function wordScore(s){return ((s||'').match(/[A-Za-z]{3,}/g)||[]).length}
@@ -913,7 +938,7 @@ function inferYear(month,day){const n=manilaNow();let y=n.getFullYear();const ca
 function parseSchoolCalText(text){
   const out=[];const seen=new Set();
   const MON='(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*';
-  const monRe=new RegExp('\\b'+MON+'\\.?\\s+(\\d{1,2})(?:\\s*(?:-|–|to|thru)\\s*(?:'+MON+'\\.?\\s+)?(\\d{1,2})?)?','i');
+  const monRe=new RegExp('\\b'+MON+'\\.?\\s+(\\d{1,2})(?:\\s*(?:-|ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ|to|thru)\\s*(?:'+MON+'\\.?\\s+)?(\\d{1,2})?)?','i');
   for(let raw of String(text).split(/\r?\n/)){
     let line=raw.trim();if(!line||line.length<6||line.length>160)continue;
     let date=null,endDate=null,matchStr='';
@@ -944,14 +969,14 @@ let scDraft=[];
 $('#scPreview').onclick=()=>{if($('#scPreview').src)openZoom($('#scPreview').src)};
 async function runSchoolOCR(file){
 $('#scOcrBox').hidden=false;$('#scReview').hidden=true;
-const st=$('#scStatus');st.textContent='Reading image…';$('#scBar').style.width='2%';
+const st=$('#scStatus');st.textContent='Reading imageÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦';$('#scBar').style.width='2%';
 $('#scPreview').src=URL.createObjectURL(file);
 if(!window.Tesseract){st.textContent='OCR engine failed to load (offline?).';return}
 try{
-const worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){$('#scBar').style.width=Math.round(m.progress*100)+'%';st.textContent=`Scanning… ${Math.round(m.progress*100)}%`}}});
+const worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){$('#scBar').style.width=Math.round(m.progress*100)+'%';st.textContent=`ScanningÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ ${Math.round(m.progress*100)}%`}}});
 let result;try{result=await worker.recognize(file,{}, {text:true,blocks:true})}catch(e){result=await worker.recognize(file)}
 await worker.terminate();
-$('#scBar').style.width='100%';st.textContent='OCR done ✔ — review & edit below, then save.';
+$('#scBar').style.width='100%';st.textContent='OCR done ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â review & edit below, then save.';
 scDraft=parseSchoolCalText(result.data.text||'').map(s=>Object.assign({inc:true},s));
 renderScDraft();
 $('#scReview').hidden=false;
@@ -967,7 +992,7 @@ wrap.innerHTML=scDraft.map((s,i)=>`
 <input type="checkbox" ${s.inc?'checked':''} data-scf="inc" title="Include">
 <input type="color" value="${s.color}" data-scf="color" title="Color">
 <input type="date" value="${s.date||''}" data-scf="date" title="Start date">
-<span class="sc-arrow">→</span>
+<span class="sc-arrow">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢</span>
 <input type="date" value="${s.endDate||''}" data-scf="endDate" title="End date (optional)">
 </div>
 <div class="sc-row-bottom"><input type="text" value="${esc(s.title)}" data-scf="title" placeholder="Title (e.g. Midterm Exams)"></div>
@@ -985,26 +1010,26 @@ else if(f==='title')s.title=e.target.value;
 });
 $('#scApply').onclick=()=>{
 const add=scDraft.filter(s=>s.inc&&s.title&&s.date);
-if(!add.length){toast('Nothing to add — tick at least one date with a title');return}
+if(!add.length){toast('Nothing to add ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â tick at least one date with a title');return}
 let added=0;
 add.forEach(s=>{if(!schoolCal.some(x=>x.date===s.date&&x.title.toLowerCase()===s.title.toLowerCase())){schoolCal.push({id:uid(),title:s.title,date:s.date,endDate:s.endDate||null,color:s.color||'#ff5d55',notify:true});added++}});
 saveSchoolCal();renderSchoolList();
 $('#scReview').hidden=true;scDraft=[];
 render(false);setTicker(true);
-toast(`Added ${added} school date(s) ✔`);
+toast(`Added ${added} school date(s) ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â`);
 };
 function renderSchoolList(){
   const wrap=$('#scList');
-  if(!schoolCal.length){wrap.innerHTML='<p class="ck-empty">No important dates yet — upload a school calendar image above.</p>';return}
+  if(!schoolCal.length){wrap.innerHTML='<p class="ck-empty">No important dates yet ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â upload a school calendar image above.</p>';return}
   wrap.innerHTML=schoolCal.map(s=>`
     <div class="sc-row" data-sc="${s.id}">
       <div class="sc-row-top">
         <input type="color" value="${s.color}" data-scf="color" title="Color">
         <input type="date" value="${s.date||''}" data-scf="date" title="Start date">
-        <span class="sc-arrow">→</span>
+        <span class="sc-arrow">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢</span>
         <input type="date" value="${s.endDate||''}" data-scf="endDate" title="End date (leave blank for single day)">
-        <button data-scedit="${s.id}" title="Edit">✎</button>
-        <button data-scdel="${s.id}" title="Delete">✕</button>
+        <button data-scedit="${s.id}" title="Edit">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“Ãƒâ€¦Ã‚Â½</button>
+        <button data-scdel="${s.id}" title="Delete">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button>
       </div>
       <div class="sc-row-bottom">
         <input type="text" value="${esc(s.title)}" data-scf="title" placeholder="Title (e.g. Midterm Exams)">
@@ -1032,7 +1057,7 @@ const end=$('#seEnd').value||null;
 if(end&&end<date){toast('End must be on/after start');return}
 s.title=title;s.date=date;s.endDate=end;s.color=$('#seColor').value;s.notify=$('#seNotify').checked;
 saveSchoolCal();$('#ovSchoolEdit').hidden=true;render(false);
-toast('School date updated ✔');
+toast('School date updated ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â');
 };
 $('#scDrop').onclick=()=>$('#scFile').click();
 $('#scFile').onchange=e=>{const f=e.target.files[0];if(f)runSchoolOCR(f);e.target.value=''};
@@ -1155,7 +1180,7 @@ function parseScheduleText(text){
     if(cm&&!CODE_EXCL.has(cm[1].toLowerCase())){if(!code)code=cm[1].toUpperCase()+' '+cm[2];rest=rest.replace(cm[0],' ')}
     if(code)rest=rest.replace(/\b[A-Z]{2,5}\s?-?\s?\d{3,4}[A-Z]?\b/g,' ');
     rest=sweepStatus(sweepUnits(sweepTimeDebris(rest)));
-    let subject=rest.replace(/\s{2,}/g,' ').replace(/^[\s:,\-–—]+|[\s:,\-–—]+$/g,'').trim().split(/\s+/).slice(0,8).join(' ');
+    let subject=rest.replace(/\s{2,}/g,' ').replace(/^[\s:,\-ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â]+|[\s:,\-ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â]+$/g,'').trim().split(/\s+/).slice(0,8).join(' ');
     if(!subject)subject=code||'Class';
     for(const d of useDays){const e={day:d,start:t.start,end:fixEnd(t),subject,code,instructor:trimName(instructor),room:sweepStatus(room),exceptions:[]};entries.push(e);lastEntry=e;if(entries.length>=80)return entries}
     lastHadTime=true;
@@ -1166,8 +1191,8 @@ function metaHTML(c){
   const b=[];
   if(settings.showCode&&c.code) b.push(`<span class="chip-code">${esc(c.code)}</span>`);
   if(settings.showInstructor&&c.instructor) b.push(`<span class="c-inst">${esc(c.instructor)}</span>`);
-  if(settings.showRoom&&c.room) b.push(`<span class="c-room">◈ ${esc(c.room)}</span>`);
-  if(c._exc && c._exc.note) b.push(`<span class="exc-badge note">📝 ${esc(c._exc.note)}</span>`);
+  if(settings.showRoom&&c.room) b.push(`<span class="c-room">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€¹Ã¢â‚¬Â  ${esc(c.room)}</span>`);
+  if(c._exc && c._exc.note) b.push(`<span class="exc-badge note">ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒâ€šÃ‚Â ${esc(c._exc.note)}</span>`);
   return b.length?`<div class="c-meta">${b.join('')}</div>`:'';
 }
 function actionsHTML(id,day){
@@ -1175,16 +1200,16 @@ function actionsHTML(id,day){
 }
 function cardHTML(day,c,i,animate,iso){
   const eff=effectiveClass(c,iso||todayISO());
-  if(!eff) return `<div class="card exc-cancelled" data-id="${c.id}" data-day="${day}" data-start="${c.start}" data-end="${c.end}" style="--c:${c.color||colorFor(c.subject||c.code)};${animate?`animation-delay:${i*35}ms`:'animation:none'}" data-cls="${c.id}"><div class="c-top"><span class="c-time">${fmt12(c.start)} – ${fmt12(c.end)}</span><span class="exc-badge cancel">⏸ CANCELLED</span></div><h3 class="c-subj">${esc(c.subject||'Untitled')}</h3>${metaHTML(c)}<div class="exc-row-banner"><b>⏸ SKIPPED TODAY</b><span>${esc((c._exc&&c._exc.note)||'')}</span></div></div>`;
+  if(!eff) return `<div class="card exc-cancelled" data-id="${c.id}" data-day="${day}" data-start="${c.start}" data-end="${c.end}" style="--c:${c.color||colorFor(c.subject||c.code)};${animate?`animation-delay:${i*35}ms`:'animation:none'}" data-cls="${c.id}"><div class="c-top"><span class="c-time">${fmt12(c.start)} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ ${fmt12(c.end)}</span><span class="exc-badge cancel">ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â¸ CANCELLED</span></div><h3 class="c-subj">${esc(c.subject||'Untitled')}</h3>${metaHTML(c)}<div class="exc-row-banner"><b>ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â¸ SKIPPED TODAY</b><span>${esc((c._exc&&c._exc.note)||'')}</span></div></div>`;
   const col=eff.color||colorFor(eff.subject||eff.code);
-  const timeHTML=settings.showTime?`<span class="c-time">${fmt12(eff.start)} – ${fmt12(eff.end)}</span>`:`<span class="c-time" style="color:${col}">●</span>`;
+  const timeHTML=settings.showTime?`<span class="c-time">${fmt12(eff.start)} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ ${fmt12(eff.end)}</span>`:`<span class="c-time" style="color:${col}">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚Â</span>`;
   const chip=excChipHTML(eff);
   const extraClass=eff._exc?(eff._exc.type==='online'?' exc-online':'') :'';
   return `<article class="card${extraClass}" data-id="${eff.id}" data-day="${day}" data-start="${eff.start}" data-end="${eff.end}" style="--c:${col};${animate?`animation-delay:${i*35}ms`:'animation:none'}" data-cls="${eff.id}"><div class="c-top">${timeHTML}<span class="live-badge" hidden></span>${chip}</div><h3 class="c-subj">${esc(eff.subject||'Untitled')}</h3>${metaHTML(eff)}<div class="c-progress"><i></i></div></article>`;
 }
 function dayColHTML(day,i,monday,animate,iso){
   const tIdx=idxToday();const list=displayListApplied(day,iso||todayISO());const dn=new Date(monday);dn.setDate(monday.getDate()+i);
-  return `<div class="day-col${i===tIdx?' today':''}"><div class="day-head"><span class="day-name">${ABBR[i]}</span><span class="day-date">${dn.getDate()}</span>${i===tIdx?'<span class="today-tag">TODAY</span>':''}<span class="day-count">${list.length}</span><button class="day-add" data-day="${day}" title="Add class on ${day}">＋</button></div><div class="col-body" data-day="${day}">${list.length?list.map((c,j)=>cardHTML(day,c,j,animate,iso)).join(''):`<button class="col-empty" data-day="${day}">No classes<br>＋ add one</button>`}</div></div>`;
+  return `<div class="day-col${i===tIdx?' today':''}"><div class="day-head"><span class="day-name">${ABBR[i]}</span><span class="day-date">${dn.getDate()}</span>${i===tIdx?'<span class="today-tag">TODAY</span>':''}<span class="day-count">${list.length}</span><button class="day-add" data-day="${day}" title="Add class on ${day}">ÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¼ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹</button></div><div class="col-body" data-day="${day}">${list.length?list.map((c,j)=>cardHTML(day,c,j,animate,iso)).join(''):`<button class="col-empty" data-day="${day}">No classes<br>ÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¼ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ add one</button>`}</div></div>`;
 }
 let openDayListISO=null;
 function refreshDayList(){render(false);setTicker(true);if(openDayListISO&&!$('#ovDayList').hidden)openDayList(openDayListISO)}
@@ -1193,7 +1218,7 @@ const y=calViewY,m=calViewM;
 const first=new Date(y,m,1);const firstDow=first.getDay();
 const daysIn=new Date(y,m+1,0).getDate();
 const tISO=todayISO();
-let html=`<div class="calview"><div class="cal-head"><button class="btn sm" id="calPrevM">‹</button><b class="cal-title">${first.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><span style="display:flex;gap:6px"><button class="btn sm" id="calToday">Today</button><button class="btn sm" id="calNextM">›</button></span></div><div class="cal-grid">`+['S','M','T','W','T','F','S'].map(d=>`<span class="cal-dowhead">${d}</span>`).join('');
+let html=`<div class="calview"><div class="cal-head"><button class="btn sm" id="calPrevM">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¹</button><b class="cal-title">${first.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><span style="display:flex;gap:6px"><button class="btn sm" id="calToday">Today</button><button class="btn sm" id="calNextM">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Âº</button></span></div><div class="cal-grid">`+['S','M','T','W','T','F','S'].map(d=>`<span class="cal-dowhead">${d}</span>`).join('');
 for(let i=0;i<firstDow;i++)html+=`<span class="cal-cell blank"></span>`;
 for(let d=1;d<=daysIn;d++){
 const iso=isoOf(y,m,d);
@@ -1214,7 +1239,7 @@ const d=new Date(iso+'T00:00:00');
 $('#dlTitle').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
 const items=itemsOnDate(iso).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
 $('#dlList').innerHTML=items.length?items.map(it=>{
-const extra=it.exc?` · <span class="exc-badge ${it.exc.type}">${it.exc.type==='cancel'?'CANCELLED':it.exc.type==='online'?'ONLINE':it.exc.type==='time'?'RESCHEDULED':'ROOM CHANGED'}</span>`:'';
+const extra=it.exc?` ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· <span class="exc-badge ${it.exc.type}">${it.exc.type==='cancel'?'CANCELLED':it.exc.type==='online'?'ONLINE':it.exc.type==='time'?'RESCHEDULED':'ROOM CHANGED'}</span>`:'';
   const clickable=(it.type==='event'||it.type==='task'||it.type==='class'||it.type==='school');
   const titleMap={class:'Tap to edit',event:'Tap to edit',task:'Tap to edit',school:'Tap to manage'};
   return `<div class="ev-row" ${clickable?`data-view="${it.id}" data-type="${it.type}" title="${titleMap[it.type]||'Tap'}"`:'style="cursor:default"'}><span class="ev-dot" style="background:${it.color}"></span><div class="ev-main"><b>${esc(it.title)}</b><span class="ev-time">${it.time&&it.time!=='00:00'?fmt12(it.time):'All day'}${extra}</span></div><span class="ev-type${it.type==='school'?' date':''}">${it.type==='class'?'CLASS':(it.type==='task'?'TASK':(it.type==='school'?'DATE':'EVENT'))}</span></div>`;
@@ -1259,36 +1284,36 @@ function eventsPanelHTML(){
       const dn=new Date(monday);dn.setDate(monday.getDate()+i);
       const iso=isoOf(dn.getFullYear(),dn.getMonth(),dn.getDate());
       const dow=DAYS[(dn.getDay()+6)%7];
-      events.forEach(ev=>{if(eventOnDate(ev,iso,dow))evs.push({...ev, _iso:iso})});
-      schoolCal.forEach(s=>{if(schoolOnDate(s,iso))evs.push({...s, _iso:iso, _type:'school'})});
+      events.forEach(ev=>{if(ev.type!=='task'&&eventOnDate(ev,iso,dow))evs.push(Object.assign({},ev,{_iso:iso}))});
+      schoolCal.forEach(s=>{if(schoolOnDate(s,iso))evs.push(Object.assign({},s,{_iso:iso,_type:'school'}))});
     }
   } else {
     const iso=todayISO(),dow=DAYS[idxToday()];
-    events.forEach(ev=>{if(eventOnDate(ev,iso,dow))evs.push({...ev, _iso:iso})});
-    schoolCal.forEach(s=>{if(schoolOnDate(s,iso))evs.push({...s, _iso:iso, _type:'school'})});
+    events.forEach(ev=>{if(ev.type!=='task'&&eventOnDate(ev,iso,dow))evs.push(Object.assign({},ev,{_iso:iso}))});
+    schoolCal.forEach(s=>{if(schoolOnDate(s,iso))evs.push(Object.assign({},s,{_iso:iso,_type:'school'}))});
   }
   const seen=new Set(),out=[];
   evs.forEach(ev=>{if(!seen.has(ev.id)){seen.add(ev.id);out.push(ev)}});
-  out.sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-  if(!out.length){return `<section class="ev-panel"><div class="ev-head"><h3>${isWeek?'This Week Events & Tasks':'Today Events & Tasks'}</h3><span style="display:flex;gap:6px"><button class="btn sm" data-act="ev-add">＋ Add</button></span></div><div class="ev-empty">No events or tasks yet — add one below.</div></section>`}
-  let html=`<section class="ev-panel"><div class="ev-head"><h3>${isWeek?'\u{1F4CC} This Week\u2019s Events & Tasks':'\u{1F4CC} Today\u2019s Events & Tasks'}</h3><span style="display:flex;gap:6px"><button class="btn sm" data-act="ev-add">＋ Add</button></span></div>`;
-  out.forEach(ev=>{
+  out.sort((a,b)=>(a._iso||'').localeCompare(b._iso||'')||(a.time||'').localeCompare(b.time||''));
+  const rows = out.map(ev=>{
     const isSchool=ev._type==='school';
-    const extra=ev.done&&!isSchool?`<input type="checkbox" class="ev-done" data-ev="${ev.id}" ${ev.done?'checked':''}>`:'';
-    html+=`<div class="ev-row ${ev.done&&!isSchool?'done':''}" ${isSchool?`data-view="${ev.id}" data-school="1" title="Tap to manage"`:(ev.done?'style="cursor:default"':`data-view="${ev.id}" title="Tap to view & edit"`)}>
-      <span class="ev-dot" style="background:${ev.color||'#ff5d55'}"></span>
-      <div class="ev-main"><b>${esc(ev.title)}</b><span class="ev-time">${isSchool?'School date':(ev.time&&ev.time!=='00:00'?fmt12(ev.time):'All day')}</span></div>
-      <span class="ev-type${isSchool?' date':''}">${isSchool?'DATE':(ev.type==='task'?'TASK':'EVENT')}</span>
-      ${extra}
-    </div>`;
-  });
-  html+='</section>';
-  return html;
+    const when = isSchool ? (ev.end&&ev.end!==ev.date?fmtDateShort(ev.date)+' - '+fmtDateShort(ev.end):fmtDateShort(ev.date)) : (ev.when==='weekly'?('Every '+ev.day):(ev.when==='range'&&ev.endDate?(fmtDateShort(ev.date)+' - '+fmtDateShort(ev.endDate)):fmtDateShort(ev.date||'')));
+    const time = (!isSchool && ev.time && ev.time!=='00:00') ? (fmt12(ev.time)+(ev.end?(' - '+fmt12(ev.end)):'')) : 'All day';
+    const cat = !isSchool && ev.cat ? catById(ev.cat) : null;
+    return '<div class="ev-row" data-view="'+ev.id+'" '+(isSchool?'data-school="1"':'')+' title="Tap to open">'
+      + '<span class="ev-dot" style="background:'+(ev.color||(cat?cat.color:'#ff5d55'))+'"></span>'
+      + '<div class="ev-main"><b>'+esc(ev.title||'Untitled')+'</b><span class="ev-time">'+esc(when)+' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+esc(time)+(cat?(' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+esc(cat.name)):'')+'</span></div>'
+      + '<span class="ev-type'+(isSchool?' date':'')+'">'+(isSchool?'DATE':'EVENT')+'</span></div>';
+  }).join('');
+  return '<section class="ev-panel"><div class="ev-head"><div><span class="kicker dark">Schedule</span><h3>'+(isWeek?"This Week's Events":"Today's Events")+'</h3></div><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="ev-add" data-type="event">+ Event</button></span></div>'+(rows||'<div class="ev-none">No events for this period.</div>')+'</section>';
+}
+function renderEventsMount(){
+  const m=document.getElementById('eventsPanelMount'); if(!m) return; m.innerHTML=eventsPanelHTML();
 }
 function renderWeek(animate){
   const now=manilaNow();const monday=new Date(now);monday.setDate(now.getDate()-idxToday());
   const phone=mqPhone.matches;let html='';
-  if(phone){const tIdx=idxToday();html+='<div class="day-tabs" role="tablist">';DAYS.forEach((d,i)=>{html+=`<button class="dtab${d===mobileDay?' on':''}${i===tIdx?' today':''}" data-mday="${d}" role="tab" aria-selected="${d===mobileDay}">${ABBR[i]}<span class="dtab-n">${schedule[d].length||'–'}</span></button>`});html+='</div>';if(!DAYS.includes(mobileDay))mobileDay=DAYS[tIdx]}
+  if(phone){const tIdx=idxToday();html+='<div class="day-tabs" role="tablist">';DAYS.forEach((d,i)=>{html+=`<button class="dtab${d===mobileDay?' on':''}${i===tIdx?' today':''}" data-mday="${d}" role="tab" aria-selected="${d===mobileDay}">${ABBR[i]}<span class="dtab-n">${schedule[d].length||'ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ'}</span></button>`});html+='</div>';if(!DAYS.includes(mobileDay))mobileDay=DAYS[tIdx]}
   html+='<div class="board-scroll"><div class="board">';
   const show=phone?[mobileDay]:DAYS;
   for(const day of show){
@@ -1297,21 +1322,20 @@ function renderWeek(animate){
     const iso=isoOf(dn.getFullYear(),dn.getMonth(),dn.getDate());
     html+=dayColHTML(day,idx,monday,animate,iso);
   }
-  html+='</div></div><p class="swipe-hint" id="swipeHint" hidden>← swipe to browse the week →</p>';
-  html+=eventsPanelHTML();
-  $('#board').innerHTML=html;requestAnimationFrame(fixBoardScroll);
+  html+='</div></div><p class="swipe-hint" id="swipeHint" hidden>swipe to browse the week</p>';
+  $('#board').innerHTML=html;requestAnimationFrame(fixBoardScroll); renderEventsMount();
 }
 function fixBoardScroll(){const sc=$('.board-scroll'),hint=$('#swipeHint');if(!sc)return;const ov=sc.scrollWidth>sc.clientWidth+4;if(hint)hint.hidden=!(ov&&!mqPhone.matches&&settings.mode==='week');if(ov&&!mqPhone.matches&&settings.mode==='week'){const prev=sc.style.scrollBehavior;sc.style.scrollBehavior='auto';sc.scrollLeft=0;sc.style.scrollBehavior=prev}}
 function renderToday(animate){
   const tIdx=idxToday(),day=DAYS[tIdx],list=displayListApplied(day,todayISO());let html='<div class="today-wrap">';
-  if(!list.length){html+=`<div class="free-day"><h3>${ABBR[tIdx]} — all clear ✦</h3><p>${FREE_MSG[tIdx]}</p></div>`}
-  else{html+=`<div class="today-summary"><b>${list.length} block${list.length>1?'s':''}</b> · first at <b>${fmt12(list[0].start)}</b> · last ends <b>${fmt12(list[list.length-1].end)}</b></div>`;
+  if(!list.length){html+=`<div class="free-day"><h3>${ABBR[tIdx]} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â all clear ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“Ãƒâ€šÃ‚Â¦</h3><p>${FREE_MSG[tIdx]}</p></div>`}
+  else{html+=`<div class="today-summary"><b>${list.length} block${list.length>1?'s':''}</b> ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· first at <b>${fmt12(list[0].start)}</b> ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· last ends <b>${fmt12(list[list.length-1].end)}</b></div>`;
     list.forEach((eff,i)=>{
       const col=eff.color||colorFor(eff.subject||eff.code);
       const chip=excChipHTML(eff);
       const extraClass=eff._exc?(eff._exc.type==='online'?' exc-online':''):'';
       html+=`<div class="trow${extraClass}" data-id="${eff.id}" data-day="${day}" data-start="${eff.start}" data-end="${eff.end}" style="--c:${col};${animate?`animation-delay:${i*60}ms`:'animation:none'}" data-cls="${eff.id}">
-        <div class="t-time">${settings.showTime?`${fmt12(eff.start)}<small>→ ${fmt12(eff.end)}</small>`:'·'}</div>
+        <div class="t-time">${settings.showTime?`${fmt12(eff.start)}<small>ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ ${fmt12(eff.end)}</small>`:'ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·'}</div>
         <div class="t-node"><i></i></div>
         <div class="t-body">
           <div class="t-top"><h3>${esc(eff.subject||'Untitled')}</h3><span class="live-badge" hidden></span>${chip}</div>
@@ -1322,18 +1346,43 @@ function renderToday(animate){
       </div>`;
     });
   }
-  html+='</div>'+eventsPanelHTML();
-  $('#board').innerHTML=html;
+  html+='</div>';
+  $('#board').innerHTML=html; renderEventsMount();
 }
 function renderEmpty(){
-  $('#board').innerHTML=`<section class="hero-empty"><div class="he-copy"><h2>Turn a <em>photo</em> of your schedule into a <em>live</em> timetable.</h2><ol class="steps"><li>Upload or paste a screenshot — auto-enhanced OCR reads it and the table header maps every column.</li><li>Review every block side by side with your image (click to zoom). Every field is editable.</li><li>Declare exceptions (skip, online, reschedule), 📌 events/tasks, 🎓 school dates, 🔔 notifications.</li></ol><div class="he-cta"><button class="btn primary" id="heroUpload">▣ Upload schedule image</button><p class="hint">…or press <kbd>Ctrl</kbd> + <kbd>V</kbd> anywhere with a screenshot copied.</p></div></div><div class="he-drop" id="heroDrop" role="button" tabindex="0"><div><span class="glyph">▦</span><b>DROP YOUR SCHEDULE HERE</b><span>png · jpg · screenshot</span></div></div></section>`+eventsPanelHTML();
-  $('#heroUpload').onclick=openExtract;
+  const hero = `<section class="hero-empty"><div class="he-copy"><h2>Turn a <em>photo</em> of your schedule into a <em>live</em> timetable.</h2><ol class="steps"><li>Upload a screenshot from Settings or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd> ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â OCR reads it and maps every column.</li><li>Review every block side by side with your image (click to zoom). Every field is editable.</li><li>Track events, tasks, and reminders in the Notes panel below your schedule.</li></ol><div class="he-cta"><button class="btn primary" id="heroUpload">Upload schedule image</button><p class="hint">You can also open <b>Settings</b> to upload, export, or manage your account.</p></div></div><div class="he-drop" id="heroDrop" role="button" tabindex="0"><div><span class="glyph">+</span><b>DROP YOUR SCHEDULE HERE</b><span>png / jpg / screenshot</span></div></div></section>`;
+  $('#board').innerHTML=hero; renderEventsMount();
   const hd=$('#heroDrop');hd.onclick=openExtract;
+  $('#heroUpload').onclick=openExtract;
+  hd.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openExtract()}};
   hd.ondragover=e=>{e.preventDefault();hd.classList.add('over')};hd.ondragleave=()=>hd.classList.remove('over');
   hd.ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/')){openExtract();runOCR(f)}};
 }
+function renderNotes(){
+  const taskList = $('#taskList'), remList=$('#reminderList');
+  if(!taskList||!remList) return;
+  const tasks = events.filter(e=>e.type==='task' && !e.notify);
+  const reminders = events.filter(e=>e.type==='task' && !!e.notify);
+  const sortFn = (a,b)=> Number(!!a.done)-Number(!!b.done) || (a.date||'').localeCompare(b.date||'') || (a.start||'').localeCompare(b.start||'') || (a.title||'').localeCompare(b.title||'');
+  tasks.sort(sortFn); reminders.sort(sortFn);
+  const tc=$('#taskCount'); if(tc) tc.textContent=tasks.length;
+  const rc=$('#reminderCount'); if(rc) rc.textContent=reminders.length;
+  const row = (ev,isReminder)=>{
+    const when = ev.when==='weekly' ? ('Every '+ev.day) : (ev.when==='range'&&ev.endDate ? (fmtDateShort(ev.date)+' - '+fmtDateShort(ev.endDate)) : (ev.date?fmtDateShort(ev.date):'No date'));
+    const time = (ev.start && ev.start!=='00:00') ? (fmt12(ev.start) + (ev.end?(' - '+fmt12(ev.end)):'')) : 'No time';
+    const meta = isReminder ? (when+' Ãƒâ€šÃ‚Â· '+time + (ev.lead?(' Ãƒâ€šÃ‚Â· '+ev.lead+' min before'):' Ãƒâ€šÃ‚Â· at time')) : ((ev.desc||'').trim() ? esc((ev.desc||'').trim()).slice(0,90) : (when + ((ev.start&&ev.start!=='00:00')?(' Ãƒâ€šÃ‚Â· '+time):'')));
+    return '<div class="note-item '+(ev.done?'done':'')+'" data-view="'+ev.id+'" title="Tap to edit">'
+      + '<input type="checkbox" class="note-check" data-evdone="'+ev.id+'" '+(ev.done?'checked':'')+'>'
+      + '<div class="note-main"><span class="note-title">'+esc(ev.title||'Untitled')+'</span><span class="note-meta">'+meta+'</span></div>'
+      + '<span class="note-badge '+(isReminder?'reminder':'')+'">'+(isReminder?'REMINDER':'TASK')+'</span>'
+      + '</div>';
+  };
+  taskList.innerHTML = tasks.length ? tasks.map(e=>row(e,false)).join('') : '<div class="note-empty">No tasks yet. Add one for things to do.</div>';
+  remList.innerHTML = reminders.length ? reminders.map(e=>row(e,true)).join('') : '<div class="note-empty">No reminders yet. Add one for a note with a time.</div>';
+}
 function render(animate=true){
-  if(settings.mode==='calendar'){renderCalendar();setTicker(false);updateNowMarks();return}
+  renderNotes();
+  if(settings.mode==='calendar'){renderCalendar();renderEventsMount();setTicker(false);updateNowMarks();return}
   if(totalClasses()===0){renderEmpty();setTicker(false);updateNowMarks();return}
   settings.mode==='week'?renderWeek(animate):renderToday(animate);
   setTicker(false);updateNowMarks();
@@ -1354,20 +1403,29 @@ function updateNowMarks(){
     const bar=n.querySelector('.c-progress i');
     if(n.dataset.day!==today){if(bar)bar.style.width='0%';return}
     const s=toMin(n.dataset.start),e=toMin(n.dataset.end);
-    if(cur&&n.dataset.id===cur.id){n.classList.add('is-now');if(badge){badge.hidden=false;badge.textContent='NOW · ENDS '+fmt12(n.dataset.end)}if(bar)bar.style.width=Math.min(100,(nowMin-s)/(e-s)*100)+'%'}
-    else if(nxt&&n.dataset.id===nxt.id){n.classList.add('is-next');if(badge){badge.hidden=false;badge.textContent='NEXT · '+fmtIn(toMin(n.dataset.start)-nowMin).toUpperCase()}if(bar)bar.style.width='0%'}
+    if(cur&&n.dataset.id===cur.id){n.classList.add('is-now');if(badge){badge.hidden=false;badge.textContent='NOW ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ENDS '+fmt12(n.dataset.end)}if(bar)bar.style.width=Math.min(100,(nowMin-s)/(e-s)*100)+'%'}
+    else if(nxt&&n.dataset.id===nxt.id){n.classList.add('is-next');if(badge){badge.hidden=false;badge.textContent='NEXT ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+fmtIn(toMin(n.dataset.start)-nowMin).toUpperCase()}if(bar)bar.style.width='0%'}
     else{if(nowMin>=e){n.classList.add('is-done');if(bar)bar.style.width='100%'}else if(bar)bar.style.width='0%'}
   });
   const chip=$('#nextChip');
-  if(cur){chip.className='next-chip now';chip.textContent=`● LIVE — ${cur.subject}${cur.code?' ['+cur.code+']':''} · ends ${fmt12(cur.end)} (${fmtIn(toMin(cur.end)-nowMin)})`}
-  else{const nx=findNext(now);if(nx){chip.className='next-chip';chip.textContent=`NEXT ▸ ${nx.cls.subject}${nx.cls.code?' ['+nx.cls.code+']':''} · ${nx.label} · ${fmtIn(nx.in)}`}else{chip.className='next-chip idle';chip.textContent=totalClasses()?'No more classes this week':'Add classes to bring this board to life'}}
+  if(cur){chip.className='next-chip now';chip.textContent=`ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒâ€šÃ‚Â LIVE ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${cur.subject}${cur.code?' ['+cur.code+']':''} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ends ${fmt12(cur.end)} (${fmtIn(toMin(cur.end)-nowMin)})`}
+  else{const nx=findNext(now);if(nx){chip.className='next-chip';chip.textContent=`NEXT ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“Ãƒâ€šÃ‚Â¸ ${nx.cls.subject}${nx.cls.code?' ['+nx.cls.code+']':''} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ${nx.label} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ${fmtIn(nx.in)}`}else{chip.className='next-chip idle';chip.textContent=totalClasses()?'No more classes this week':'Add classes to bring this board to life'}}
 }
 function setDayHeader(){const now=manilaNow();$('#bigDay').textContent=now.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase();$('#dateLine').textContent='';}
-function setTicker(force){const list=displayListApplied(DAYS[idxToday()],todayISO());const txt=list.length?list.map(c=>`${fmt12(c.start)} ${c.subject}${c.code?' ['+c.code+']':''}`).join('   ◆   '):FREE_MSG[idxToday()];const full=(txt+'   ◆   ').repeat(Math.max(2,Math.ceil(160/txt.length)));if(!force&&full===lastTicker)return;lastTicker=full;$('#tk1').textContent=full;$('#tk2').textContent=full;$('#tickerTrack').style.setProperty('--td',Math.max(22,full.length*0.24)+'s')}
+function setTicker(force){const list=displayListApplied(DAYS[idxToday()],todayISO());const txt=list.length?list.map(c=>`${fmt12(c.start)} ${c.subject}${c.code?' ['+c.code+']':''}`).join('   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚Â    '):FREE_MSG[idxToday()];const full=(txt+'   ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚Â    ').repeat(Math.max(2,Math.ceil(160/txt.length)));if(!force&&full===lastTicker)return;lastTicker=full;$('#tk1').textContent=full;$('#tk2').textContent=full;$('#tickerTrack').style.setProperty('--td',Math.max(22,full.length*0.24)+'s')}
 setInterval(()=>{if(document.body.classList.contains('auth-locked'))return;updateNowMarks();const ds=manilaNow().toDateString();if(ds!==lastDate){lastDate=ds;mobileDay=DAYS[idxToday()];setDayHeader();render(false);setTicker(true)}},1000);
 function disableAutoSortIfNeeded(){}
   const board=$('#board');
+function handleNoteActionClick(e){
+  const done=e.target.closest('[data-evdone]'); if(done){ const ev=events.find(x=>x.id===done.dataset.evdone); if(ev){ ev.done=!!done.checked; saveEvents(); render(false); } return true; }
+  const vt=e.target.closest('[data-view]'); if(vt){ if(vt.dataset.school){openSchoolCal();return true} openEvView(vt.dataset.view); return true; }
+  const vb=e.target.closest('[data-act="ev-add"]'); if(vb){ openEventEditor(null, vb.dataset.type||'event'); return true; }
+  return false;
+}
+const notesPanelEl=document.getElementById('notesPanel'); if(notesPanelEl) notesPanelEl.addEventListener('click',e=>{ if(handleNoteActionClick(e)) return; });
+const eventsMountEl=document.getElementById('eventsPanelMount'); if(eventsMountEl) eventsMountEl.addEventListener('click',e=>{ if(handleNoteActionClick(e)) return; });
 board.addEventListener('click',e=>{
+  if(handleNoteActionClick(e)) return;
 const tab=e.target.closest('.dtab');if(tab){mobileDay=tab.dataset.mday;render(false);return}
 if(e.target.closest('[data-act="school-manage"]')){openSchool();return}
 const cell=e.target.closest('.cal-cell[data-iso]');if(cell){openDayList(cell.dataset.iso);return}
@@ -1405,14 +1463,14 @@ if(e.target.closest('[data-act="cat-manage"]')){openCats();return}
   }
   const add=e.target.closest('.day-add,.col-empty');if(add)openEditor(null,add.dataset.day);
 });
-board.addEventListener('change',e=>{if(e.target.classList.contains('ev-done')){const ev=events.find(x=>x.id===e.target.dataset.ev);if(ev){ev.done=e.target.checked;saveEvents();render(false);toast(ev.done?'Task done ✔':'Reopened')}}});
+board.addEventListener('change',e=>{if(e.target.classList.contains('ev-done')){const ev=events.find(x=>x.id===e.target.dataset.ev);if(ev){ev.done=e.target.checked;saveEvents();render(false);toast(ev.done?'Task done ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â':'Reopened')}}});
 function syncChips(){
   $$('[data-set]').forEach(b=>b.classList.toggle('on',!!settings[b.dataset.set]));
   $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===settings.mode));
   const rb=$('#btnRemind');
-  if(settings.remindMode==='off'){rb.textContent='🔕 NOTIFS OFF';rb.classList.remove('on')}
-  else{rb.textContent=settings.remindMode===0?'🔔 AT START':`🔔 ${settings.remindMode}M BEFORE`;rb.classList.add('on')}
-  const ab=$('#btnAlarm');ab.textContent=settings.alarmOn?'⏰ ALARM ON':'⏰ ALARM OFF';ab.classList.toggle('on',settings.alarmOn);
+  if(settings.remindMode==='off'){rb.textContent='ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ NOTIFS OFF';rb.classList.remove('on')}
+  else{rb.textContent=settings.remindMode===0?'ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚Â AT START':`ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${settings.remindMode}M BEFORE`;rb.classList.add('on')}
+  const ab=$('#btnAlarm');ab.textContent=settings.alarmOn?'ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â° ALARM ON':'ÃƒÆ’Ã‚Â¢Ãƒâ€šÃ‚ÂÃƒâ€šÃ‚Â° ALARM OFF';ab.classList.toggle('on',settings.alarmOn);
 }
 $('#controls').addEventListener('click',e=>{
   const t=e.target.closest('[data-set]');if(t){settings[t.dataset.set]=!settings[t.dataset.set];save();syncChips();render(false);return}
@@ -1421,10 +1479,18 @@ $('#controls').addEventListener('click',e=>{
 function layoutExtract(){const split=!$('#review').hidden&&!$('#tabImg').hidden;$('#extractGrid').classList.toggle('split',split)}
 function openExtract(){$('#ovExtract').hidden=false;$('#review').hidden=true;$('#tabImg').hidden=false;$('#tabTxt').hidden=true;$('#dz').hidden=false;$('#ocrBox').hidden=true;$('#retryBtn').hidden=true;$('#rawWrap').hidden=true;$$('#ovExtract [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==='img'));layoutExtract()}
 $$('#ovExtract [data-tab]').forEach(b=>b.onclick=()=>{$$('#ovExtract [data-tab]').forEach(x=>x.classList.toggle('on',x===b));$('#tabImg').hidden=b.dataset.tab!=='img';$('#tabTxt').hidden=b.dataset.tab!=='txt';layoutExtract()});
-$('#btnUpload').onclick=openExtract;
-$('#btnSchool').onclick=()=>openSchool();
-$('#btnAdd').onclick=()=>openEditor(null,DAYS[idxToday()]);
+const btnMenu=$('#btnMenu'), topActions=$('#topActions');
+function setMenu(open){if(!btnMenu||!topActions)return; topActions.hidden=!open; btnMenu.setAttribute('aria-expanded',String(open)); btnMenu.setAttribute('aria-label',open?'Hide actions':'Show actions'); btnMenu.title=open?'Hide actions':'Show actions'}
+if(btnMenu){btnMenu.onclick=()=>setMenu(topActions.hidden); setMenu(false)}
+const btnSettings=$('#btnSettings'); if(btnSettings) btnSettings.onclick=()=>{ setMenu(false); showOv('ovSettings'); };
+document.addEventListener('click',e=>{if(!btnMenu||!topActions||topActions.hidden)return; if(btnMenu.contains(e.target)||topActions.contains(e.target))return; setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&btnMenu&&!topActions.hidden)setMenu(false)});
+$('#btnUpload').onclick=()=>{ const ovS=$('#ovSettings'); if(ovS) ovS.hidden=true; openExtract(); };
+$('#btnSchool').onclick=()=>{ setMenu(false); openSchool(); };
+const btnAddClassQuick=$('#btnAddClassQuick'); if(btnAddClassQuick) btnAddClassQuick.onclick=()=>openEditor(null,DAYS[idxToday()]);
 $('#btnEvent').onclick=()=>openEventEditor(null);
+const btnAddTask=$('#btnAddTask'); if(btnAddTask) btnAddTask.onclick=()=>openEventEditor(null,'task');
+const btnAddReminder=$('#btnAddReminder'); if(btnAddReminder) btnAddReminder.onclick=()=>openEventEditor(null,'reminder');
 const dz=$('#dz'),dzInput=$('#dzInput');
 dz.onclick=()=>dzInput.click();
 dzInput.onchange=()=>{if(dzInput.files[0])runOCR(dzInput.files[0]);dzInput.value=''};
@@ -1437,24 +1503,24 @@ $('#parseTxtBtn').onclick=()=>{const e2=unifyByCode(parseScheduleText($('#pasteT
 async function runOCR(file){
   $('#dz').hidden=true;$('#ocrBox').hidden=false;$('#review').hidden=true;layoutExtract();
   if(previewURL)URL.revokeObjectURL(previewURL);previewURL=URL.createObjectURL(file);$('#ocrPreview').src=previewURL;
-  const bar=$('#ocrBar'),st=$('#ocrStatus');bar.style.width='2%';st.textContent='Starting…';
+  const bar=$('#ocrBar'),st=$('#ocrStatus');bar.style.width='2%';st.textContent='StartingÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦';
   if(!window.Tesseract){st.textContent='OCR engine failed to load (offline?). Use "Paste text".';$('#retryBtn').hidden=false;return}
   try{
     let input=file;
-    if($('#enhanceChk').checked){st.textContent='Enhancing image…';try{input=await preprocessImage(file)}catch(e){input=file}}
-    st.textContent='Starting OCR engine…';
-    const worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){bar.style.width=Math.round(m.progress*100)+'%';st.textContent=`Reading image… ${Math.round(m.progress*100)}%`}else st.textContent='Preparing…'}});
+    if($('#enhanceChk').checked){st.textContent='Enhancing imageÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦';try{input=await preprocessImage(file)}catch(e){input=file}}
+    st.textContent='Starting OCR engineÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦';
+    const worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){bar.style.width=Math.round(m.progress*100)+'%';st.textContent=`Reading imageÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ ${Math.round(m.progress*100)}%`}else st.textContent='PreparingÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦'}});
     await worker.setParameters({preserve_interword_spaces:'1'});
     let result;try{result=await worker.recognize(input,{}, {text:true, blocks:true})}catch(e1){result=await worker.recognize(input)}
-    await worker.terminate();bar.style.width='100%';st.textContent='OCR done ✔';
+    await worker.terminate();bar.style.width='100%';st.textContent='OCR done ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â';
     const data=result.data||{};$('#rawTxt').textContent=data.text||'';$('#rawWrap').hidden=false;$('#retryBtn').hidden=false;
     let entries=[],mode='',stats=null;
     const lines=extractLines(data);const header=detectHeaderColumns(lines);
-    if(header){const res=parseWithColumns(lines,header);entries=res.entries;stats=res.stats;mode=`Table header detected — ${header.fields.filter(f=>f.field!=='_ignore').map(f=>f.field.toUpperCase()).join(' · ')}`}
-    if(!entries.length){entries=parseScheduleText(data.text||'');mode=header?'Column mode found 0 rows — fell back':'No table header — line-by-line'}
+    if(header){const res=parseWithColumns(lines,header);entries=res.entries;stats=res.stats;mode=`Table header detected ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${header.fields.filter(f=>f.field!=='_ignore').map(f=>f.field.toUpperCase()).join(' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ')}`}
+    if(!entries.length){entries=parseScheduleText(data.text||'');mode=header?'Column mode found 0 rows ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â fell back':'No table header ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â line-by-line'}
     entries=unifyByCode(entries);
-    if(!entries.length){st.textContent=`${mode} · 0 rows. Try a sharper photo or "Paste text".`}
-    else{st.textContent=`${mode} · ${entries.length} class block${entries.length>1?'s':''} ✔`;setTimeout(()=>openReview(entries),400)}
+    if(!entries.length){st.textContent=`${mode} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· 0 rows. Try a sharper photo or "Paste text".`}
+    else{st.textContent=`${mode} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ${entries.length} class block${entries.length>1?'s':''} ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â`;setTimeout(()=>openReview(entries),400)}
   }catch(err){st.textContent='OCR failed: '+err.message;$('#retryBtn').hidden=false}
 }
 function openReview(entries){rvEntries=entries;$('#review').hidden=false;layoutExtract();$('#rvCount').textContent=entries.length;$('#rvList').innerHTML=entries.map((e,i)=>`<div class="rv-row" data-i="${i}"><input type="checkbox" checked class="rv-check" title="Include"><label class="rv-f rv-day"><span>Day</span><select data-f="day">${DAYS.map(d=>`<option${d===e.day?' selected':''}>${d}</option>`).join('')}</select></label><label class="rv-f rv-start"><span>Start</span><input type="time" data-f="start" value="${e.start}"></label><label class="rv-f rv-end"><span>End</span><input type="time" data-f="end" value="${e.end}"></label><label class="rv-f rv-subj"><span>Subject</span><input type="text" data-f="subject" value="${esc(e.subject)}"></label><label class="rv-f rv-inst"><span>Instructor</span><input type="text" data-f="instructor" value="${esc(e.instructor||'')}"></label><label class="rv-f rv-code"><span>Code</span><input type="text" data-f="code" value="${esc(e.code||'')}"></label><label class="rv-f rv-room"><span>Room</span><input type="text" data-f="room" value="${esc(e.room||'')}"></label></div>`).join('');$('#review').scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -1469,7 +1535,7 @@ $('#applyBtn').onclick=()=>{
   try{save();}catch(e){}
   try{if(typeof pySave==='function')pySave();}catch(e){}
   closeOverlays();render(true);setTicker(true);
-  toast(`Added ${picks.length} class${picks.length>1?'es':''} ✔${dupes?` · skipped ${dupes} dupes`:''}`);
+  toast(`Added ${picks.length} class${picks.length>1?'es':''} ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â${dupes?` ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· skipped ${dupes} dupes`:''}`);
 };
 if($('#edDay'))$('#edDay').innerHTML=DAYS.map(d=>`<option>${d}</option>`).join('');
 $('#evDay').innerHTML=DAYS.map(d=>`<option>${d}</option>`).join('');
@@ -1519,7 +1585,7 @@ $('#edSave').onclick=function(e){
     if(typeof closeOverlays==='function')closeOverlays(); else {$$('.overlay').forEach(o=>o.hidden=true);}
     if(typeof render==='function')render(false);
     if(typeof setTicker==='function')setTicker(true);
-    toast(days.length>1?`Saved to ${days.length} days ✔`:'Saved ✔');
+    toast(days.length>1?`Saved to ${days.length} days ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â`:'Saved ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â');
   }catch(err){console.error(err);toast('Error saving class');}
 };
 $('#edDelete').onclick=()=>{
@@ -1533,7 +1599,7 @@ function openExceptions(classId,dayHint){
   const f=findClassById(classId);
   if(!f){toast('Class not found');return}
   excCtx={id:classId,day:f.day};
-  $('#excClsSummary').innerHTML=`<h4>${esc(f.cls.subject)}</h4><p>Every ${f.day} · ${fmt12(f.cls.start)}–${fmt12(f.cls.end)}${f.cls.code?' · '+esc(f.cls.code):''}${f.cls.room?' · '+esc(f.cls.room):''}</p>`;
+  $('#excClsSummary').innerHTML=`<h4>${esc(f.cls.subject)}</h4><p>Every ${f.day} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ${fmt12(f.cls.start)}ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ${fmt12(f.cls.end)}${f.cls.code?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+esc(f.cls.code):''}${f.cls.room?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+esc(f.cls.room):''}</p>`;
   $('#excDate').value=todayISO();
   $('#excType').value='cancel';
   $('#excNote').value='';
@@ -1561,7 +1627,7 @@ $('#excAdd').onclick=()=>{
   f.cls.exceptions.push({id:uid(),date,type,start,end,room,note,created:Date.now()});
   f.cls.exceptions.sort((a,b)=>a.date.localeCompare(b.date));
   save();renderExcList();render(false);setTicker(true);
-  toast(`✔ ${fmtDateShort(date)}: ${f.cls.subject} ${{cancel:'cancelled',online:'marked online',time:'rescheduled',room:'room changed'}[type]}`);
+  toast(`ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${fmtDateShort(date)}: ${f.cls.subject} ${{cancel:'cancelled',online:'marked online',time:'rescheduled',room:'room changed'}[type]}`);
 };
 function renderExcList(){
   const wrap=$('#excList');
@@ -1569,10 +1635,10 @@ function renderExcList(){
   const f=findClassById(excCtx.id);
   if(!f){wrap.innerHTML='<p class="exc-empty">Class not found.</p>';return}
   const excs=f.cls.exceptions||[];
-  if(!excs.length){wrap.innerHTML='<p class="exc-empty">No exceptions yet — this class runs as scheduled every week.</p>';return}
+  if(!excs.length){wrap.innerHTML='<p class="exc-empty">No exceptions yet ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â this class runs as scheduled every week.</p>';return}
   wrap.innerHTML=excs.map(e=>{
-    const info={cancel:'Class skipped',online:`Online${e.room?' · '+esc(e.room):''}`,time:`${fmt12(e.start||'00:00')}–${fmt12(e.end||'00:00')}`,room:`Room: ${esc(e.room||'')}`}[e.type];
-    return `<div class="exc-item"><span class="exc-type ${e.type}">${{cancel:'SKIP',online:'ONLINE',time:'NEW TIME',room:'NEW ROOM'}[e.type]}</span><span class="exc-info"><b>${fmtDateShort(e.date)}</b><small>${info}${e.note?' · '+esc(e.note):''}</small></span><button data-exc-del="${e.id}" title="Remove exception">✕</button></div>`;
+    const info={cancel:'Class skipped',online:`Online${e.room?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+esc(e.room):''}`,time:`${fmt12(e.start||'00:00')}ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ${fmt12(e.end||'00:00')}`,room:`Room: ${esc(e.room||'')}`}[e.type];
+    return `<div class="exc-item"><span class="exc-type ${e.type}">${{cancel:'SKIP',online:'ONLINE',time:'NEW TIME',room:'NEW ROOM'}[e.type]}</span><span class="exc-info"><b>${fmtDateShort(e.date)}</b><small>${info}${e.note?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· '+esc(e.note):''}</small></span><button data-exc-del="${e.id}" title="Remove exception">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>`;
   }).join('');
 }
 $('#excList').addEventListener('click',e=>{
@@ -1580,7 +1646,7 @@ $('#excList').addEventListener('click',e=>{
   const f=findClassById(excCtx.id);if(!f)return;
   f.cls.exceptions=(f.cls.exceptions||[]).filter(x=>x.id!==b.dataset.excDel);
   save();renderExcList();render(false);setTicker(true);
-  toast('Exception removed — class runs as scheduled that day');
+  toast('Exception removed ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â class runs as scheduled that day');
 });
 function renderCal(){
   $('#calTitle').textContent=new Date(calY,calM,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
@@ -1590,7 +1656,7 @@ function renderCal(){
   const tISO=todayISO();
   for(let d=1;d<=daysIn;d++){const iso=isoOf(calY,calM,d);const inr=selDate&&selEnd&&iso>selDate&&iso<selEnd;const sel=iso===selDate||iso===selEnd;html+=`<button type="button" class="cal-day${sel?' sel':''}${inr?' inrange':''}${iso===tISO?' today':''}" data-date="${iso}">${d}</button>`}
   $('#calGrid').innerHTML=html;
-  $('#evDateLabel').textContent=selDate&&selEnd?`Selected: ${fmtDateShort(selDate)} → ${fmtDateShort(selEnd)}`:selDate?`Start: ${fmtDateShort(selDate)} — tap an end date (optional)`:'Tap a start date';
+  $('#evDateLabel').textContent=selDate&&selEnd?`Selected: ${fmtDateShort(selDate)} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ ${fmtDateShort(selEnd)}`:selDate?`Start: ${fmtDateShort(selDate)} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â tap an end date (optional)`:'Tap a start date';
 }
 $('#calPrev').onclick=()=>{calM--;if(calM<0){calM=11;calY--}renderCal()};
 $('#calNext').onclick=()=>{calM++;if(calM>11){calM=0;calY++}renderCal()};
@@ -1605,32 +1671,36 @@ $('#calGrid').addEventListener('click',e=>{
   renderCal();
 });
 $('#evWhenSeg').addEventListener('click',e=>{const b=e.target.closest('[data-when]');if(!b)return;evWhen=b.dataset.when;$$('#evWhenSeg button').forEach(x=>x.classList.toggle('on',x===b));$('#evDayWrap').hidden=evWhen!=='weekly';$('#evCalWrap').hidden=(evWhen==='weekly')});
-function renderCats(){$('#catList').innerHTML=cats.map(c=>`<div class="cat-row" data-cat="${c.id}"><input type="color" value="${c.color}" data-cf="color" title="Color"><input type="text" value="${esc(c.name)}" data-cf="name" placeholder="Category name"><button data-catdel="${c.id}">✕</button></div>`).join('')||'<p class="ck-empty">No categories yet.</p>'}
+function renderCats(){$('#catList').innerHTML=cats.map(c=>`<div class="cat-row" data-cat="${c.id}"><input type="color" value="${c.color}" data-cf="color" title="Color"><input type="text" value="${esc(c.name)}" data-cf="name" placeholder="Category name"><button data-catdel="${c.id}">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></div>`).join('')||'<p class="ck-empty">No categories yet.</p>'}
 function openCats(){renderCats();$('#ovCats').hidden=false}
 $('#catAdd').onclick=()=>{const v=$('#catName').value.trim();if(!v)return;const nc={id:uid(),name:v,color:PALETTE[cats.length%PALETTE.length]};cats.push(nc);$('#catName').value='';saveCats();renderCats();render(false);if(!$('#ovEvent').hidden)fillCatSelect(nc.id)};
 $('#catName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#catAdd').click()}});
 $('#catList').addEventListener('input',e=>{const row=e.target.closest('[data-cat]');if(!row)return;const cat=catById(row.dataset.cat);if(!cat)return;if(e.target.dataset.cf==='color')cat.color=e.target.value;if(e.target.dataset.cf==='name')cat.name=e.target.value;saveCats();render(false)});
 $('#catList').addEventListener('click',e=>{const b=e.target.closest('[data-catdel]');if(!b)return;const id=b.dataset.catdel;cats=cats.filter(c=>c.id!==id);events.forEach(ev=>{if(ev.cat===id)ev.cat=''});saveCats();saveEvents();renderCats();render(false);if(!$('#ovEvent').hidden)fillCatSelect('')});
-function ckItemHTML(it){return `<div class="ck-item${it.done?' done':''}"><input type="checkbox" data-ck="${it.id}" ${it.done?'checked':''}><span class="ck-text">${esc(it.text)}</span><span class="ck-acts"><button type="button" data-ckup="${it.id}" title="Up">▲</button><button type="button" data-ckdown="${it.id}" title="Down">▼</button><button type="button" data-ckdel="${it.id}" title="Remove">✕</button></span></div>`}
+function ckItemHTML(it){return `<div class="ck-item${it.done?' done':''}"><input type="checkbox" data-ck="${it.id}" ${it.done?'checked':''}><span class="ck-text">${esc(it.text)}</span><span class="ck-acts"><button type="button" data-ckup="${it.id}" title="Up">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“Ãƒâ€šÃ‚Â²</button><button type="button" data-ckdown="${it.id}" title="Down">ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“Ãƒâ€šÃ‚Â¼</button><button type="button" data-ckdel="${it.id}" title="Remove">ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢</button></span></div>`}
 function moveCk(arr,id,dir){const i=arr.findIndex(x=>x.id===id);const j=i+dir;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]}
 function renderCkDraft(){$('#evCkList').innerHTML=ckDraft.map(ckItemHTML).join('')||'<p class="ck-empty">No checklist items yet.</p>'}
 $('#evCkAdd').onclick=()=>{const v=$('#evCkInput').value.trim();if(!v)return;ckDraft.push({id:uid(),text:v,done:false});$('#evCkInput').value='';renderCkDraft()};
 $('#evCkInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#evCkAdd').click()}});
 $('#evCkList').addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;const it=ckDraft.find(x=>x.id===id);if(it){it.done=e.target.checked;renderCkDraft()}});
 $('#evCkList').addEventListener('click',e=>{const up=e.target.closest('[data-ckup]'),dn=e.target.closest('[data-ckdown]'),del=e.target.closest('[data-ckdel]');if(up){moveCk(ckDraft,up.dataset.ckup,-1);renderCkDraft();return}if(dn){moveCk(ckDraft,dn.dataset.ckdown,1);renderCkDraft();return}if(del){ckDraft=ckDraft.filter(x=>x.id!==del.dataset.ckdel);renderCkDraft()}});
-function renderCkLive(){const ev=events.find(x=>x.id===viewEvId);if(!ev)return;const l=ev.checklist||[];$('#vvCkHead').textContent=`CHECKLIST · ${l.filter(x=>x.done).length}/${l.length} DONE`;$('#vvCkList').innerHTML=l.map(it=>`<div class="ck-item${it.done?' done':''}"><input type="checkbox" data-ck="${it.id}" ${it.done?'checked':''} disabled><span class="ck-text">${esc(it.text)}</span></div>`).join('')||'<p class="ck-empty">No items yet.</p>'}
+function renderCkLive(){const ev=events.find(x=>x.id===viewEvId);if(!ev)return;const l=ev.checklist||[];$('#vvCkHead').textContent=`CHECKLIST ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ${l.filter(x=>x.done).length}/${l.length} DONE`;$('#vvCkList').innerHTML=l.map(it=>`<div class="ck-item${it.done?' done':''}"><input type="checkbox" data-ck="${it.id}" ${it.done?'checked':''} disabled><span class="ck-text">${esc(it.text)}</span></div>`).join('')||'<p class="ck-empty">No items yet.</p>'}
 $('#vvCkList').addEventListener('change',e=>{const ev=events.find(x=>x.id===viewEvId);if(!ev)return;const it=(ev.checklist||[]).find(x=>x.id===e.target.dataset.ck);if(it){it.done=e.target.checked;saveEvents();renderCkLive();render(false)}});
 $('#vvCkList').addEventListener('click',e=>{const ev=events.find(x=>x.id===viewEvId);if(!ev)return;const up=e.target.closest('[data-ckup]'),dn=e.target.closest('[data-ckdown]'),del=e.target.closest('[data-ckdel]');if(up){ev.checklist=ev.checklist||[];moveCk(ev.checklist,up.dataset.ckup,-1);saveEvents();renderCkLive();return}if(dn){ev.checklist=ev.checklist||[];moveCk(ev.checklist,dn.dataset.ckdown,1);saveEvents();renderCkLive();return}if(del){ev.checklist=(ev.checklist||[]).filter(x=>x.id!==del.dataset.ckdel);saveEvents();renderCkLive();render(false)}});
-function fillCatSelect(sel){$('#evCat').innerHTML=`<option value="">No category</option>`+cats.map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('')+`<option value="__new__">＋ Create new category…</option>`}
+function fillCatSelect(sel){$('#evCat').innerHTML=`<option value="">No category</option>`+cats.map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('')+`<option value="__new__">ÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¼ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ Create new categoryÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦</option>`}
 $('#evCat').addEventListener('change',e=>{if(e.target.value==='__new__'){e.target.value=evEditCtx?(evEditCtx.cat||''):'';openCats()}});
-function openEventEditor(id){
+function openEventEditor(id,typeHint){
+  if(id && typeof id==='object'){ typeHint=id.typeHint||typeHint; id=id.id||null; }
   if(id){const ev=events.find(x=>x.id===id);if(!ev)return;evEditCtx=ev}else evEditCtx=null;
-  const ev=evEditCtx||{type:'event',title:'',when:'weekly',day:DAYS[idxToday()],date:null,endDate:null,start:'17:00',end:'',desc:'',checklist:[],cat:'',notify:true,lead:5,done:false};
+  const hintType = typeHint==='reminder' ? 'task' : (typeHint||'event');
+  const hintNotify = typeHint==='reminder';
+  const hintStart = typeHint==='reminder' ? '09:00' : '17:00';
+  const ev=evEditCtx||{type:hintType,title:'',when:'weekly',day:DAYS[idxToday()],date:null,endDate:null,start:hintStart,end:'',desc:'',checklist:[],cat:'',notify:hintNotify,lead:5,done:false};
   evWhen=(ev.when==='date'||ev.when==='range')?ev.when:'weekly';selDate=ev.date||null;selEnd=ev.endDate||null;
   ckDraft=(ev.checklist||[]).map(x=>({id:x.id||uid(),text:x.text,done:!!x.done}));
   const n=manilaNow();calY=n.getFullYear();calM=n.getMonth();
   if(selDate){const p=selDate.split('-').map(Number);calY=p[0];calM=p[1]-1}
-  $('#evTitle').textContent=evEditCtx?'Edit event / task':'New event / task';
+  $('#evTitle').textContent=evEditCtx?(evEditCtx.type==='task'?(evEditCtx.notify?'Edit reminder':'Edit task'):'Edit event'):(typeHint==='task'?'New task':(typeHint==='reminder'?'New reminder':'New event'));
   $('#evType').value=ev.type;$('#evName').value=ev.title;$('#evDay').value=ev.day;
   $('#evStart').value=ev.start;$('#evEnd').value=ev.end||'';$('#evDesc').value=ev.desc||'';
   $('#evNotify').checked=!!ev.notify;$('#evLead').value=String(ev.lead??5);
@@ -1656,7 +1726,7 @@ $('#evSave').onclick=function(e){
     if(typeof saveEvents==='function'){try{saveEvents();}catch(e){}} try{if(typeof pySave==='function')pySave();}catch(e){}
     if(typeof closeOverlays==='function')closeOverlays(); else {$$('.overlay').forEach(o=>o.hidden=true);}
     if(typeof render==='function')render(false);
-    toast(when==='weekly'?'Saved ✔ '+(data.notify?'— will notify':''):`Saved ✔ ${fmtDateShort(date)}${endDate?' → '+fmtDateShort(endDate):''}`);
+    toast(when==='weekly'?'Saved ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â '+(data.notify?'ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â will notify':''):`Saved ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ${fmtDateShort(date)}${endDate?' ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ '+fmtDateShort(endDate):''}`);
   }catch(err){console.error(err);toast('Error saving event');}
 };
 $('#evDelete').onclick=()=>{deleteEvent(evEditCtx?evEditCtx.id:null)};
@@ -1665,8 +1735,8 @@ function openEvView(id){
   const ev=events.find(x=>x.id===id);if(!ev)return;viewEvId=id;
   $('#vvTitle').textContent=ev.title;
   const t=$('#vvType');t.textContent=(ev.when==='date'||ev.when==='range')?'DATE':(ev.type==='task'?'TASK':'EVENT');t.className='ev-type'+((ev.when==='date'||ev.when==='range')?' date':'');
-  const when=(ev.when==='date'||ev.when==='range')?`${fmtDateShort(ev.date)}${ev.endDate&&ev.endDate!==ev.date?' → '+fmtDateShort(ev.endDate):''} (${ev.day})`:`Every ${ev.day}`;
-  $('#vvWhen').textContent=`${when} · ${fmt12(ev.start)}${ev.end?' – '+fmt12(ev.end):''}${ev.notify?' · 🔔 notifies':''}`;
+  const when=(ev.when==='date'||ev.when==='range')?`${fmtDateShort(ev.date)}${ev.endDate&&ev.endDate!==ev.date?' ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ '+fmtDateShort(ev.endDate):''} (${ev.day})`:`Every ${ev.day}`;
+  $('#vvWhen').textContent=`${when} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ${fmt12(ev.start)}${ev.end?' ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ '+fmt12(ev.end):''}${ev.notify?' ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã‚ÂÃƒÂ¢Ã¢â€šÂ¬Ã‚Â notifies':''}`;
   $('#vvDesc').textContent=ev.desc||'No description.';
   renderCkLive();
   if(!$('#ovDayList').hidden)$('#ovDayList').hidden=true;
@@ -1704,10 +1774,10 @@ function authWriteAttempts(user,r){try{localStorage.setItem(AUTH_ATTEMPTS_KEY+':
 function authClearAttempts(user){authWriteAttempts(user,{failures:0,until:0})}
 function authMessage(err){
   const m=String((err&&err.message)||'Wrong username or PIN.');
-  if(/USERNAME_TAKEN|duplicate key|unique constraint/i.test(m))return 'That username is already taken — sign in instead.';
+  if(/USERNAME_TAKEN|duplicate key|unique constraint/i.test(m))return 'That username is already taken ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â sign in instead.';
   if(/INVALID_CREDENTIALS/i.test(m))return 'Wrong username or PIN.';
-  if(/INVALID_USERNAME/i.test(m))return 'Username must be 3–24 letters, numbers, dot, dash or underscore.';
-  if(/INVALID_PIN/i.test(m))return 'PIN must be 4–12 characters — letters and numbers are both allowed.';
+  if(/INVALID_USERNAME/i.test(m))return 'Username must be 3ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ24 letters, numbers, dot, dash or underscore.';
+  if(/INVALID_PIN/i.test(m))return 'PIN must be 4ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ12 characters ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â letters and numbers are both allowed.';
   if(/UNAUTHORIZED|invalid session/i.test(m))return 'Session expired. Please sign in again.';
   if(/permission denied|does not exist|function public\.schedy_/i.test(m))return 'Supabase setup is incomplete. Run supabase-setup.sql in the SQL Editor.';
   return m;
@@ -1717,7 +1787,7 @@ function authRenderMode(){
   $('#authTitle').textContent=signup?'Create your account':(name?`Welcome back, ${name}`:'Unlock your schedule');
   $('#authSub').textContent=signup?'Pick a username and a PIN. No email or Gmail required.':'Enter your username and PIN to continue.';
   $('#authConfirmWrap').hidden=!signup;
-  $('#authSubmit').textContent=signup?'Create account →':'Unlock →';
+  $('#authSubmit').textContent=signup?'Create account ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢':'Unlock ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢';
   $('#authReset').hidden=false;
   $('#authReset').textContent=signup?'Already have an account? Sign in':'New here? Create an account';
   $('#authPin').autocomplete=signup?'new-password':'current-password';
@@ -1726,7 +1796,7 @@ function authRenderMode(){
 async function authFail(user,err){
   const key=user.toLowerCase(),r=authReadAttempts(key);r.failures=(r.failures||0)+1;
   if(r.failures>=AUTH_MAX_FAIL){r.until=Date.now()+AUTH_COOLDOWN;r.failures=0;authWriteAttempts(key,r);authError(`Too many attempts. Try again in ${AUTH_COOLDOWN/1000} seconds.`)}
-  else{authWriteAttempts(key,r);authError(`${authMessage(err)} · ${AUTH_MAX_FAIL-r.failures} attempt(s) left.`)}
+  else{authWriteAttempts(key,r);authError(`${authMessage(err)} ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· ${AUTH_MAX_FAIL-r.failures} attempt(s) left.`)}
 }
 function authUnlock(name,account,offline){
   nameWrite(name);
@@ -1736,7 +1806,7 @@ function authUnlock(name,account,offline){
   $('#authPin').value='';$('#authConfirm').value='';authClearError();
   if(!authBooted){authBooted=true;bootApp()}
   else{(async()=>{await pyLoad();try{render(true);setTicker(true);updateNowMarks()}catch(e){}})()}
-  if(offline){try{toast('Offline mode — showing your saved schedule')}catch(e){}}
+  if(offline){try{toast('Offline mode ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â showing your saved schedule')}catch(e){}}
   else startCloudSync();
 }
 async function authLock(){
@@ -1757,8 +1827,8 @@ $('#authForm').addEventListener('submit',async e=>{
   e.preventDefault();if(authBusy)return;
   if(!supabaseClient){authError('Supabase is not configured. Set it in Vercel env vars or supabase-config.js.');return}
   const user=$('#authUser').value.trim(),pin=$('#authPin').value,confirm=$('#authConfirm').value;
-  if(!AUTH_USER_RE.test(user)){authError('Username: 3–24 letters, numbers, dot, dash or underscore. No email addresses.');return}
-  if(!AUTH_PIN_RE.test(pin)){authError('PIN must be 4–12 characters — letters and numbers are both allowed.');return}
+  if(!AUTH_USER_RE.test(user)){authError('Username: 3ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ24 letters, numbers, dot, dash or underscore. No email addresses.');return}
+  if(!AUTH_PIN_RE.test(pin)){authError('PIN must be 4ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ12 characters ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â letters and numbers are both allowed.');return}
   authBusy=true;$('#authSubmit').disabled=true;authClearError();
   try{
     if(authMode==='signup'){
@@ -1880,3 +1950,5 @@ try{registerSW()}catch(e){}
 </script>
 </body>
 </html>
+
+
