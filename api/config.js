@@ -18,5 +18,7 @@ module.exports = function handler(req, res) {
 
   res.setHeader('Content-Type', 'application/json');
   res.setHeader('Cache-Control', 'public, max-age=300');
+  // Allow the desktop app (http://127.0.0.1:8765) to read public config.
+  res.setHeader('Access-Control-Allow-Origin', '*');
   res.status(200).json({ url, anonKey });
 };

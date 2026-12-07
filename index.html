@@ -1802,10 +1802,17 @@ async function resolveSupabaseConfig(){
   let url=String(window.SUPABASE_URL||'').trim(),key=String(window.SUPABASE_ANON_KEY||'').trim();
   const missing=()=>!url||!key||/YOUR|PASTE|ANON_KEY/i.test(key)||!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url);
   if(missing()&&/^https?:$/.test(location.protocol)){
-    try{
-      const r=await fetch('/api/config',{cache:'no-store'});
-      if(r.ok){const c=await r.json();url=String(c.url||url).trim();key=String(c.anonKey||c.key||c.anon_key||key).trim()}
-    }catch(e){}
+    const endpoints=['/api/config','https://schedy-one.vercel.app/api/config'];
+    for(const ep of endpoints){
+      try{
+        const r=await fetch(ep,{cache:'no-store'});
+        if(!r.ok)continue;
+        const c=await r.json();
+        url=String(c.url||url).trim();
+        key=String(c.anonKey||c.key||c.anon_key||key).trim();
+        if(!missing())break;
+      }catch(e){}
+    }
   }
   if(!missing()){
     try{localStorage.setItem(SUPABASE_CONFIG_KEY,JSON.stringify({url,key}))}catch(e){}
