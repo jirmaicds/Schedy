@@ -6,6 +6,8 @@ import ctypes
 import json
 import os
 import urllib.parse
+import urllib.request
+import hashlib
 from pathlib import Path
 
 import webview
@@ -18,8 +20,11 @@ def resource_dir() -> Path:
 
 
 RES = resource_dir()
-
 PORT = 8765
+RAW_BASE = 'https://raw.githubusercontent.com/jirmaicds/Schedy/main/'
+# Only web assets are auto-updated. supabase-config.js is intentionally excluded
+# because the repo contains placeholders and a local/desktop build may have real keys.
+UPDATE_FILES = ['index.html', 'schedy-sw.js', 'schedy.html']
 
 try:
     ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("jirmaic.Schedy.App")
@@ -36,21 +41,79 @@ except Exception:
 
 
 DATA_FILE = None
+UPDATE_DIR = None
 try:
     base = Path(os.environ.get('LOCALAPPDATA') or str(Path.home())) / 'Schedy'
     base.mkdir(parents=True, exist_ok=True)
     DATA_FILE = base / 'schedy-data.json'
+    UPDATE_DIR = base / 'updates'
+    UPDATE_DIR.mkdir(parents=True, exist_ok=True)
 except Exception:
-    DATA_FILE = Path.home() / 'Schedy' / 'schedy-data.json'
     try:
-        DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+        base = Path.home() / 'Schedy'
+        base.mkdir(parents=True, exist_ok=True)
+        DATA_FILE = base / 'schedy-data.json'
+        UPDATE_DIR = base / 'updates'
+        UPDATE_DIR.mkdir(parents=True, exist_ok=True)
     except Exception:
-        pass
+        DATA_FILE = None
+        UPDATE_DIR = None
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _local_asset_bytes(name: str):
+    # Prefer downloaded update, then bundled resource.
+    if UPDATE_DIR:
+        p = UPDATE_DIR / name
+        if p.exists():
+            try:
+                return p.read_bytes()
+            except Exception:
+                pass
+    p = RES / name
+    if p.exists():
+        try:
+            return p.read_bytes()
+        except Exception:
+            pass
+    return None
+
+
+def fetch_updates():
+    """Download latest web UI files from GitHub into a writable updates folder.
+    This updates the schedule UI without rebuilding the exe. The exe itself still
+    needs a new build only when SchedyDesktop.py / packaging changes."""
+    # Only auto-update packaged desktop runs. Source runs should use local files.
+    if not UPDATE_DIR or not getattr(sys, "_MEIPASS", None):
+        return
+    for name in UPDATE_FILES:
+        try:
+            url = RAW_BASE + name
+            req = urllib.request.Request(url, headers={'User-Agent': 'SchedyDesktop/1.0', 'Cache-Control': 'no-cache'})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                data = resp.read()
+            if not data:
+                continue
+            # Basic sanity check: don't overwrite a good file with an HTML error page.
+            if name.endswith('.html') and b'<html' not in data.lower():
+                continue
+            if name.endswith('.js') and len(data) < 20:
+                continue
+            old = _local_asset_bytes(name)
+            if old is not None and _sha256_bytes(old) == _sha256_bytes(data):
+                continue
+            (UPDATE_DIR / name).write_bytes(data)
+        except Exception:
+            # Offline or GitHub unavailable: keep current local/bundled file.
+            pass
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, directory=str(RES), **kwargs)
 
     def log_message(self, *args):
         pass
@@ -77,6 +140,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.send_header('Content-Length', '0')
                 self.end_headers()
             return
+
+        # Serve updatable web assets from LOCALAPPDATA\Schedy\updates when present.
+        path = parsed.path.lstrip('/') or 'index.html'
+        if path in UPDATE_FILES:
+            data = _local_asset_bytes(path)
+            if data is not None:
+                ctype = 'text/html; charset=utf-8'
+                if path.endswith('.js'):
+                    ctype = 'application/javascript; charset=utf-8'
+                self.send_response(200)
+                self.send_header('Content-Type', ctype)
+                self.send_header('Cache-Control', 'no-store')
+                self.send_header('Content-Length', str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+
         return super().do_GET()
 
     def do_POST(self):
@@ -187,6 +267,13 @@ def set_window_icon():
 
 
 def main():
+    # Best-effort UI update from GitHub (packaged exe only). Short timeout so
+    # offline startup is not blocked for long; updated files apply on this launch.
+    try:
+        fetch_updates()
+    except Exception:
+        pass
+
     server = None
     try:
         server = Server(("127.0.0.1", PORT), Handler)
