@@ -1463,7 +1463,7 @@ if(e.target.closest('[data-act="cat-manage"]')){openCats();return}
   }
   const add=e.target.closest('.day-add,.col-empty');if(add)openEditor(null,add.dataset.day);
 });
-board.addEventListener('change',e=>{if(e.target.classList.contains('ev-done')){const ev=events.find(x=>x.id===e.target.dataset.ev);if(ev){ev.done=e.target.checked;saveEvents();render(false);toast(ev.done?'Task done :'Reopened')}}});
+board.addEventListener('change',e=>{if(e.target.classList.contains('ev-done')){const ev=events.find(x=>x.id===e.target.dataset.ev);if(ev){ev.done=e.target.checked;saveEvents();render(false);toast(ev.done?'Task done':'Reopened')}}});
 function syncChips(){
   $$('[data-set]').forEach(b=>b.classList.toggle('on',!!settings[b.dataset.set]));
   $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===settings.mode));
@@ -1504,16 +1504,16 @@ $('#parseTxtBtn').onclick=()=>{const e2=unifyByCode(parseScheduleText($('#pasteT
 async function runOCR(file){
   $('#dz').hidden=true;$('#ocrBox').hidden=false;$('#review').hidden=true;layoutExtract();
   if(previewURL)URL.revokeObjectURL(previewURL);previewURL=URL.createObjectURL(file);$('#ocrPreview').src=previewURL;
-  const bar=$('#ocrBar'),st=$('#ocrStatus');bar.style.width='2%';st.textContent='Starting;
+  const bar=$('#ocrBar'),st=$('#ocrStatus');bar.style.width='2%';st.textContent='Starting...';
   if(!window.Tesseract){st.textContent='OCR engine failed to load (offline?). Use "Paste text".';$('#retryBtn').hidden=false;return}
   try{
     let input=file;
-    if($('#enhanceChk').checked){st.textContent='Enhancing image;try{input=await preprocessImage(file)}catch(e){input=file}}
-    st.textContent='Starting OCR engine;
-    const worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){bar.style.width=Math.round(m.progress*100)+'%';st.textContent=`Reading image ${Math.round(m.progress*100)}%`}else st.textContent='Preparing}});
+    if($('#enhanceChk').checked){st.textContent='Enhancing image...';try{input=await preprocessImage(file)}catch(e){input=file}}
+    st.textContent='Starting OCR engine...';
+    const worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){bar.style.width=Math.round(m.progress*100)+'%';st.textContent='Reading image '+Math.round(m.progress*100)+'%';}else{st.textContent='Preparing...';}}});
     await worker.setParameters({preserve_interword_spaces:'1'});
     let result;try{result=await worker.recognize(input,{}, {text:true, blocks:true})}catch(e1){result=await worker.recognize(input)}
-    await worker.terminate();bar.style.width='100%';st.textContent='OCR done ;
+    await worker.terminate();bar.style.width='100%';st.textContent='OCR done';
     const data=result.data||{};$('#rawTxt').textContent=data.text||'';$('#rawWrap').hidden=false;$('#retryBtn').hidden=false;
     let entries=[],mode='',stats=null;
     const lines=extractLines(data);const header=detectHeaderColumns(lines);
@@ -1586,7 +1586,7 @@ $('#edSave').onclick=function(e){
     if(typeof closeOverlays==='function')closeOverlays(); else {$$('.overlay').forEach(o=>o.hidden=true);}
     if(typeof render==='function')render(false);
     if(typeof setTicker==='function')setTicker(true);
-    toast(days.length>1?`Saved to ${days.length} days `:'Saved );
+    toast(days.length>1?('Saved to '+days.length+' days'):'Saved');
   }catch(err){console.error(err);toast('Error saving class');}
 };
 $('#edDelete').onclick=()=>{
@@ -1618,7 +1618,7 @@ $('#excAdd').onclick=()=>{
   const date=$('#excDate').value;const type=$('#excType').value;const note=$('#excNote').value.trim();
   if(!date){toast('Pick a date');return}
   const d=new Date(date+'T00:00:00');const dow=DAYS[(d.getDay()+6)%7];
-  if(dow!==excCtx.day){toast(`That's a ${dow}, but this class is on ${excCtx.day}`);return}
+  if(dow!==excCtx.day){toast("That's a " + dow + ", but this class is on " + excCtx.day);return}
   let start=null,end=null,room=null;
   if(type==='time'){start=$('#excStart').value;end=$('#excEnd').value;if(!start||!end){toast('Pick both start and end time');return}if(toMin(end)<=toMin(start)){toast('End must be after start');return}}
   else if(type==='online'||type==='room'){room=$('#excRoom').value.trim();if(!room){toast('Please enter a room / link');return}}
