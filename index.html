@@ -601,21 +601,21 @@ function displayListApplied(day,iso){
 }
 function excBannerHTML(eff){
   if(!eff||!eff._exc) return '';
-  const ex=eff._exc; let icon='='',cls='',detail='';
-  if(ex.type==='online'){icon=';label='ONLINE';cls='online';detail=ex.room?('  '+esc(ex.room)):'';}
-  else if(ex.type==='time'){icon=';label='RESCHEDULED';detail=`  normally ${fmt12(eff.start)}  today ${fmt12(ex.start||eff.start)}${fmt12(ex.end||eff.end)}`;}
-  else if(ex.type==='room'){icon=';label='ROOM CHANGED';detail='  '+esc(ex.room||'');}
-  else if(ex.type==='cancel'){icon=';label='CANCELLED TODAY';}
-  const note=ex.note?('  '+esc(ex.note)):'';
+  const ex=eff._exc; let icon='!',label='',cls='',detail='';
+  if(ex.type==='online'){icon='Online';label='ONLINE';cls='online';detail=ex.room?(' - '+esc(ex.room)):'';}
+  else if(ex.type==='time'){icon='Time';label='RESCHEDULED';detail=' - normally '+fmt12(eff.start)+' -> today '+fmt12(ex.start||eff.start)+'-'+fmt12(ex.end||eff.end);}
+  else if(ex.type==='room'){icon='Room';label='ROOM CHANGED';detail=' - '+esc(ex.room||'');}
+  else if(ex.type==='cancel'){icon='X';label='CANCELLED TODAY';}
+  const note=ex.note?(' - '+esc(ex.note)):'';
   return `<div class="exc-row-banner ${cls}"><b>${icon} ${label}</b><span>${detail}${note}</span></div>`;
 }
 function excChipHTML(eff){
   if(!eff||!eff._exc) return '';
   const ex=eff._exc;
-  if(ex.type==='cancel') return `<span class="exc-badge cancel"> CANCELLED</span>`;
-  if(ex.type==='online') return `<span class="exc-badge online"> ONLINE${ex.room?'  '+esc(ex.room):''}</span>`;
-  if(ex.type==='time') return `<span class="exc-badge time"> ${fmt12(ex.start||eff.start)}${fmt12(ex.end||eff.end)}</span>`;
-  if(ex.type==='room') return `<span class="exc-badge room"> ${esc(ex.room||'')}</span>`;
+  if(ex.type==='cancel') return '<span class="exc-badge cancel">CANCELLED</span>';
+  if(ex.type==='online') return '<span class="exc-badge online">ONLINE' + (ex.room ? ' - ' + esc(ex.room) : '') + '</span>';
+  if(ex.type==='time') return '<span class="exc-badge time">' + fmt12(ex.start||eff.start) + '-' + fmt12(ex.end||eff.end) + '</span>';
+  if(ex.type==='room') return '<span class="exc-badge room">Room ' + esc(ex.room||'') + '</span>';
   return '';
 }
 function colorFor(name){let h=0;for(const ch of String(name||'x').toLowerCase())h=(h*31+ch.charCodeAt(0))>>>0;return PALETTE[h%PALETTE.length]}
