@@ -1797,7 +1797,7 @@ function authRenderMode(){
 async function authFail(user,err){
   const key=user.toLowerCase(),r=authReadAttempts(key);r.failures=(r.failures||0)+1;
   if(r.failures>=AUTH_MAX_FAIL){r.until=Date.now()+AUTH_COOLDOWN;r.failures=0;authWriteAttempts(key,r);authError(`Too many attempts. Try again in ${AUTH_COOLDOWN/1000} seconds.`)}
-  else{authWriteAttempts(key,r);authError("${authMessage(err)} (${AUTH_MAX_FAIL-r.failures} attempt(s) left)")}
+  else{authWriteAttempts(key,r);authError(authMessage(err) + ' (' + (AUTH_MAX_FAIL-r.failures) + ' attempt(s) left)')}
 }
 function authUnlock(name,account,offline){
   nameWrite(name);
