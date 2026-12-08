@@ -1335,7 +1335,7 @@ function renderToday(animate){
       const chip=excChipHTML(eff);
       const extraClass=eff._exc?(eff._exc.type==='online'?' exc-online':''):'';
       html+=`<div class="trow${extraClass}" data-id="${eff.id}" data-day="${day}" data-start="${eff.start}" data-end="${eff.end}" style="--c:${col};${animate?`animation-delay:${i*60}ms`:'animation:none'}" data-cls="${eff.id}">
-        <div class="t-time">${settings.showTime?`${fmt12(eff.start)}<small>- </small>:'-'}</div>
+        <div class="t-time">${settings.showTime?`${fmt12(eff.start)}<small>- ${fmt12(eff.end)}</small>`:`-`}</div>
         <div class="t-node"><i></i></div>
         <div class="t-body">
           <div class="t-top"><h3>${esc(eff.subject||'Untitled')}</h3><span class="live-badge" hidden></span>${chip}</div>
