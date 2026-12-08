@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -468,7 +468,7 @@ const loadJSON=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v?
       if(error){
         if(isUnauthorized(error))setTimeout(()=>authLock(),0);
         console.warn('Supabase save failed:',error.message);
-        if(!cloudSaveWarned){cloudSaveWarned=true;try{toast('Cloud sync failed  schedule saved only on this device. Re-run supabase-setup.sql in Supabase.')}catch(e){}}
+        if(!cloudSaveWarned){cloudSaveWarned=true;try{toast('Cloud sync failed - schedule saved only on this device. Re-run supabase-setup.sql in Supabase.')}catch(e){}}
         return false;
       }
       lastCloudStamp=stamp;
@@ -1775,10 +1775,10 @@ function authWriteAttempts(user,r){try{localStorage.setItem(AUTH_ATTEMPTS_KEY+':
 function authClearAttempts(user){authWriteAttempts(user,{failures:0,until:0})}
 function authMessage(err){
   const m=String((err&&err.message)||'Wrong username or PIN.');
-  if(/USERNAME_TAKEN|duplicate key|unique constraint/i.test(m))return 'That username is already taken  sign in instead.';
+  if(/USERNAME_TAKEN|duplicate key|unique constraint/i.test(m))return 'That username is already taken - sign in instead.';
   if(/INVALID_CREDENTIALS/i.test(m))return 'Wrong username or PIN.';
   if(/INVALID_USERNAME/i.test(m))return 'Username must be 3 letters, numbers, dot, dash or underscore.';
-  if(/INVALID_PIN/i.test(m))return 'PIN must be 4 characters  letters and numbers are both allowed.';
+  if(/INVALID_PIN/i.test(m))return 'PIN must be 4-12 characters - letters and numbers are both allowed.';
   if(/UNAUTHORIZED|invalid session/i.test(m))return 'Session expired. Please sign in again.';
   if(/permission denied|does not exist|function public\.schedy_/i.test(m))return 'Supabase setup is incomplete. Run supabase-setup.sql in the SQL Editor.';
   return m;
@@ -1788,7 +1788,7 @@ function authRenderMode(){
   $('#authTitle').textContent=signup?'Create your account':(name?`Welcome back, ${name}`:'Unlock your schedule');
   $('#authSub').textContent=signup?'Pick a username and a PIN. No email or Gmail required.':'Enter your username and PIN to continue.';
   $('#authConfirmWrap').hidden=!signup;
-  $('#authSubmit').textContent=signup?'Create account :'Unlock ;
+  $("#authSubmit").textContent=signup?'Create account':'Unlock';
   $('#authReset').hidden=false;
   $('#authReset').textContent=signup?'Already have an account? Sign in':'New here? Create an account';
   $('#authPin').autocomplete=signup?'new-password':'current-password';
@@ -1797,7 +1797,7 @@ function authRenderMode(){
 async function authFail(user,err){
   const key=user.toLowerCase(),r=authReadAttempts(key);r.failures=(r.failures||0)+1;
   if(r.failures>=AUTH_MAX_FAIL){r.until=Date.now()+AUTH_COOLDOWN;r.failures=0;authWriteAttempts(key,r);authError(`Too many attempts. Try again in ${AUTH_COOLDOWN/1000} seconds.`)}
-  else{authWriteAttempts(key,r);authError(`${authMessage(err)}  ${AUTH_MAX_FAIL-r.failures} attempt(s) left.`)}
+  else{authWriteAttempts(key,r);authError("${authMessage(err)} (${AUTH_MAX_FAIL-r.failures} attempt(s) left)")}
 }
 function authUnlock(name,account,offline){
   nameWrite(name);
@@ -1807,7 +1807,7 @@ function authUnlock(name,account,offline){
   $('#authPin').value='';$('#authConfirm').value='';authClearError();
   if(!authBooted){authBooted=true;bootApp()}
   else{(async()=>{await pyLoad();try{render(true);setTicker(true);updateNowMarks()}catch(e){}})()}
-  if(offline){try{toast('Offline mode  showing your saved schedule')}catch(e){}}
+  if(offline){try{toast('Offline mode - showing your saved schedule')}catch(e){}}
   else startCloudSync();
 }
 async function authLock(){
@@ -1829,7 +1829,7 @@ $('#authForm').addEventListener('submit',async e=>{
   if(!supabaseClient){authError('Supabase is not configured. Set it in Vercel env vars or supabase-config.js.');return}
   const user=$('#authUser').value.trim(),pin=$('#authPin').value,confirm=$('#authConfirm').value;
   if(!AUTH_USER_RE.test(user)){authError('Username: 3 letters, numbers, dot, dash or underscore. No email addresses.');return}
-  if(!AUTH_PIN_RE.test(pin)){authError('PIN must be 4 characters  letters and numbers are both allowed.');return}
+  if(!AUTH_PIN_RE.test(pin)){authError('PIN must be 4-12 characters - letters and numbers are both allowed.');return}
   authBusy=true;$('#authSubmit').disabled=true;authClearError();
   try{
     if(authMode==='signup'){
@@ -1846,7 +1846,7 @@ $('#authForm').addEventListener('submit',async e=>{
       if(att.until&&now<att.until){authError(`Locked for another ${Math.ceil((att.until-now)/1000)}s.`);return}
       if(att.until&&now>=att.until){att.until=0;att.failures=0;authWriteAttempts(key,att)}
       const {data,error}=await supabaseClient.rpc('schedy_login',{p_username:user,p_pin:pin});
-      if(error){await authFail(user,error);return}
+      if(error){if(/INVALID_CREDENTIALS/i.test(String((error&&error.message)||''))){await authFail(user,error);}else{authError(authMessage(error));}return}
       if(!data||!data.token){authError('Login did not return a session. Run supabase-setup.sql in the SQL Editor.');return}
       tokenWrite(data.token);authClearAttempts(key);
       const account={id:data.id,username:data.username,displayName:data.displayName||user};
