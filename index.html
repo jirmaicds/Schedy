@@ -1561,6 +1561,7 @@ function setMainView(view){
   const sch=document.getElementById('btnJumpSchedule'); if(sch) sch.classList.toggle('amber', !showNotes && contentMode==='classes');
   const ev=document.getElementById('btnJumpEvents'); if(ev) ev.classList.toggle('amber', !showNotes && contentMode==='events');
   const nt=document.getElementById('btnJumpNotes'); if(nt) nt.classList.toggle('amber', showNotes);
+  syncChips();
 }
 const btnJumpSchedule=$('#btnJumpSchedule'); if(btnJumpSchedule) btnJumpSchedule.onclick=()=>{ contentMode='classes'; setMainView('schedule'); render(false); const b=document.getElementById('board'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); };
 const btnJumpEvents=$('#btnJumpEvents'); if(btnJumpEvents) btnJumpEvents.onclick=()=>{ contentMode='events'; setMainView('schedule'); render(false); const b=document.getElementById('board'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); };
