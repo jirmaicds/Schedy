@@ -1511,7 +1511,14 @@ if(e.target.closest('[data-act="cat-manage"]')){openCats();return}
 });
 board.addEventListener('change',e=>{if(e.target.classList.contains('ev-done')){const ev=events.find(x=>x.id===e.target.dataset.ev);if(ev){ev.done=e.target.checked;saveEvents();render(false);toast(ev.done?'Task done':'Reopened')}}});
 function syncChips(){
-  $$('[data-set]').forEach(b=>b.classList.toggle('on',!!settings[b.dataset.set]));
+  const disableMeta = contentMode==='events';
+  $$('[data-set]').forEach(b=>{
+    b.classList.toggle('on',!!settings[b.dataset.set]);
+    b.disabled = disableMeta;
+    b.style.opacity = disableMeta ? '.45' : '';
+    b.style.cursor = disableMeta ? 'not-allowed' : '';
+    b.title = disableMeta ? 'Available in Schedule view' : '';
+  });
   $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===settings.mode));
   const rb=$('#btnRemind');
   if(rb){
@@ -1522,7 +1529,7 @@ function syncChips(){
   if(ab){ ab.textContent=settings.alarmOn?'ALARM ON':'ALARM OFF'; ab.classList.toggle('on',settings.alarmOn); }
 }
 $('#controls').addEventListener('click',e=>{
-  const t=e.target.closest('[data-set]');if(t){settings[t.dataset.set]=!settings[t.dataset.set];save();syncChips();render(false);return}
+  const t=e.target.closest('[data-set]');if(t){if(contentMode==='events') return; settings[t.dataset.set]=!settings[t.dataset.set];save();syncChips();render(false);return}
   const m=e.target.closest('[data-mode]');if(m){settings.mode=m.dataset.mode;save();syncChips();render(true)}
 });
 function layoutExtract(){const split=!$('#review').hidden&&!$('#tabImg').hidden;$('#extractGrid').classList.toggle('split',split)}
