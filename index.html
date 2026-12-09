@@ -40,8 +40,8 @@ main{padding:24px 28px 90px}.board-scroll{overflow-x:auto;padding-bottom:10px;ov
 .notes-hint{font:500 11px var(--mono);color:var(--muted);margin:-2px 0 8px}
 .notes-list{display:flex;flex-direction:column;gap:8px}
 .note-empty{padding:12px;border:1.5px dashed #c9cdbb;border-radius:8px;background:#fbfbf4;color:var(--muted);font:500 12px var(--body)}
-#taskList,#reminderList{display:none}
-#taskList.open,#reminderList.open{display:flex}
+#taskList,#reminderList{display:flex}
+#taskList.collapsed,#reminderList.collapsed{display:none}
 .ev-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:8px;cursor:pointer;transition:.15s}.ev-row:hover{border-color:var(--ink);transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(15,27,51,.15)}.ev-row.done{opacity:.55}.ev-row.done b{text-decoration:line-through}.ev-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);flex:none}.ev-done{width:18px;height:18px;accent-color:var(--ink);flex:none}.ev-main{flex:1;min-width:0;display:flex;flex-direction:column}.ev-main b{font:700 13.5px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ev-time{font:600 10.5px var(--mono);color:var(--muted)}.ev-type{font:700 8.5px var(--mono);letter-spacing:.12em;border:1px solid var(--ink);border-radius:5px;padding:2px 6px;background:var(--amber);flex:none}.ev-type.date{background:var(--blue);color:#fff}.ev-cat{font:700 8.5px var(--mono);letter-spacing:.1em;border-radius:5px;padding:2px 6px;color:#fff;flex:none;text-transform:uppercase}.ev-bell{font-size:12px;flex:none}.ck-count{font:700 10px var(--mono);color:var(--green);border:1px solid var(--green);border-radius:5px;padding:2px 6px;flex:none}.ev-acts{display:flex;gap:4px;flex:none}.ev-acts button{width:26px;height:26px;border:1px solid var(--ink);background:#fff;border-radius:6px;font-size:11px}.ev-acts button:hover{background:var(--amber)}.ev-none{font:500 12.5px var(--body);color:var(--muted);padding:4px 2px}
 .ck-box{border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:8px;margin-top:5px}.ck-add{display:flex;gap:6px}.ck-add input{flex:1;min-width:0;border:1.5px solid #c6cabb;border-radius:6px;padding:6px 8px;font:500 12.5px var(--body)}.ck-list{display:block;max-height:240px;overflow:auto;margin-top:6px}.ck-item{position:relative;display:block;padding:9px 82px 9px 32px;border:1.5px solid var(--line);border-radius:7px;background:#fbfbf4;margin-bottom:5px;min-height:36px}.ck-item>input[type=checkbox]{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:16px;height:16px;accent-color:var(--green)}.ck-text{display:block;width:100%;font:500 12.5px/1.45 var(--body);color:var(--ink-soft);word-break:break-word}.ck-item.done .ck-text{text-decoration:line-through;opacity:.6}.ck-acts{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;gap:4px}.ck-acts button{width:22px;height:22px;border:1px solid var(--ink);background:#fff;border-radius:5px;font-size:10px}.ck-acts button:hover{background:var(--amber)}.ck-empty{font:500 12px var(--body);color:var(--muted);padding:4px 2px}
 .cat-list{display:flex;flex-direction:column;gap:6px}.cat-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cat-row input[type=color]{width:38px;height:34px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;padding:2px;cursor:pointer;flex:none}.cat-row input[type=text]{flex:1;min-width:120px;border:1.5px solid #c6cabb;border-radius:6px;padding:7px 8px;font:500 13px var(--body)}.cat-row input[type=date]{flex:0 1 auto;border:1.5px solid #c6cabb;border-radius:6px;padding:7px 6px;font:600 11.5px var(--mono);background:#fffef8;width:130px}.cat-row button{width:26px;height:26px;border:1px solid var(--ink);background:#fff;border-radius:6px;flex:none}.cat-row button:hover{background:var(--red);color:#fff}
@@ -159,12 +159,12 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
     <div class="notes-grid">
       <div class="notes-col">
         <div class="notes-col-head"><h3>Tasks</h3><span class="day-count" id="taskCount">0</span></div>
-        <div id="taskList" class="notes-list"></div>
+        <div id="taskList" class="notes-list open"></div>
       </div>
       <div class="notes-col">
         <div class="notes-col-head"><h3>Reminders</h3><span class="day-count" id="reminderCount">0</span></div>
         <p class="notes-hint">A reminder is a note with a time.</p>
-        <div id="reminderList" class="notes-list"></div>
+        <div id="reminderList" class="notes-list open"></div>
       </div>
     </div>
   </section>
