@@ -28,6 +28,19 @@ main{padding:24px 28px 90px}.board-scroll{overflow-x:auto;padding-bottom:10px;ov
 .day-head{display:flex;align-items:center;gap:7px;padding:2px 4px 9px;flex-wrap:wrap}.day-name{font:800 15px var(--disp);letter-spacing:.06em}.day-date{font:600 10.5px var(--mono);color:var(--muted)}.day-col.today .day-date{color:var(--ink);background:var(--amber);padding:1px 6px;border-radius:5px;border:1px solid var(--ink)}.day-count{font:600 9.5px var(--mono);background:#e8e9df;border:1px solid #cfd2c2;padding:1px 7px;border-radius:99px;color:var(--ink-soft)}.today-tag{font:700 8.5px var(--mono);letter-spacing:.2em;background:var(--ink);color:var(--amber);padding:2px 7px;border-radius:5px}.day-add{margin-left:auto;opacity:0;width:24px;height:24px;border:1.5px solid var(--ink);background:#fff;border-radius:6px;font-weight:700;transition:.15s;line-height:1}.day-col:hover .day-add{opacity:1}.day-add:hover{background:var(--amber)}.col-body{min-height:250px;display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:11px;background:rgba(255,255,255,.5);border:1.5px dashed #c9cdbb;transition:.15s}.day-col.today .col-body{background:#fffdf1;border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(15,27,51,.10)}.col-empty{border:1.5px dashed var(--line);border-radius:8px;color:#8b93a7;font:500 12px/1.6 var(--body);text-align:center;padding:20px 8px;cursor:pointer;background:transparent;width:100%}.col-empty:hover{background:#fff;color:var(--ink);border-color:var(--ink)}.swipe-hint{text-align:center;font:600 10.5px var(--mono);letter-spacing:.18em;color:var(--muted);margin-top:12px;text-transform:uppercase}
 .calview{max-width:980px;margin:0 auto}.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.cal-title{font:800 18px var(--disp)}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-dowhead{font:700 9px var(--mono);color:var(--muted);text-align:center;padding:2px 0}.cal-cell{position:relative;min-height:64px;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:5px 5px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start}.cal-cell:hover{border-color:var(--ink)}.cal-cell.blank{visibility:hidden}.cal-cell.other{opacity:.45}.cal-cell.today{border-color:var(--ink);background:#fffdf1;box-shadow:2px 2px 0 rgba(15,27,51,.15)}.cal-num{font:700 11px var(--mono)}.cal-dots{display:flex;gap:2px;flex-wrap:wrap;margin-top:auto;align-items:center}.cal-dot{width:7px;height:7px;border-radius:50%}.cal-more{font:700 8px var(--mono);color:var(--muted)}.cal-legend-note{font:500 11px var(--mono);color:var(--muted);margin-top:10px;text-align:center}
 .ev-panel{margin-top:26px;border:2px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.72);padding:14px;box-shadow:4px 4px 0 rgba(15,27,51,.12)}.ev-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.ev-head h3{font:800 16px var(--disp)}.ev-sub{font:700 11px var(--mono);letter-spacing:.14em;color:var(--muted);margin:12px 0 6px;text-transform:uppercase}.cat-legend{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.cat-chip{font:700 9px var(--mono);letter-spacing:.1em;border:1.5px solid var(--cc);color:var(--cc);border-radius:99px;padding:2px 9px;text-transform:uppercase}
+.notes-panel{margin-top:18px;border:2px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.82);padding:14px;box-shadow:4px 4px 0 rgba(15,27,51,.12)}
+.notes-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.notes-head h2{font:800 18px var(--disp)}
+.notes-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notes-col{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.notes-col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.notes-col-head h3{font:800 14px var(--disp)}
+.notes-hint{font:500 11px var(--mono);color:var(--muted);margin:-2px 0 8px}
+.notes-list{display:flex;flex-direction:column;gap:8px}
+.note-empty{padding:12px;border:1.5px dashed #c9cdbb;border-radius:8px;background:#fbfbf4;color:var(--muted);font:500 12px var(--body)}
+#taskList,#reminderList{display:none}
+#taskList.open,#reminderList.open{display:flex}
 .ev-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:8px;cursor:pointer;transition:.15s}.ev-row:hover{border-color:var(--ink);transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(15,27,51,.15)}.ev-row.done{opacity:.55}.ev-row.done b{text-decoration:line-through}.ev-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);flex:none}.ev-done{width:18px;height:18px;accent-color:var(--ink);flex:none}.ev-main{flex:1;min-width:0;display:flex;flex-direction:column}.ev-main b{font:700 13.5px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ev-time{font:600 10.5px var(--mono);color:var(--muted)}.ev-type{font:700 8.5px var(--mono);letter-spacing:.12em;border:1px solid var(--ink);border-radius:5px;padding:2px 6px;background:var(--amber);flex:none}.ev-type.date{background:var(--blue);color:#fff}.ev-cat{font:700 8.5px var(--mono);letter-spacing:.1em;border-radius:5px;padding:2px 6px;color:#fff;flex:none;text-transform:uppercase}.ev-bell{font-size:12px;flex:none}.ck-count{font:700 10px var(--mono);color:var(--green);border:1px solid var(--green);border-radius:5px;padding:2px 6px;flex:none}.ev-acts{display:flex;gap:4px;flex:none}.ev-acts button{width:26px;height:26px;border:1px solid var(--ink);background:#fff;border-radius:6px;font-size:11px}.ev-acts button:hover{background:var(--amber)}.ev-none{font:500 12.5px var(--body);color:var(--muted);padding:4px 2px}
 .ck-box{border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:8px;margin-top:5px}.ck-add{display:flex;gap:6px}.ck-add input{flex:1;min-width:0;border:1.5px solid #c6cabb;border-radius:6px;padding:6px 8px;font:500 12.5px var(--body)}.ck-list{display:block;max-height:240px;overflow:auto;margin-top:6px}.ck-item{position:relative;display:block;padding:9px 82px 9px 32px;border:1.5px solid var(--line);border-radius:7px;background:#fbfbf4;margin-bottom:5px;min-height:36px}.ck-item>input[type=checkbox]{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:16px;height:16px;accent-color:var(--green)}.ck-text{display:block;width:100%;font:500 12.5px/1.45 var(--body);color:var(--ink-soft);word-break:break-word}.ck-item.done .ck-text{text-decoration:line-through;opacity:.6}.ck-acts{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;gap:4px}.ck-acts button{width:22px;height:22px;border:1px solid var(--ink);background:#fff;border-radius:5px;font-size:10px}.ck-acts button:hover{background:var(--amber)}.ck-empty{font:500 12px var(--body);color:var(--muted);padding:4px 2px}
 .cat-list{display:flex;flex-direction:column;gap:6px}.cat-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cat-row input[type=color]{width:38px;height:34px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;padding:2px;cursor:pointer;flex:none}.cat-row input[type=text]{flex:1;min-width:120px;border:1.5px solid #c6cabb;border-radius:6px;padding:7px 8px;font:500 13px var(--body)}.cat-row input[type=date]{flex:0 1 auto;border:1.5px solid #c6cabb;border-radius:6px;padding:7px 6px;font:600 11.5px var(--mono);background:#fffef8;width:130px}.cat-row button{width:26px;height:26px;border:1px solid var(--ink);background:#fff;border-radius:6px;flex:none}.cat-row button:hover{background:var(--red);color:#fff}
@@ -129,16 +142,17 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 </nav>
 <main>
   <section id="board" aria-live="polite"></section>
-  <section id="eventsPanelMount" aria-label="Events"></section>
+  <section id="eventsPanelMount" aria-label="Events" hidden></section>
   <section id="notesPanel" class="notes-panel" aria-label="Notes">
     <div class="notes-head">
       <div>
-        <span class="kicker dark">Notes</span>
         <h2>Tasks &amp; Reminders</h2>
       </div>
       <div class="notes-head-actions">
         <button class="btn sm primary" id="btnAddTask" type="button">+ Task</button>
         <button class="btn sm" id="btnAddReminder" type="button">+ Reminder</button>
+        <button class="btn sm ghost" id="btnToggleTasks" type="button">Show Tasks</button>
+        <button class="btn sm ghost" id="btnToggleReminders" type="button">Show Reminders</button>
       </div>
     </div>
     <div class="notes-grid">
@@ -1304,7 +1318,7 @@ function eventsPanelHTML(){
   return '<section class="ev-panel"><div class="ev-head"><div><span class="kicker dark">Schedule</span><h3>'+(isWeek?"This Week's Events":"Today's Events")+'</h3></div><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="ev-add" data-type="event">+ Event</button></span></div>'+(rows||'<div class="ev-none">No events for this period.</div>')+'</section>';
 }
 function renderEventsMount(){
-  const m=document.getElementById('eventsPanelMount'); if(!m) return; m.innerHTML=eventsPanelHTML();
+  const m=document.getElementById('eventsPanelMount'); if(!m) return; m.innerHTML=''; m.hidden=true;
 }
 function renderWeek(animate){
   const now=manilaNow();const monday=new Date(now);monday.setDate(now.getDate()-idxToday());
@@ -1480,8 +1494,18 @@ function openExtract(){$('#ovExtract').hidden=false;$('#review').hidden=true;$('
 $$('#ovExtract [data-tab]').forEach(b=>b.onclick=()=>{$$('#ovExtract [data-tab]').forEach(x=>x.classList.toggle('on',x===b));$('#tabImg').hidden=b.dataset.tab!=='img';$('#tabTxt').hidden=b.dataset.tab!=='txt';layoutExtract()});
 const btnAddTask=$('#btnAddTask'); if(btnAddTask) btnAddTask.onclick=()=>openEventEditor(null,'task');
 const btnAddReminder=$('#btnAddReminder'); if(btnAddReminder) btnAddReminder.onclick=()=>openEventEditor(null,'reminder');
+const btnToggleTasks=$('#btnToggleTasks');
+const btnToggleReminders=$('#btnToggleReminders');
+function syncNoteToggles(){
+  const tl=document.getElementById('taskList'), rl=document.getElementById('reminderList');
+  if(btnToggleTasks&&tl){ const open=tl.classList.contains('open'); btnToggleTasks.textContent=open?'Hide Tasks':'Show Tasks'; btnToggleTasks.classList.toggle('on',open); }
+  if(btnToggleReminders&&rl){ const open=rl.classList.contains('open'); btnToggleReminders.textContent=open?'Hide Reminders':'Show Reminders'; btnToggleReminders.classList.toggle('on',open); }
+}
+if(btnToggleTasks) btnToggleTasks.onclick=()=>{ const tl=document.getElementById('taskList'); if(!tl) return; tl.classList.toggle('open'); syncNoteToggles(); };
+if(btnToggleReminders) btnToggleReminders.onclick=()=>{ const rl=document.getElementById('reminderList'); if(!rl) return; rl.classList.toggle('open'); syncNoteToggles(); };
+syncNoteToggles();
 const btnJumpSchedule=$('#btnJumpSchedule'); if(btnJumpSchedule) btnJumpSchedule.onclick=()=>{ const b=document.getElementById('board'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); };
-const btnJumpEvents=$('#btnJumpEvents'); if(btnJumpEvents) btnJumpEvents.onclick=()=>{ const e=document.getElementById('eventsPanelMount'); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); };
+const btnJumpEvents=$('#btnJumpEvents'); if(btnJumpEvents) btnJumpEvents.onclick=()=>{ const n=document.getElementById('notesPanel'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'}); };
 const btnJumpNotes=$('#btnJumpNotes'); if(btnJumpNotes) btnJumpNotes.onclick=()=>{ const n=document.getElementById('notesPanel'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'}); };
 const dz=$('#dz'),dzInput=$('#dzInput');
 dz.onclick=()=>dzInput.click();
