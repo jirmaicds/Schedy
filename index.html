@@ -328,6 +328,22 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
   </div>
 </div>
 
+<div class="overlay" id="ovSettings" hidden onclick="if(event.target===this)this.hidden=true">
+  <div class="modal" style="width:min(520px,100%)">
+    <div class="modal-head"><h3>Settings</h3><button type="button" class="x" onclick="bbClose(this)"></button></div>
+    <div class="settings-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button type="button" class="btn" id="btnUpload">Upload schedule image</button>
+      <button type="button" class="btn ghost" id="btnRemind">NOTIFS OFF</button>
+      <button type="button" class="btn ghost" id="btnAlarm">ALARM OFF</button>
+      <button type="button" class="btn ghost" id="btnExport">Export</button>
+      <button type="button" class="btn ghost" id="btnImport">Import</button>
+      <button type="button" class="btn ghost" id="btnClear">Clear</button>
+      <button type="button" class="btn ghost" id="btnLogout" hidden>Lock</button>
+    </div>
+    <p class="mono-note" style="margin-top:12px">Upload reads a schedule image. Export/Import backs up your schedule JSON. Lock signs you out on this device.</p>
+  </div>
+</div>
+
 <div class="overlay" id="ovExport" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="modal" style="width:min(430px,100%)">
     <div class="modal-head"><h3>Export your school calendar</h3><button type="button" class="x" onclick="bbClose(this)"></button></div>
@@ -1468,9 +1484,12 @@ function syncChips(){
   $$('[data-set]').forEach(b=>b.classList.toggle('on',!!settings[b.dataset.set]));
   $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===settings.mode));
   const rb=$('#btnRemind');
-  if(settings.remindMode==='off'){rb.textContent='NOTIFS OFF';rb.classList.remove('on')}
-  else{rb.textContent=settings.remindMode===0?' AT START':` ${settings.remindMode}M BEFORE`;rb.classList.add('on')}
-  const ab=$('#btnAlarm');ab.textContent=settings.alarmOn?'ALARM ON':'ALARM OFF';ab.classList.toggle('on',settings.alarmOn);
+  if(rb){
+    if(settings.remindMode==='off'){rb.textContent='NOTIFS OFF';rb.classList.remove('on')}
+    else{rb.textContent=settings.remindMode===0?'NOTIFS: AT START':('NOTIFS: '+settings.remindMode+'M BEFORE');rb.classList.add('on')}
+  }
+  const ab=$('#btnAlarm');
+  if(ab){ ab.textContent=settings.alarmOn?'ALARM ON':'ALARM OFF'; ab.classList.toggle('on',settings.alarmOn); }
 }
 $('#controls').addEventListener('click',e=>{
   const t=e.target.closest('[data-set]');if(t){settings[t.dataset.set]=!settings[t.dataset.set];save();syncChips();render(false);return}
@@ -1746,7 +1765,8 @@ function openEvView(id){
 $('#vvEdit').onclick=()=>{$('#ovEvView').hidden=true;openEventEditor(viewEvId)};
 $('#vvDelete').onclick=()=>{deleteEvent(viewEvId)};
 $('#btnClear').onclick=()=>{if(totalClasses()&&!confirm('Remove ALL classes? (Events/tasks kept.)'))return;schedule=emptySchedule();save();render(true);setTicker(true);toast('Board cleared')};
-function closeOverlays(){$$('.overlay').forEach(o=>o.hidden=true)}
+function closeOverlays(){document.querySelectorAll('.overlay').forEach(o=>o.hidden=true)}
+function showOv(id){closeOverlays(); const el=document.getElementById(id); if(el) el.hidden=false;}
 $$('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.hidden=true}));
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
