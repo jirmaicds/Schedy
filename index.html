@@ -152,8 +152,6 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
       <div class="notes-head-actions">
         <button class="btn sm primary" id="btnAddTask" type="button">+ Task</button>
         <button class="btn sm" id="btnAddReminder" type="button">+ Reminder</button>
-        <button class="btn sm ghost" id="btnToggleTasks" type="button">Show Tasks</button>
-        <button class="btn sm ghost" id="btnToggleReminders" type="button">Show Reminders</button>
       </div>
     </div>
     <div class="notes-grid">
@@ -257,29 +255,34 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
     <div class="modal-head"><h3 id="evTitle">New note</h3><button type="button" class="x" onclick="bbClose(this)"></button></div>
     <div class="ed-grid">
       <label>Type <select id="evType"><option value="event">Event</option><option value="task">Task</option></select></label>
-      <label>Category <select id="evCat"></select></label>
-      <label class="span2">Title <input id="evName" placeholder="e.g. Study group"></label>
-      <label>Start time <input type="time" id="evStart" value="17:00"></label>
-      <label>End time (optional) <input type="time" id="evEnd"></label>
+      <label class="span2">Title <input id="evName" placeholder="e.g. Math homework / Study group"></label>
       <label class="span2">When
         <div class="seg" id="evWhenSeg">
           <button type="button" data-when="weekly" class="on">WEEKLY</button>
           <button type="button" data-when="date">ONE-TIME</button>
-          <button type="button" data-when="range"> RANGE</button>
+          <button type="button" data-when="range">RANGE</button>
         </div>
       </label>
       <label id="evDayWrap">Day <select id="evDay"></select></label>
+      <label>Start time <input type="time" id="evStart" value="17:00"></label>
       <div class="span2" id="evCalWrap" hidden>
         <div class="cal"><div class="cal-head2"><button type="button" id="calPrev"></button><b id="calTitle">Month</b><button type="button" id="calNext"></button></div>
         <div class="cal-grid2" id="calGrid"></div></div>
         <p class="mono-note" id="evDateLabel" style="margin-top:7px">Tap a start date, then an end date (optional)</p>
       </div>
-      <label class="span2">Description (optional) <textarea id="evDesc" rows="3" placeholder="Notes, details, location"></textarea></label>
-      <label class="span2">Checklist (separate per event/task)
-        <div class="ck-box"><div class="ck-add"><input id="evCkInput" placeholder="Add checklist item"><button type="button" class="btn sm" id="evCkAdd"></button></div>
-        <div class="ck-list" id="evCkList"></div></div></label>
-      <label>Remind me <select id="evLead"><option value="0">At start</option><option value="5" selected>5 min before</option><option value="10">10 min</option><option value="15">15 min</option></select></label>
-      <label class="ed-check" style="text-transform:none;letter-spacing:0"><input type="checkbox" id="evNotify" checked> Notify me</label>
+      <div class="span2" style="margin-top:-2px"><button type="button" class="btn sm ghost" id="evAdvToggle">Advanced options</button></div>
+      <div id="evAdv" class="span2" hidden>
+        <div class="ed-grid" style="margin-top:0">
+          <label>Category <select id="evCat"></select></label>
+          <label>End time (optional) <input type="time" id="evEnd"></label>
+          <label class="span2">Description (optional) <textarea id="evDesc" rows="3" placeholder="Notes, details, location"></textarea></label>
+          <label class="span2">Checklist (separate per event/task)
+            <div class="ck-box"><div class="ck-add"><input id="evCkInput" placeholder="Add checklist item"><button type="button" class="btn sm" id="evCkAdd"></button></div>
+            <div class="ck-list" id="evCkList"></div></div></label>
+          <label>Remind me <select id="evLead"><option value="0">At start</option><option value="5" selected>5 min before</option><option value="10">10 min</option><option value="15">15 min</option></select></label>
+          <label class="ed-check" style="text-transform:none;letter-spacing:0"><input type="checkbox" id="evNotify" checked> Notify me</label>
+        </div>
+      </div>
     </div>
     <div class="ed-foot"><button class="btn danger sm" id="evDelete">Delete</button>
       <div><button type="button" class="btn primary" id="evSave">Save</button></div></div>
@@ -1537,16 +1540,7 @@ function openExtract(){$('#ovExtract').hidden=false;$('#review').hidden=true;$('
 $$('#ovExtract [data-tab]').forEach(b=>b.onclick=()=>{$$('#ovExtract [data-tab]').forEach(x=>x.classList.toggle('on',x===b));$('#tabImg').hidden=b.dataset.tab!=='img';$('#tabTxt').hidden=b.dataset.tab!=='txt';layoutExtract()});
 const btnAddTask=$('#btnAddTask'); if(btnAddTask) btnAddTask.onclick=()=>openEventEditor(null,'task');
 const btnAddReminder=$('#btnAddReminder'); if(btnAddReminder) btnAddReminder.onclick=()=>openEventEditor(null,'reminder');
-const btnToggleTasks=$('#btnToggleTasks');
-const btnToggleReminders=$('#btnToggleReminders');
-function syncNoteToggles(){
-  const tl=document.getElementById('taskList'), rl=document.getElementById('reminderList');
-  if(btnToggleTasks&&tl){ const open=!tl.classList.contains('collapsed'); btnToggleTasks.textContent=open?'Hide Tasks':'Show Tasks'; btnToggleTasks.classList.toggle('on',open); }
-  if(btnToggleReminders&&rl){ const open=!rl.classList.contains('collapsed'); btnToggleReminders.textContent=open?'Hide Reminders':'Show Reminders'; btnToggleReminders.classList.toggle('on',open); }
-}
-if(btnToggleTasks) btnToggleTasks.onclick=()=>{ const tl=document.getElementById('taskList'); if(!tl) return; tl.classList.toggle('collapsed'); syncNoteToggles(); };
-if(btnToggleReminders) btnToggleReminders.onclick=()=>{ const rl=document.getElementById('reminderList'); if(!rl) return; rl.classList.toggle('collapsed'); syncNoteToggles(); };
-syncNoteToggles();
+// Tasks and reminders are always visible in Notes view.
 let contentMode='classes';
 function setMainView(view){
   const showNotes = view==='notes';
@@ -1784,6 +1778,11 @@ function openEventEditor(id,typeHint){
   $$('#evWhenSeg button').forEach(x=>x.classList.toggle('on',x.dataset.when===evWhen));
   $('#evDayWrap').hidden=evWhen!=='weekly';$('#evCalWrap').hidden=(evWhen==='weekly');
   renderCal();renderCkDraft();
+  const adv = document.getElementById('evAdv');
+  const advBtn = document.getElementById('evAdvToggle');
+  const showAdv = !!(evEditCtx || ev.end || ev.desc || ev.cat || (ev.checklist&&ev.checklist.length) || ev.notify || ev.when!=='weekly' || (ev.lead && ev.lead!=5));
+  if(adv){ adv.hidden = !showAdv; adv.style.display = showAdv ? 'block' : 'none'; }
+  if(advBtn){ advBtn.textContent = showAdv ? 'Hide advanced options' : 'Advanced options'; advBtn.onclick = ()=>{ const open = adv.style.display !== 'none'; adv.style.display = open ? 'none' : 'block'; adv.hidden = open; advBtn.textContent = open ? 'Advanced options' : 'Hide advanced options'; }; }
   $('#evDelete').hidden=!evEditCtx;
   $('#ovEvent').hidden=false;$('#evName').focus();
 }
