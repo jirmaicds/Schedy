@@ -1446,7 +1446,10 @@ function updateNowMarks(){
     const badge=n.querySelector('.live-badge');if(badge)badge.hidden=true;
     const bar=n.querySelector('.c-progress i');
     if(n.dataset.kind==='event') return;
-    if(n.dataset.day!==today){if(bar)bar.style.width='0%';return}
+    const day=n.dataset.day; if(!day||!n.dataset.start||!n.dataset.end){ if(bar) bar.style.width='0%'; return; }
+    const dayIdx=DAYS.indexOf(day);
+    if(dayIdx>-1 && dayIdx < tIdx){ n.classList.add('is-done','is-past'); if(bar) bar.style.width='100%'; return; }
+    if(day!==today){ if(bar) bar.style.width='0%'; return; }
     const s=toMin(n.dataset.start),e=toMin(n.dataset.end);
     if(cur&&n.dataset.id===cur.id){n.classList.add('is-now');if(badge){badge.hidden=false;badge.textContent='NOW - ENDS '+fmt12(n.dataset.end)}if(bar)bar.style.width=Math.min(100,(nowMin-s)/(e-s)*100)+'%'}
     else if(nxt&&n.dataset.id===nxt.id){n.classList.add('is-next');if(badge){badge.hidden=false;badge.textContent='NEXT - '+fmtIn(toMin(n.dataset.start)-nowMin).toUpperCase()}if(bar)bar.style.width='0%'}
