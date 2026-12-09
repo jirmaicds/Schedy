@@ -150,6 +150,7 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
         <h2>Tasks &amp; Reminders</h2>
       </div>
       <div class="notes-head-actions">
+        <button class="btn sm" id="btnAddEvent" type="button">+ Event</button>
         <button class="btn sm primary" id="btnAddTask" type="button">+ Task</button>
         <button class="btn sm" id="btnAddReminder" type="button">+ Reminder</button>
       </div>
@@ -254,7 +255,6 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
   <div class="modal" role="dialog" aria-label="Event or task">
     <div class="modal-head"><h3 id="evTitle">New note</h3><button type="button" class="x" onclick="bbClose(this)"></button></div>
     <div class="ed-grid">
-      <label>Type <select id="evType"><option value="event">Event</option><option value="task">Task</option></select></label>
       <label class="span2">Title <input id="evName" placeholder="e.g. Math homework / Study group"></label>
       <label class="span2">When
         <div class="seg" id="evWhenSeg">
@@ -580,7 +580,7 @@ let drag=null,rvEntries=[],editCtx=null,evEditCtx=null,lastTicker='',lastDate=''
 let snoozed={},currentAlarm=null,alarmTimer=null,audioCtx=null;
 let firedStore=loadJSON('bb.fired',{d:'',k:[]});
 let previewURL=null,zoom=1;
-let evWhen='weekly',selDate=null,selEnd=null,calY=2026,calM=0;
+let evWhen='weekly',selDate=null,selEnd=null,calY=2026,calM=0,evEditType='event';
 let calViewY=manilaNow().getFullYear(),calViewM=manilaNow().getMonth();
 let viewEvId=null,cfCb=null,ckDraft=[];
 let excCtx=null;
@@ -1538,6 +1538,7 @@ $('#controls').addEventListener('click',e=>{
 function layoutExtract(){const split=!$('#review').hidden&&!$('#tabImg').hidden;$('#extractGrid').classList.toggle('split',split)}
 function openExtract(){$('#ovExtract').hidden=false;$('#review').hidden=true;$('#tabImg').hidden=false;$('#tabTxt').hidden=true;$('#dz').hidden=false;$('#ocrBox').hidden=true;$('#retryBtn').hidden=true;$('#rawWrap').hidden=true;$$('#ovExtract [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==='img'));layoutExtract()}
 $$('#ovExtract [data-tab]').forEach(b=>b.onclick=()=>{$$('#ovExtract [data-tab]').forEach(x=>x.classList.toggle('on',x===b));$('#tabImg').hidden=b.dataset.tab!=='img';$('#tabTxt').hidden=b.dataset.tab!=='txt';layoutExtract()});
+const btnAddEvent=$('#btnAddEvent'); if(btnAddEvent) btnAddEvent.onclick=()=>openEventEditor(null,'event');
 const btnAddTask=$('#btnAddTask'); if(btnAddTask) btnAddTask.onclick=()=>openEventEditor(null,'task');
 const btnAddReminder=$('#btnAddReminder'); if(btnAddReminder) btnAddReminder.onclick=()=>openEventEditor(null,'reminder');
 // Tasks and reminders are always visible in Notes view.
@@ -1770,8 +1771,12 @@ function openEventEditor(id,typeHint){
   ckDraft=(ev.checklist||[]).map(x=>({id:x.id||uid(),text:x.text,done:!!x.done}));
   const n=manilaNow();calY=n.getFullYear();calM=n.getMonth();
   if(selDate){const p=selDate.split('-').map(Number);calY=p[0];calM=p[1]-1}
-  $('#evTitle').textContent=evEditCtx?(evEditCtx.type==='task'?(evEditCtx.notify?'Edit reminder':'Edit task'):'Edit event'):(typeHint==='task'?'New task':(typeHint==='reminder'?'New reminder':'New event'));
-  $('#evType').value=ev.type;$('#evName').value=ev.title;$('#evDay').value=ev.day;
+  const modeType = evEditCtx ? (evEditCtx.type||'event') : hintType;
+  const modeReminder = !!(evEditCtx ? (evEditCtx.type==='task' && evEditCtx.notify) : (typeHint==='reminder'));
+  evEditType = modeType;
+  $('#evTitle').textContent=evEditCtx?(modeType==='task'?(modeReminder?'Edit reminder':'Edit task'):'Edit event'):(typeHint==='task'?'New task':(typeHint==='reminder'?'New reminder':'New event'));
+  const evTypeEl = document.getElementById('evType'); if(evTypeEl) evTypeEl.value = ev.type;
+  $('#evName').value=ev.title;$('#evDay').value=ev.day;
   $('#evStart').value=ev.start;$('#evEnd').value=ev.end||'';$('#evDesc').value=ev.desc||'';
   $('#evNotify').checked=!!ev.notify;$('#evLead').value=String(ev.lead??5);
   fillCatSelect(ev.cat||'');
@@ -1780,7 +1785,7 @@ function openEventEditor(id,typeHint){
   renderCal();renderCkDraft();
   const adv = document.getElementById('evAdv');
   const advBtn = document.getElementById('evAdvToggle');
-  const showAdv = !!(evEditCtx || ev.end || ev.desc || ev.cat || (ev.checklist&&ev.checklist.length) || ev.notify || ev.when!=='weekly' || (ev.lead && ev.lead!=5));
+  const showAdv = !!(evEditCtx || ev.end || ev.desc || ev.cat || (ev.checklist&&ev.checklist.length) || ev.when!=='weekly' || (ev.lead && ev.lead!=5));
   if(adv){ adv.hidden = !showAdv; adv.style.display = showAdv ? 'block' : 'none'; }
   if(advBtn){ advBtn.textContent = showAdv ? 'Hide advanced options' : 'Advanced options'; advBtn.onclick = ()=>{ const open = adv.style.display !== 'none'; adv.style.display = open ? 'none' : 'block'; adv.hidden = open; advBtn.textContent = open ? 'Advanced options' : 'Hide advanced options'; }; }
   $('#evDelete').hidden=!evEditCtx;
@@ -1796,7 +1801,8 @@ $('#evSave').onclick=function(e){
     if(when==='weekly'){day=$('#evDay').value}
     else if(when==='date'){if(!selDate){toast('Pick a date on the calendar');return}date=selDate;endDate=null;day=DAYS[(new Date(date+'T00:00:00').getDay()+6)%7]}
     else{if(!selDate){toast('Pick a start date on the calendar');return}if(!selEnd){toast('Pick an end date on the calendar');return}date=selDate;endDate=selEnd;day=DAYS[(new Date(date+'T00:00:00').getDay()+6)%7]}
-    const data={type:$('#evType').value,title,when,day,date,endDate,start,end,desc:($('#evDesc').value||'').trim(),cat:$('#evCat').value,checklist:(ckDraft||[]).map(x=>({id:x.id,text:x.text,done:!!x.done})),notify:$('#evNotify').checked,lead:+$('#evLead').value,done:evEditCtx?!!evEditCtx.done:false};
+    const type = (evEditCtx && evEditCtx.type) ? evEditCtx.type : (evEditType || 'event');
+    const data={type,title,when,day,date,endDate,start,end,desc:($('#evDesc').value||'').trim(),cat:($('#evCat').value),checklist:(ckDraft||[]).map(x=>({id:x.id,text:x.text,done:!!x.done})),notify:$('#evNotify').checked,lead:+$('#evLead').value,done:evEditCtx?!!evEditCtx.done:false};
     if(evEditCtx){Object.assign(evEditCtx,data)}else{events.push(Object.assign({id:uid()},data))}
     if(typeof saveEvents==='function'){try{saveEvents();}catch(e){}} try{if(typeof pySave==='function')pySave();}catch(e){}
     if(typeof closeOverlays==='function')closeOverlays(); else {$$('.overlay').forEach(o=>o.hidden=true);}
