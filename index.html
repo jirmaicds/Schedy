@@ -1499,11 +1499,11 @@ const btnToggleTasks=$('#btnToggleTasks');
 const btnToggleReminders=$('#btnToggleReminders');
 function syncNoteToggles(){
   const tl=document.getElementById('taskList'), rl=document.getElementById('reminderList');
-  if(btnToggleTasks&&tl){ const open=tl.classList.contains('open'); btnToggleTasks.textContent=open?'Hide Tasks':'Show Tasks'; btnToggleTasks.classList.toggle('on',open); }
-  if(btnToggleReminders&&rl){ const open=rl.classList.contains('open'); btnToggleReminders.textContent=open?'Hide Reminders':'Show Reminders'; btnToggleReminders.classList.toggle('on',open); }
+  if(btnToggleTasks&&tl){ const open=!tl.classList.contains('collapsed'); btnToggleTasks.textContent=open?'Hide Tasks':'Show Tasks'; btnToggleTasks.classList.toggle('on',open); }
+  if(btnToggleReminders&&rl){ const open=!rl.classList.contains('collapsed'); btnToggleReminders.textContent=open?'Hide Reminders':'Show Reminders'; btnToggleReminders.classList.toggle('on',open); }
 }
-if(btnToggleTasks) btnToggleTasks.onclick=()=>{ const tl=document.getElementById('taskList'); if(!tl) return; tl.classList.toggle('open'); syncNoteToggles(); };
-if(btnToggleReminders) btnToggleReminders.onclick=()=>{ const rl=document.getElementById('reminderList'); if(!rl) return; rl.classList.toggle('open'); syncNoteToggles(); };
+if(btnToggleTasks) btnToggleTasks.onclick=()=>{ const tl=document.getElementById('taskList'); if(!tl) return; tl.classList.toggle('collapsed'); syncNoteToggles(); };
+if(btnToggleReminders) btnToggleReminders.onclick=()=>{ const rl=document.getElementById('reminderList'); if(!rl) return; rl.classList.toggle('collapsed'); syncNoteToggles(); };
 syncNoteToggles();
 function setMainView(view){
   const showNotes = view==='notes';
