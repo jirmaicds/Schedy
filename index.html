@@ -28,7 +28,8 @@ main{padding:24px 28px 90px}.board-scroll{overflow-x:auto;padding-bottom:10px;ov
 .day-head{display:flex;align-items:center;gap:7px;padding:2px 4px 9px;flex-wrap:wrap}.day-name{font:800 15px var(--disp);letter-spacing:.06em}.day-date{font:600 10.5px var(--mono);color:var(--muted)}.day-col.today .day-date{color:var(--ink);background:var(--amber);padding:1px 6px;border-radius:5px;border:1px solid var(--ink)}.day-count{font:600 9.5px var(--mono);background:#e8e9df;border:1px solid #cfd2c2;padding:1px 7px;border-radius:99px;color:var(--ink-soft)}.today-tag{font:700 8.5px var(--mono);letter-spacing:.2em;background:var(--ink);color:var(--amber);padding:2px 7px;border-radius:5px}.day-add{margin-left:auto;opacity:0;width:24px;height:24px;border:1.5px solid var(--ink);background:#fff;border-radius:6px;font-weight:700;transition:.15s;line-height:1}.day-col:hover .day-add{opacity:1}.day-add:hover{background:var(--amber)}.col-body{min-height:250px;display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:11px;background:rgba(255,255,255,.5);border:1.5px dashed #c9cdbb;transition:.15s}.day-col.today .col-body{background:#fffdf1;border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(15,27,51,.10)}.col-empty{border:1.5px dashed var(--line);border-radius:8px;color:#8b93a7;font:500 12px/1.6 var(--body);text-align:center;padding:20px 8px;cursor:pointer;background:transparent;width:100%}.col-empty:hover{background:#fff;color:var(--ink);border-color:var(--ink)}.swipe-hint{text-align:center;font:600 10.5px var(--mono);letter-spacing:.18em;color:var(--muted);margin-top:12px;text-transform:uppercase}
 .calview{max-width:980px;margin:0 auto}.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.cal-title{font:800 18px var(--disp)}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-dowhead{font:700 9px var(--mono);color:var(--muted);text-align:center;padding:2px 0}.cal-cell{position:relative;min-height:64px;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:5px 5px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start}.cal-cell:hover{border-color:var(--ink)}.cal-cell.blank{visibility:hidden}.cal-cell.other{opacity:.45}.cal-cell.today{border-color:var(--ink);background:#fffdf1;box-shadow:2px 2px 0 rgba(15,27,51,.15)}.cal-num{font:700 11px var(--mono)}.cal-dots{display:flex;gap:2px;flex-wrap:wrap;margin-top:auto;align-items:center}.cal-dot{width:7px;height:7px;border-radius:50%}.cal-more{font:700 8px var(--mono);color:var(--muted)}.cal-legend-note{font:500 11px var(--mono);color:var(--muted);margin-top:10px;text-align:center}
 .ev-panel{margin-top:26px;border:2px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.72);padding:14px;box-shadow:4px 4px 0 rgba(15,27,51,.12)}.ev-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.ev-head h3{font:800 16px var(--disp)}.ev-sub{font:700 11px var(--mono);letter-spacing:.14em;color:var(--muted);margin:12px 0 6px;text-transform:uppercase}.cat-legend{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.cat-chip{font:700 9px var(--mono);letter-spacing:.1em;border:1.5px solid var(--cc);color:var(--cc);border-radius:99px;padding:2px 9px;text-transform:uppercase}
-.notes-panel{margin-top:18px;border:2px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.82);padding:14px;box-shadow:4px 4px 0 rgba(15,27,51,.12)}
+.notes-panel{margin-top:18px;border:2px solid var(--ink);border-radius:12px;background:rgba(255,255,255,.82);padding:14px;box-shadow:4px 4px 0 rgba(15,27,51,.12);display:none}
+.notes-panel.open{display:block}
 .notes-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .notes-head h2{font:800 18px var(--disp)}
 .notes-head-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -1504,9 +1505,24 @@ function syncNoteToggles(){
 if(btnToggleTasks) btnToggleTasks.onclick=()=>{ const tl=document.getElementById('taskList'); if(!tl) return; tl.classList.toggle('open'); syncNoteToggles(); };
 if(btnToggleReminders) btnToggleReminders.onclick=()=>{ const rl=document.getElementById('reminderList'); if(!rl) return; rl.classList.toggle('open'); syncNoteToggles(); };
 syncNoteToggles();
-const btnJumpSchedule=$('#btnJumpSchedule'); if(btnJumpSchedule) btnJumpSchedule.onclick=()=>{ const b=document.getElementById('board'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); };
-const btnJumpEvents=$('#btnJumpEvents'); if(btnJumpEvents) btnJumpEvents.onclick=()=>{ const n=document.getElementById('notesPanel'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'}); };
-const btnJumpNotes=$('#btnJumpNotes'); if(btnJumpNotes) btnJumpNotes.onclick=()=>{ const n=document.getElementById('notesPanel'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'}); };
+function setMainView(view){
+  const showNotes = view==='notes';
+  const board=document.getElementById('board');
+  const notes=document.getElementById('notesPanel');
+  const controls=document.getElementById('controls');
+  const sectionActions=document.querySelector('.section-actions');
+  if(board) board.hidden = showNotes;
+  if(notes) notes.classList.toggle('open', showNotes);
+  if(controls) controls.hidden = showNotes;
+  if(sectionActions) sectionActions.hidden = showNotes;
+  const sch=document.getElementById('btnJumpSchedule'); if(sch) sch.classList.toggle('amber', !showNotes);
+  const ev=document.getElementById('btnJumpEvents'); if(ev) ev.classList.toggle('amber', false);
+  const nt=document.getElementById('btnJumpNotes'); if(nt) nt.classList.toggle('amber', showNotes);
+}
+const btnJumpSchedule=$('#btnJumpSchedule'); if(btnJumpSchedule) btnJumpSchedule.onclick=()=>{ setMainView('schedule'); const b=document.getElementById('board'); if(b) b.scrollIntoView({behavior:'smooth',block:'start'}); };
+const btnJumpEvents=$('#btnJumpEvents'); if(btnJumpEvents) btnJumpEvents.onclick=()=>{ setMainView('notes'); const n=document.getElementById('notesPanel'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'}); };
+const btnJumpNotes=$('#btnJumpNotes'); if(btnJumpNotes) btnJumpNotes.onclick=()=>{ setMainView('notes'); const n=document.getElementById('notesPanel'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'}); };
+setMainView('schedule');
 const dz=$('#dz'),dzInput=$('#dzInput');
 dz.onclick=()=>dzInput.click();
 dzInput.onchange=()=>{if(dzInput.files[0])runOCR(dzInput.files[0]);dzInput.value=''};
