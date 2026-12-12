@@ -1923,9 +1923,9 @@ function openEvView(id){
   const ev=events.find(x=>x.id===id);if(!ev)return;viewEvId=id;
   $('#vvTitle').textContent=ev.title;
   const t=$('#vvType');t.textContent=(ev.when==='date'||ev.when==='range')?'DATE':(ev.type==='task'?'TASK':'EVENT');t.className='ev-type'+((ev.when==='date'||ev.when==='range')?' date':'');
-  const when=(ev.when==='date'||ev.when==='range')?(${fmtDateShort(ev.date)} + (ev.endDate&&ev.endDate!==ev.date?('  '+fmtDateShort(ev.endDate)):'') +  ()) : (ev.when==='weekly'?Every :'No date set');
+  const when=(ev.when==='date'||ev.when==='range')?`${fmtDateShort(ev.date)}${ev.endDate&&ev.endDate!==ev.date?' - '+fmtDateShort(ev.endDate):''}`:(ev.when==='weekly'?'Every '+ev.day:'No date set');
   const hasStart = !!(ev.start && ev.start!=='00:00');
-  #vvWhen.textContent=${when};
+  $('#vvWhen').textContent=when+(hasStart?` · ${fmt12(ev.start)}${ev.end?' - '+fmt12(ev.end):''}`:'');
   renderCkLive();
   if(!$('#ovDayList').hidden)$('#ovDayList').hidden=true;
   $('#ovEvView').hidden=false;
