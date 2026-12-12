@@ -1256,7 +1256,7 @@ let html=`<div class="calview"><div class="cal-head"><button class="btn sm" id="
 for(let i=0;i<firstDow;i++)html+=`<span class="cal-cell blank"></span>`;
 for(let d=1;d<=daysIn;d++){
 const iso=isoOf(y,m,d);
-const items = contentMode==='events' ? eventsOnDate(iso) : itemsOnDate(iso);
+const items = contentMode==='events' ? itemsOnDate(iso).filter(it=>it.type==='event') : itemsOnDate(iso);
 const dots=items.slice(0,4).map(it=>`<span class="cal-dot" style="background:${it.color}"></span>`).join('');
 const more=items.length>4?`<span class="cal-more">+${items.length-4}</span>`:'';
 html+=`<button type="button" class="cal-cell${iso===tISO?' today':''}" data-iso="${iso}"><span class="cal-num">${d}</span><span class="cal-dots">${dots}${more}</span></button>`;
@@ -1271,7 +1271,7 @@ function openDayList(iso){
 openDayListISO=iso;
 const d=new Date(iso+'T00:00:00');
 $('#dlTitle').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-const items=(contentMode==='events' ? eventsOnDate(iso) : itemsOnDate(iso)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+const items=(contentMode==='events' ? itemsOnDate(iso).filter(it=>it.type==='event') : itemsOnDate(iso)).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
 $('#dlList').innerHTML=items.length?items.map(it=>{
 const extra=it.exc?` - <span class="exc-badge ${it.exc.type}">${it.exc.type==='cancel'?'CANCELLED':it.exc.type==='online'?'ONLINE':it.exc.type==='time'?'RESCHEDULED':'ROOM CHANGED'}</span>`:'';
   const clickable=(it.type==='event'||it.type==='task'||it.type==='class'||it.type==='school');
