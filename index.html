@@ -1449,7 +1449,20 @@ function updateNowMarks(){
     else{if(nowMin>=e){n.classList.add('is-done'); if(blurPast) n.classList.add('is-past'); if(bar)bar.style.width='100%'}else if(bar)bar.style.width='0%'}
   });
   const chip=$('#nextChip');
-  if(contentMode==='events'){
+  const notesOpen = !!(document.getElementById('notesPanel') && document.getElementById('notesPanel').classList.contains('open'));
+  if(notesOpen){
+    const tasks = events.filter(e=>e.type==='task' && !e.done).sort((a,b)=> (a.date||'').localeCompare(b.date||'') || (a.start||'').localeCompare(b.start||'') || (a.title||'').localeCompare(b.title||''));
+    const curTask = tasks.find(e=>e.when!=='weekly' && e.date===iso && e.start && e.start!=='00:00' && (!e.end || toMin(e.start)<=nowMin && nowMin<toMin(e.end))) || tasks.find(e=>e.when==='weekly' && e.day===today && e.start && e.start!=='00:00' && (!e.end || toMin(e.start)<=nowMin && nowMin<toMin(e.end))) || tasks[0];
+    if(curTask){
+      const when = curTask.when==='weekly' ? ('Every '+curTask.day) : (curTask.date ? fmtDateShort(curTask.date) : '');
+      const tm = (curTask.start&&curTask.start!=='00:00') ? (fmt12(curTask.start) + (curTask.end?(' - '+fmt12(curTask.end)) : '')) : '';
+      chip.className='next-chip';
+      chip.textContent=`CURRENT TASK - ${curTask.title}${(when||tm)?' - '+[when,tm].filter(Boolean).join(' '):''}`;
+    } else {
+      chip.className='next-chip idle';
+      chip.textContent='No tasks yet';
+    }
+  } else if(contentMode==='events'){
     const evs=itemsOnDate(todayISO()).filter(it=>it.type==='event'&&it.time&&it.time!=='00:00').sort((a,b)=>(a.time||'').localeCompare(b.time||''));
     const curEv=evs.find(ev=>ev.end ? (toMin(ev.time)<=nowMin&&nowMin<toMin(ev.end)) : false);
     const nxtEvToday=evs.find(ev=>toMin(ev.time)>nowMin);
