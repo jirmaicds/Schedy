@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 import threading
 import http.server
 import socketserver
@@ -82,34 +82,91 @@ def _local_asset_bytes(name: str):
     return None
 
 
+def _remote_asset_bytes(name: str):
+    url = RAW_BASE + name
+    req = urllib.request.Request(url, headers={'User-Agent': 'SchedyDesktop/1.0', 'Cache-Control': 'no-cache'})
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        return resp.read()
+
+
+def check_updates():
+    \"\"\"Check GitHub raw files for UI updates (desktop app only).\"\"\"
+    result = {'ok': True, 'desktop': True, 'updatesAvailable': False, 'files': [], 'error': ''}
+    if not UPDATE_DIR or not getattr(sys, '_MEIPASS', None):
+        result['ok'] = False
+        result['error'] = 'Updates are available only in the packaged desktop app.'
+        return result
+    for name in UPDATE_FILES:
+        item = {'name': name, 'updateAvailable': False, 'localHash': '', 'remoteHash': ''}
+        try:
+            remote = _remote_asset_bytes(name)
+            if not remote:
+                item['error'] = 'Empty response'
+                result['files'].append(item); continue
+            if name.endswith('.html') and b'<html' not in remote.lower():
+                item['error'] = 'Invalid remote file'; result['files'].append(item); continue
+            if name.endswith('.js') and len(remote) < 20:
+                item['error'] = 'Invalid remote file'; result['files'].append(item); continue
+            local = _local_asset_bytes(name)
+            item['remoteHash'] = _sha256_bytes(remote)
+            item['localHash'] = _sha256_bytes(local) if local is not None else ''
+            item['updateAvailable'] = item['localHash'] != item['remoteHash']
+            if item['updateAvailable']:
+                result['updatesAvailable'] = True
+        except Exception as e:
+            item['error'] = str(e)
+            result['ok'] = False
+            result['error'] = 'Could not check GitHub for updates.'
+        result['files'].append(item)
+    return result
+
+
+def apply_updates():
+    \"\"\"Download and apply latest web UI files from GitHub.\"\"\"
+    status = check_updates()
+    applied = []
+    if not status.get('files'):
+        status['applied'] = applied
+        return status
+    for item in status.get('files', []):
+        name = item.get('name')
+        if not name or not item.get('updateAvailable'):
+            continue
+        try:
+            remote = _remote_asset_bytes(name)
+            if not remote:
+                continue
+            if name.endswith('.html') and b'<html' not in remote.lower():
+                continue
+            if name.endswith('.js') and len(remote) < 20:
+                continue
+            (UPDATE_DIR / name).write_bytes(remote)
+            applied.append(name)
+            item['applied'] = True
+            item['updateAvailable'] = False
+            item['localHash'] = _sha256_bytes(remote)
+        except Exception:
+            item['error'] = 'Download failed'
+            status['ok'] = False
+            status['error'] = 'Some updates could not be downloaded.'
+    status['applied'] = applied
+    status['updatesAvailable'] = any(f.get('updateAvailable') for f in status.get('files', []))
+    if not status.get('error'):
+        status['ok'] = True
+    return status
+
 def fetch_updates():
     """Download latest web UI files from GitHub into a writable updates folder.
     This updates the schedule UI without rebuilding the exe. The exe itself still
     needs a new build only when SchedyDesktop.py / packaging changes."""
     # Only auto-update packaged desktop runs. Source runs should use local files.
-    if not UPDATE_DIR or not getattr(sys, "_MEIPASS", None):
+    if not UPDATE_DIR or not getattr(sys, '_MEIPASS', None):
         return
-    for name in UPDATE_FILES:
-        try:
-            url = RAW_BASE + name
-            req = urllib.request.Request(url, headers={'User-Agent': 'SchedyDesktop/1.0', 'Cache-Control': 'no-cache'})
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                data = resp.read()
-            if not data:
-                continue
-            # Basic sanity check: don't overwrite a good file with an HTML error page.
-            if name.endswith('.html') and b'<html' not in data.lower():
-                continue
-            if name.endswith('.js') and len(data) < 20:
-                continue
-            old = _local_asset_bytes(name)
-            if old is not None and _sha256_bytes(old) == _sha256_bytes(data):
-                continue
-            (UPDATE_DIR / name).write_bytes(data)
-        except Exception:
-            # Offline or GitHub unavailable: keep current local/bundled file.
-            pass
-
+    try:
+        apply_updates()
+    except Exception:
+        # Offline or GitHub unavailable: keep current local/bundled file.
+        pass
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -139,6 +196,26 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.send_response(500)
                 self.send_header('Content-Length', '0')
                 self.end_headers()
+            return
+
+        # Desktop-only update check/apply endpoints (used by desktop UI button).
+        if parsed.path == '/api/desktop/update/check':
+            try:
+                payload = check_updates()
+                body = json.dumps(payload).encode('utf-8')
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Cache-Control', 'no-store')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except Exception:
+                body = b'{\"ok\":false,\"desktop\":true,\"updatesAvailable\":false,\"error\":\"Update check failed.\"}'
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
             return
 
         # Serve updatable web assets from LOCALAPPDATA\Schedy\updates when present.
@@ -172,6 +249,24 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Length', str(len(resp)))
             self.end_headers()
             self.wfile.write(resp)
+            return
+        if parsed.path == '/api/desktop/update/apply':
+            try:
+                payload = apply_updates()
+                body = json.dumps(payload).encode('utf-8')
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Cache-Control', 'no-store')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            except Exception:
+                body = b'{\"ok\":false,\"desktop\":true,\"updatesAvailable\":false,\"error\":\"Update failed.\"}'
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
             return
         if parsed.path == '/api/export':
             length = int(self.headers.get('Content-Length', '0') or 0)
@@ -311,3 +406,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
+

@@ -346,10 +346,24 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
       <button type="button" class="btn ghost" id="btnAlarm">ALARM OFF</button>
       <button type="button" class="btn ghost" id="btnExport">Export</button>
       <button type="button" class="btn ghost" id="btnImport">Import</button>
+      <button type="button" class="btn ghost" id="btnDesktopUpdatePage" hidden>Updates</button>
       <button type="button" class="btn ghost" id="btnClear">Clear</button>
       <button type="button" class="btn ghost" id="btnLogout" hidden>Lock</button>
     </div>
     <p class="mono-note" style="margin-top:12px">Upload reads a schedule image. Export/Import backs up your schedule JSON. Lock signs you out on this device.</p>
+  </div>
+</div>
+
+<div class="overlay" id="ovUpdates" hidden onclick="if(event.target===this)this.hidden=true">
+  <div class="modal" style="width:min(560px,100%)">
+    <div class="modal-head"><h3>Schedy Desktop Updates</h3><button type="button" class="x" aria-label="Close updates" title="Close" onclick="bbClose(this)"></button></div>
+    <p class="mono-note" id="desktopUpdateStatus" style="margin-top:0">Desktop update status will appear here.</p>
+    <div id="desktopUpdateList" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap">
+      <button type="button" class="btn ghost" id="btnDesktopUpdateCheck">Check for updates</button>
+      <button type="button" class="btn primary" id="btnDesktopUpdateApply" disabled>Download update</button>
+    </div>
+    <p class="mono-note" style="margin-top:10px">Desktop app only. UI updates are downloaded from GitHub. Restart Schedy after downloading to apply.</p>
   </div>
 </div>
 
@@ -1843,6 +1857,120 @@ function openEvView(id){
 }
 $('#vvEdit').onclick=()=>{$('#ovEvView').hidden=true;openEventEditor(viewEvId)};
 $('#vvDelete').onclick=()=>{deleteEvent(viewEvId)};
+const desktopUpdatePageBtn = document.getElementById('btnDesktopUpdatePage');
+const desktopUpdateStatus = document.getElementById('desktopUpdateStatus');
+const desktopUpdateList = document.getElementById('desktopUpdateList');
+const desktopUpdateCheckBtn = document.getElementById('btnDesktopUpdateCheck');
+const desktopUpdateApplyBtn = document.getElementById('btnDesktopUpdateApply');
+function setDesktopUpdateStatus(msg){ if(desktopUpdateStatus) desktopUpdateStatus.textContent = msg || ''; }
+function renderDesktopUpdateList(files){
+  if(!desktopUpdateList) return;
+  const list = Array.isArray(files) ? files : [];
+  if(!list.length){ desktopUpdateList.innerHTML = '<div class="mono-note">No desktop update files checked yet.</div>'; return; }
+  desktopUpdateList.innerHTML = list.map(f=>{
+    const name = esc(f.name || 'file');
+    const state = f.error ? 'Check failed' : (f.applied ? 'Downloaded (restart to apply)' : (f.updateAvailable ? 'Update available' : 'Up to date'));
+    const color = f.error ? '#8a1c1c' : (f.applied ? '#0a6a3a' : (f.updateAvailable ? '#a05a00' : '#35506b'));
+    const detail = f.error ? esc(String(f.error)) : (f.remoteHash ? ('Remote ' + esc(String(f.remoteHash).slice(0,12)) + (f.localHash ? ' · Local ' + esc(String(f.localHash).slice(0,12)) : '')) : '');
+    return '<div style="border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;display:flex;justify-content:space-between;gap:12px;align-items:flex-start">'
+      + '<div><div style="font:700 13px var(--body);color:var(--ink)">'+name+'</div>'+(detail?'<div class="mono-note" style="margin-top:4px">'+detail+'</div>':'')+'</div>'
+      + '<div style="font:700 11px var(--mono);color:'+color+';white-space:nowrap">'+state+'</div></div>';
+  }).join('');
+}
+const DESKTOP_UPDATE_FILES = ['index.html','schedy-sw.js','schedy.html'];
+const DESKTOP_UPDATE_RAW = 'https://raw.githubusercontent.com/jirmaicds/Schedy/main/';
+async function sha256Text(text){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function checkDesktopUpdatesClientFallback(){
+  const files = [];
+  let updatesAvailable = false;
+  for(const name of DESKTOP_UPDATE_FILES){
+    const item = {name, updateAvailable:false, localHash:'', remoteHash:''};
+    try{
+      const remote = await (await fetch(DESKTOP_UPDATE_RAW + name + '?t=' + Date.now(), {cache:'no-store'})).text();
+      item.remoteHash = await sha256Text(remote);
+      const local = await (await fetch('./' + name + '?t=' + Date.now(), {cache:'no-store'})).text();
+      item.localHash = await sha256Text(local);
+      item.updateAvailable = item.localHash !== item.remoteHash;
+      if(item.updateAvailable) updatesAvailable = true;
+    }catch(e){ item.error = 'Could not compare'; }
+    files.push(item);
+  }
+  return {ok:true, desktop:true, updatesAvailable, files, error:'', clientFallback:true};
+}
+async function checkDesktopUpdates(showToast=false){
+  if(!desktopUpdateCheckBtn) return null;
+  desktopUpdateCheckBtn.disabled = true; if(desktopUpdateApplyBtn) desktopUpdateApplyBtn.disabled = true;
+  const old = desktopUpdateCheckBtn.textContent; desktopUpdateCheckBtn.textContent = 'Checking...';
+  setDesktopUpdateStatus('Checking GitHub for updates...');
+  try{
+    let d = null;
+    try{
+      const r = await fetch('/api/desktop/update/check', {cache:'no-store'});
+      d = await r.json().catch(()=>null);
+      if(!r.ok || !d || d.desktop !== true) d = null;
+    }catch(e){ d = null; }
+    if(!d) d = await checkDesktopUpdatesClientFallback();
+    renderDesktopUpdateList(d.files || []);
+    if(d.updatesAvailable){
+      setDesktopUpdateStatus(d.clientFallback ? 'Update available on GitHub. This desktop version needs the new Schedy app build to auto-download/apply updates.' : 'Update available from GitHub.');
+      if(desktopUpdateApplyBtn){ desktopUpdateApplyBtn.disabled = !!d.clientFallback; desktopUpdateApplyBtn.textContent = d.clientFallback ? 'Rebuild app to apply' : 'Download update'; }
+      if(showToast) toast('Update available');
+    } else if(d.error){ setDesktopUpdateStatus(d.error); if(showToast) toast('Update check issue'); }
+    else { setDesktopUpdateStatus('Schedy desktop is up to date.'); if(desktopUpdateApplyBtn){ desktopUpdateApplyBtn.disabled = true; desktopUpdateApplyBtn.textContent='Up to date'; } if(showToast) toast('Schedy is up to date'); }
+    return d;
+  }catch(e){ setDesktopUpdateStatus('Could not check for updates (offline?).'); renderDesktopUpdateList([]); if(showToast) toast('Could not check for updates'); return null; }
+  finally{ desktopUpdateCheckBtn.disabled = false; desktopUpdateCheckBtn.textContent = old; }
+}
+async function applyDesktopUpdates(){
+  if(!desktopUpdateApplyBtn) return;
+  desktopUpdateApplyBtn.disabled = true; if(desktopUpdateCheckBtn) desktopUpdateCheckBtn.disabled = true;
+  const old = desktopUpdateApplyBtn.textContent; desktopUpdateApplyBtn.textContent = 'Downloading...';
+  setDesktopUpdateStatus('Downloading update from GitHub...');
+  try{
+    const r = await fetch('/api/desktop/update/apply', {method:'POST', cache:'no-store'});
+    const out = await r.json().catch(()=>null);
+    if(!r.ok || !out || out.desktop !== true){
+      setDesktopUpdateStatus('This desktop app build cannot auto-apply updates yet. Rebuild SchedyDesktop.exe with the latest SchedyDesktop.py.');
+      desktopUpdateApplyBtn.textContent = 'Rebuild app to apply';
+      desktopUpdateApplyBtn.disabled = true;
+      toast('Desktop app rebuild needed');
+      return;
+    }
+    renderDesktopUpdateList(out.files || []);
+    if((out.applied||[]).length){ setDesktopUpdateStatus('Update downloaded (' + out.applied.join(', ') + '). Restart Schedy to apply.'); desktopUpdateApplyBtn.textContent = 'Restart Schedy to apply'; desktopUpdateApplyBtn.disabled = true; toast('Update downloaded. Restart Schedy.'); }
+    else if(out.updatesAvailable){ setDesktopUpdateStatus(out.error || 'Update is available but could not be applied.'); desktopUpdateApplyBtn.textContent = old; desktopUpdateApplyBtn.disabled = false; toast('Update not applied'); }
+    else { setDesktopUpdateStatus(out.error || 'Schedy desktop is up to date.'); desktopUpdateApplyBtn.textContent = 'Up to date'; desktopUpdateApplyBtn.disabled = true; toast('Schedy is up to date'); }
+  }catch(e){ setDesktopUpdateStatus('Could not download updates (offline?).'); desktopUpdateApplyBtn.textContent = old; desktopUpdateApplyBtn.disabled = false; toast('Could not download updates'); }
+  finally{ if(desktopUpdateCheckBtn) desktopUpdateCheckBtn.disabled = false; }
+}
+async function initDesktopUpdateUI(){
+  if(!desktopUpdatePageBtn) return;
+  const likelyDesktop = !!(window.pywebview || (location.protocol === 'http:' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')));
+  if(!likelyDesktop) return;
+  desktopUpdatePageBtn.hidden = false;
+  desktopUpdatePageBtn.onclick = async ()=>{ showOv('ovUpdates'); await checkDesktopUpdates(false); };
+  if(desktopUpdateCheckBtn) desktopUpdateCheckBtn.onclick = ()=>checkDesktopUpdates(true);
+  if(desktopUpdateApplyBtn) desktopUpdateApplyBtn.onclick = applyDesktopUpdates;
+  try{
+    const r = await fetch('/api/desktop/update/check', {cache:'no-store'});
+    const d = await r.json().catch(()=>null);
+    if(!r.ok || !d || d.desktop !== true){
+      setDesktopUpdateStatus('Desktop update page ready. Click "Check for updates".');
+      renderDesktopUpdateList([]);
+      return;
+    }
+    renderDesktopUpdateList(d.files || []);
+    if(d.updatesAvailable){ desktopUpdatePageBtn.textContent = 'Updates (1)'; setDesktopUpdateStatus('Update available from GitHub.'); if(desktopUpdateApplyBtn) desktopUpdateApplyBtn.disabled = false; }
+    else { setDesktopUpdateStatus(d.error || 'Schedy desktop is up to date.'); }
+  }catch(e){
+    setDesktopUpdateStatus('Desktop update page ready. Click "Check for updates".');
+    renderDesktopUpdateList([]);
+  }
+}
+initDesktopUpdateUI();
 $('#btnClear').onclick=()=>{if(totalClasses()&&!confirm('Remove ALL classes? (Events/tasks kept.)'))return;schedule=emptySchedule();save();render(true);setTicker(true);toast('Board cleared')};
 function closeOverlays(){document.querySelectorAll('.overlay').forEach(o=>o.hidden=true)}
 function showOv(id){closeOverlays(); const el=document.getElementById(id); if(el) el.hidden=false;}
@@ -1859,6 +1987,7 @@ document.addEventListener('keydown',e=>{
   if(!$('#ovSchool').hidden){$('#ovSchool').hidden=true;return}
   if(!$('#ovSchoolEdit').hidden){$('#ovSchoolEdit').hidden=true;return}
   if(!$('#ovDayList').hidden){$('#ovDayList').hidden=true;return}
+  if(!$('#ovUpdates').hidden){$('#ovUpdates').hidden=true;return}
   if(!$('#ovExport').hidden){$('#ovExport').hidden=true;return}
   if(!$('#ovExtract').hidden){$('#ovExtract').hidden=true;return}
 });
@@ -2050,4 +2179,5 @@ try{registerSW()}catch(e){}
 </script>
 </body>
 </html>
+
 
