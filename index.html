@@ -250,10 +250,17 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
   <div class="modal" role="dialog" aria-label="Event or task">
     <div class="modal-head"><h3 id="evTitle">New note</h3><button type="button" class="x" onclick="bbClose(this)"></button></div>
     <div class="ed-grid">
-      <label class="span2">Title <input id="evName" placeholder="e.g. Math homework / Study group"></label>
+      <label class="span2" id="evNameWrap">Title <input id="evName" placeholder="e.g. Math homework / Study group"></label>
+      <div class="span2" id="evMultiWrap" hidden>
+        <label style="display:grid;gap:5px;font:700 10px var(--mono);letter-spacing:.16em;color:var(--muted);text-transform:uppercase">Tasks (one per line)
+          <textarea id="evMulti" rows="4" placeholder="Task 1&#10;Task 2&#10;Task 3"></textarea>
+        </label>
+        <p class="mono-note" style="margin-top:6px">Add multiple tasks at once. Each line becomes a task.</p>
+      </div>
       <label class="span2">Note (optional) <textarea id="evDesc" rows="3" placeholder="Write a note..."></textarea></label>
-      <div class="span2" style="margin-top:-2px"><button type="button" class="btn sm ghost" id="evAdvToggle">Advanced options</button></div>
-      <div id="evAdv" class="span2" hidden>
+
+      <label class="ed-check span2" style="text-transform:none;letter-spacing:0"><input type="checkbox" id="evUseWhen" checked> Set day/date</label>
+      <div class="span2" id="evWhenBlock">
         <div class="ed-grid" style="margin-top:0">
           <label class="span2">When
             <div class="seg" id="evWhenSeg">
@@ -263,19 +270,25 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
             </div>
           </label>
           <label id="evDayWrap">Day <select id="evDay"></select></label>
-          <label>Start time <input type="time" id="evStart" value="17:00"></label>
           <div class="span2" id="evCalWrap" hidden>
             <div class="cal"><div class="cal-head2"><button type="button" id="calPrev"></button><b id="calTitle">Month</b><button type="button" id="calNext"></button></div>
             <div class="cal-grid2" id="calGrid"></div></div>
             <p class="mono-note" id="evDateLabel" style="margin-top:7px">Tap a start date, then an end date (optional)</p>
           </div>
+        </div>
+      </div>
+
+      <label class="ed-check" style="text-transform:none;letter-spacing:0"><input type="checkbox" id="evUseStart"> Set start time</label>
+      <label class="ed-check" style="text-transform:none;letter-spacing:0"><input type="checkbox" id="evUseEnd"> Set end time</label>
+      <label id="evStartWrap">Start time <input type="time" id="evStart" value="09:00" disabled></label>
+      <label id="evEndWrap">End time (optional) <input type="time" id="evEnd" disabled></label>
+
+      <div class="span2" style="margin-top:-2px"><button type="button" class="btn sm ghost" id="evAdvToggle">Advanced options</button></div>
+      <div id="evAdv" class="span2" hidden>
+        <div class="ed-grid" style="margin-top:0">
           <label>Category <select id="evCat"></select></label>
-          <label>End time (optional) <input type="time" id="evEnd"></label>
-          <label class="span2">Checklist (separate per event/task)
-            <div class="ck-box"><div class="ck-add"><input id="evCkInput" placeholder="Add checklist item"><button type="button" class="btn sm" id="evCkAdd"></button></div>
-            <div class="ck-list" id="evCkList"></div></div></label>
           <label>Remind me <select id="evLead"><option value="0">At start</option><option value="5" selected>5 min before</option><option value="10">10 min</option><option value="15">15 min</option></select></label>
-          <label class="ed-check" style="text-transform:none;letter-spacing:0"><input type="checkbox" id="evNotify" checked> Notify me</label>
+          <label class="ed-check" style="text-transform:none;letter-spacing:0"><input type="checkbox" id="evNotify"> Notify me</label>
         </div>
       </div>
     </div>
@@ -649,10 +662,12 @@ function weekNum(d){const s=new Date(d.getFullYear(),0,1);return Math.ceil(((d-s
 function fmtIn(mins){mins=Math.round(mins);if(mins<1)return 'now';const d=Math.floor(mins/1440),h=Math.floor(mins%1440/60),m=Math.round(mins%60);if(d)return `in ${d}d ${h}h`;if(h)return `in ${h}h ${pad(m)}m`;return `in ${m}m`}
 function eventOnDate(ev,iso,dow){
   if(ev.when==='date'||ev.when==='range'){
+    if(!ev.date) return false;
     if(ev.endDate) return ev.date<=iso && iso<=ev.endDate;
     return ev.date===iso;
   }
-  return ev.day===dow;
+  if(ev.when==='weekly') return ev.day===dow;
+  return false;
 }
 function schoolOnDate(s,iso){
   if(s.endDate) return s.date<=iso && iso<=s.endDate;
@@ -775,6 +790,7 @@ async function scheduleRemindersSW(){
       }
       for(const ev of events){
         if(ev.done||!eventIsToday(ev))continue;
+        if(!ev.start || ev.start==='00:00') continue;
         const s=toMin(ev.start);
         const id='ev_'+ev.id;
         if(ev.notify&&ev.lead>0&&!firedStore.k.includes(id+'pre')){
@@ -830,6 +846,7 @@ function checkReminders(today,nowMin){
   }
   for(const ev of events){
     if(ev.done||!eventIsToday(ev))continue;
+    if(!ev.start || ev.start==='00:00') continue;
     const s=toMin(ev.start);const kicker=ev.type==='task'?'TASK TIME':'EVENT STARTING';
     if(masterOn&&ev.notify&&ev.lead>0&&nowInt===s-ev.lead&&markFired('ev'+ev.id+'pre'))fireNotify(`In ${ev.lead} min - ${ev.title}`,`${ev.type==='task'?'Task':'Event'} - ${fmt12(ev.start)}`,ev,kicker);
     if(nowInt===s){
@@ -1773,7 +1790,7 @@ $('#calGrid').addEventListener('click',e=>{
   }else{selDate=d;selEnd=null}
   renderCal();
 });
-$('#evWhenSeg').addEventListener('click',e=>{const b=e.target.closest('[data-when]');if(!b)return;evWhen=b.dataset.when;$$('#evWhenSeg button').forEach(x=>x.classList.toggle('on',x===b));$('#evDayWrap').hidden=evWhen!=='weekly';$('#evCalWrap').hidden=(evWhen==='weekly')});
+$('#evWhenSeg').addEventListener('click',e=>{const b=e.target.closest('[data-when]');if(!b)return;evWhen=b.dataset.when;$$('#evWhenSeg button').forEach(x=>x.classList.toggle('on',x===b)); syncEvOptionalInputs();});
 function renderCats(){$('#catList').innerHTML=cats.map(c=>`<div class="cat-row" data-cat="${c.id}"><input type="color" value="${c.color}" data-cf="color" title="Color"><input type="text" value="${esc(c.name)}" data-cf="name" placeholder="Category name"><button data-catdel="${c.id}"></button></div>`).join('')||'<p class="ck-empty">No categories yet.</p>'}
 function openCats(){renderCats();$('#ovCats').hidden=false}
 $('#catAdd').onclick=()=>{const v=$('#catName').value.trim();if(!v)return;const nc={id:uid(),name:v,color:PALETTE[cats.length%PALETTE.length]};cats.push(nc);$('#catName').value='';saveCats();renderCats();render(false);if(!$('#ovEvent').hidden)fillCatSelect(nc.id)};
@@ -1782,24 +1799,45 @@ $('#catList').addEventListener('input',e=>{const row=e.target.closest('[data-cat
 $('#catList').addEventListener('click',e=>{const b=e.target.closest('[data-catdel]');if(!b)return;const id=b.dataset.catdel;cats=cats.filter(c=>c.id!==id);events.forEach(ev=>{if(ev.cat===id)ev.cat=''});saveCats();saveEvents();renderCats();render(false);if(!$('#ovEvent').hidden)fillCatSelect('')});
 function ckItemHTML(it){return `<div class="ck-item${it.done?' done':''}"><input type="checkbox" data-ck="${it.id}" ${it.done?'checked':''}><span class="ck-text">${esc(it.text)}</span><span class="ck-acts"><button type="button" data-ckup="${it.id}" title="Up"></button><button type="button" data-ckdown="${it.id}" title="Down"></button><button type="button" data-ckdel="${it.id}" title="Remove"></button></span></div>`}
 function moveCk(arr,id,dir){const i=arr.findIndex(x=>x.id===id);const j=i+dir;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]}
-function renderCkDraft(){$('#evCkList').innerHTML=ckDraft.map(ckItemHTML).join('')||'<p class="ck-empty">No checklist items yet.</p>'}
-$('#evCkAdd').onclick=()=>{const v=$('#evCkInput').value.trim();if(!v)return;ckDraft.push({id:uid(),text:v,done:false});$('#evCkInput').value='';renderCkDraft()};
-$('#evCkInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#evCkAdd').click()}});
-$('#evCkList').addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;const it=ckDraft.find(x=>x.id===id);if(it){it.done=e.target.checked;renderCkDraft()}});
-$('#evCkList').addEventListener('click',e=>{const up=e.target.closest('[data-ckup]'),dn=e.target.closest('[data-ckdown]'),del=e.target.closest('[data-ckdel]');if(up){moveCk(ckDraft,up.dataset.ckup,-1);renderCkDraft();return}if(dn){moveCk(ckDraft,dn.dataset.ckdown,1);renderCkDraft();return}if(del){ckDraft=ckDraft.filter(x=>x.id!==del.dataset.ckdel);renderCkDraft()}});
+function renderCkDraft(){ const el=document.getElementById('evCkList'); if(!el) return; el.innerHTML=ckDraft.map(ckItemHTML).join('')||'<p class="ck-empty">No checklist items yet.</p>'; }
+const evCkAddEl=document.getElementById('evCkAdd'); if(evCkAddEl) evCkAddEl.onclick=()=>{const v=($('#evCkInput').value||'').trim();if(!v)return;ckDraft.push({id:uid(),text:v,done:false});$('#evCkInput').value='';renderCkDraft()};
+const evCkInputEl=document.getElementById('evCkInput'); if(evCkInputEl) evCkInputEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=document.getElementById('evCkAdd'); if(b) b.click()}});
+const evCkListEl=document.getElementById('evCkList'); if(evCkListEl) evCkListEl.addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;const it=ckDraft.find(x=>x.id===id);if(it){it.done=e.target.checked;renderCkDraft()}});
+if(evCkListEl) evCkListEl.addEventListener('click',e=>{const up=e.target.closest('[data-ckup]'),dn=e.target.closest('[data-ckdown]'),del=e.target.closest('[data-ckdel]');if(up){moveCk(ckDraft,up.dataset.ckup,-1);renderCkDraft();return}if(dn){moveCk(ckDraft,dn.dataset.ckdown,1);renderCkDraft();return}if(del){ckDraft=ckDraft.filter(x=>x.id!==del.dataset.ckdel);renderCkDraft()}});
 function renderCkLive(){const ev=events.find(x=>x.id===viewEvId);if(!ev)return;const l=ev.checklist||[];$('#vvCkHead').textContent=`CHECKLIST  ${l.filter(x=>x.done).length}/${l.length} DONE`;$('#vvCkList').innerHTML=l.map(it=>`<div class="ck-item${it.done?' done':''}"><input type="checkbox" data-ck="${it.id}" ${it.done?'checked':''} disabled><span class="ck-text">${esc(it.text)}</span></div>`).join('')||'<p class="ck-empty">No items yet.</p>'}
 $('#vvCkList').addEventListener('change',e=>{const ev=events.find(x=>x.id===viewEvId);if(!ev)return;const it=(ev.checklist||[]).find(x=>x.id===e.target.dataset.ck);if(it){it.done=e.target.checked;saveEvents();renderCkLive();render(false)}});
 $('#vvCkList').addEventListener('click',e=>{const ev=events.find(x=>x.id===viewEvId);if(!ev)return;const up=e.target.closest('[data-ckup]'),dn=e.target.closest('[data-ckdown]'),del=e.target.closest('[data-ckdel]');if(up){ev.checklist=ev.checklist||[];moveCk(ev.checklist,up.dataset.ckup,-1);saveEvents();renderCkLive();return}if(dn){ev.checklist=ev.checklist||[];moveCk(ev.checklist,dn.dataset.ckdown,1);saveEvents();renderCkLive();return}if(del){ev.checklist=(ev.checklist||[]).filter(x=>x.id!==del.dataset.ckdel);saveEvents();renderCkLive();render(false)}});
 function fillCatSelect(sel){$('#evCat').innerHTML=`<option value="">No category</option>`+cats.map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('')+`<option value="__new__"> Create new category</option>`}
 $('#evCat').addEventListener('change',e=>{if(e.target.value==='__new__'){e.target.value=evEditCtx?(evEditCtx.cat||''):'';openCats()}});
+function syncEvOptionalInputs(){
+  const useWhen = document.getElementById('evUseWhen');
+  const useStart = document.getElementById('evUseStart');
+  const useEnd = document.getElementById('evUseEnd');
+  const whenBlock = document.getElementById('evWhenBlock');
+  const start = document.getElementById('evStart');
+  const end = document.getElementById('evEnd');
+  const dayWrap = document.getElementById('evDayWrap');
+  const calWrap = document.getElementById('evCalWrap');
+  const showWhen = !useWhen || useWhen.checked;
+  if(whenBlock) whenBlock.style.display = showWhen ? '' : 'none';
+  if(dayWrap) dayWrap.hidden = !showWhen || evWhen!=='weekly';
+  if(calWrap) calWrap.hidden = !showWhen || evWhen==='weekly';
+  const showStart = !!(useStart && useStart.checked);
+  if(start){ start.disabled = !showStart; start.style.opacity = showStart ? '' : '.55'; }
+  if(!showStart && useEnd){ useEnd.checked = false; }
+  const showEnd = !!(useEnd && useEnd.checked) && showStart;
+  if(end){ end.disabled = !showEnd; end.style.opacity = showEnd ? '' : '.55'; }
+}
+['evUseWhen','evUseStart','evUseEnd'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('change', syncEvOptionalInputs); });
+
 function openEventEditor(id,typeHint){
   if(id && typeof id==='object'){ typeHint=id.typeHint||typeHint; id=id.id||null; }
   if(id){const ev=events.find(x=>x.id===id);if(!ev)return;evEditCtx=ev}else evEditCtx=null;
   const hintType = typeHint==='reminder' ? 'task' : (typeHint||'event');
   const hintNotify = typeHint==='reminder';
   const hintStart = typeHint==='reminder' ? '09:00' : '17:00';
-  const ev=evEditCtx||{type:hintType,title:'',when:'weekly',day:DAYS[idxToday()],date:null,endDate:null,start:hintStart,end:'',desc:'',checklist:[],cat:'',notify:hintNotify,lead:5,done:false};
-  evWhen=(ev.when==='date'||ev.when==='range')?ev.when:'weekly';selDate=ev.date||null;selEnd=ev.endDate||null;
+  const ev=evEditCtx||{type:hintType,title:'',when:'none',day:DAYS[idxToday()],date:null,endDate:null,start:hintStart,end:'',desc:'',checklist:[],cat:'',notify:hintNotify,lead:5,done:false};
+  evWhen=(ev.when==='date'||ev.when==='range'||ev.when==='weekly')?ev.when:'weekly';selDate=ev.date||null;selEnd=ev.endDate||null;
   ckDraft=(ev.checklist||[]).map(x=>({id:x.id||uid(),text:x.text,done:!!x.done}));
   const n=manilaNow();calY=n.getFullYear();calM=n.getMonth();
   if(selDate){const p=selDate.split('-').map(Number);calY=p[0];calM=p[1]-1}
@@ -1808,38 +1846,75 @@ function openEventEditor(id,typeHint){
   evEditType = modeType;
   $('#evTitle').textContent=evEditCtx?(modeType==='task'?(modeReminder?'Edit reminder':'Edit task'):'Edit event'):(typeHint==='task'?'New task':(typeHint==='reminder'?'New reminder':'New event'));
   const evTypeEl = document.getElementById('evType'); if(evTypeEl) evTypeEl.value = ev.type;
-  $('#evName').value=ev.title;$('#evDay').value=ev.day;
-  $('#evStart').value=ev.start;$('#evEnd').value=ev.end||'';$('#evDesc').value=ev.desc||'';
+  $('#evName').value=ev.title;$('#evDay').value=ev.day||DAYS[idxToday()];
+  const hasStart = !!(ev.start && ev.start!=='00:00');
+  const hasEnd = !!ev.end;
+  $('#evStart').value=hasStart?ev.start:hintStart;$('#evEnd').value=ev.end||'';$('#evDesc').value=ev.desc||'';
   $('#evNotify').checked=!!ev.notify;$('#evLead').value=String(ev.lead??5);
   fillCatSelect(ev.cat||'');
   $$('#evWhenSeg button').forEach(x=>x.classList.toggle('on',x.dataset.when===evWhen));
-  $('#evDayWrap').hidden=evWhen!=='weekly';$('#evCalWrap').hidden=(evWhen==='weekly');
+  const useWhenEl=document.getElementById('evUseWhen'); if(useWhenEl) useWhenEl.checked = evEditCtx ? (ev.when==='weekly'||ev.when==='date'||ev.when==='range') : false;
+  const useStartEl=document.getElementById('evUseStart'); if(useStartEl) useStartEl.checked = evEditCtx ? hasStart : false;
+  const useEndEl=document.getElementById('evUseEnd'); if(useEndEl) useEndEl.checked = evEditCtx ? hasEnd : false;
   renderCal();renderCkDraft();
   const adv = document.getElementById('evAdv');
   const advBtn = document.getElementById('evAdvToggle');
-  const showAdv = !!(evEditCtx || ev.end || ev.desc || ev.cat || (ev.checklist&&ev.checklist.length) || ev.when!=='weekly' || (ev.lead && ev.lead!=5));
+  const showAdv = !!(evEditCtx && (ev.desc || ev.cat || ev.notify || (ev.lead && ev.lead!=5)));
   if(adv){ adv.hidden = !showAdv; adv.style.display = showAdv ? 'block' : 'none'; }
   if(advBtn){ advBtn.textContent = showAdv ? 'Hide advanced options' : 'Advanced options'; advBtn.onclick = ()=>{ const open = adv.style.display !== 'none'; adv.style.display = open ? 'none' : 'block'; adv.hidden = open; advBtn.textContent = open ? 'Advanced options' : 'Hide advanced options'; }; }
+  const multiWrap = document.getElementById('evMultiWrap');
+  const nameWrap = document.getElementById('evNameWrap');
+  const multi = document.getElementById('evMulti');
+  const isTaskMode = modeType==='task';
+  if(multiWrap) multiWrap.hidden = !(isTaskMode && !evEditCtx);
+  if(nameWrap) nameWrap.style.display = (isTaskMode && !evEditCtx) ? 'none' : '';
+  if(multi) multi.value = '';
+  const nameInput = document.getElementById('evName'); if(nameInput) nameInput.placeholder = isTaskMode ? 'e.g. Finish assignment' : 'e.g. Exam / Meeting';
   $('#evDelete').hidden=!evEditCtx;
-  $('#ovEvent').hidden=false;$('#evName').focus();
+  syncEvOptionalInputs();
+  $('#ovEvent').hidden=false; ((isTaskMode && !evEditCtx) ? (document.getElementById('evMulti')||nameInput) : nameInput).focus();
 }
 $('#evSave').onclick=function(e){
   try{
     e.preventDefault();e.stopPropagation();
-    const title=($('#evName').value||'').trim();if(!title){toast('Give it a title first');$('#evName').focus();return}
-    const start=$('#evStart').value||'17:00';let end=$('#evEnd').value||'';
-    if(end&&typeof toMin==='function'&&toMin(end)<=toMin(start)){toast('End must be after start');return}
-    let when=evWhen,day,date=null,endDate=null;
-    if(when==='weekly'){day=$('#evDay').value}
-    else if(when==='date'){if(!selDate){toast('Pick a date on the calendar');return}date=selDate;endDate=null;day=DAYS[(new Date(date+'T00:00:00').getDay()+6)%7]}
-    else{if(!selDate){toast('Pick a start date on the calendar');return}if(!selEnd){toast('Pick an end date on the calendar');return}date=selDate;endDate=selEnd;day=DAYS[(new Date(date+'T00:00:00').getDay()+6)%7]}
     const type = (evEditCtx && evEditCtx.type) ? evEditCtx.type : (evEditType || 'event');
-    const data={type,title,when,day,date,endDate,start,end,desc:($('#evDesc').value||'').trim(),cat:($('#evCat').value),checklist:(ckDraft||[]).map(x=>({id:x.id,text:x.text,done:!!x.done})),notify:$('#evNotify').checked,lead:+$('#evLead').value,done:evEditCtx?!!evEditCtx.done:false};
+    const useWhen = !!document.getElementById('evUseWhen')?.checked;
+    const useStart = !!document.getElementById('evUseStart')?.checked;
+    const useEnd = !!document.getElementById('evUseEnd')?.checked && useStart;
+    const start = useStart ? ($('#evStart').value||'17:00') : '00:00';
+    let end = useEnd ? ($('#evEnd').value||'') : '';
+    if(useStart && useEnd && end && typeof toMin==='function' && toMin(end)<=toMin(start)){toast('End must be after start');return}
+    let when='none',day=DAYS[idxToday()],date=null,endDate=null;
+    if(useWhen){
+      when=evWhen;
+      if(when==='weekly'){day=$('#evDay').value}
+      else if(when==='date'){if(!selDate){toast('Pick a date on the calendar');return}date=selDate;endDate=null;day=DAYS[(new Date(date+'T00:00:00').getDay()+6)%7]}
+      else{if(!selDate){toast('Pick a start date on the calendar');return}if(!selEnd){toast('Pick an end date on the calendar');return}date=selDate;endDate=selEnd;day=DAYS[(new Date(date+'T00:00:00').getDay()+6)%7]}
+    }
+    const desc = ($('#evDesc').value||'').trim();
+    const cat = ($('#evCat').value||'');
+    const notify = !!$('#evNotify').checked;
+    const lead = +($('#evLead').value||5);
+
+    if(!evEditCtx && type==='task'){
+      const raw = (document.getElementById('evMulti')?.value || '');
+      const titles = raw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+      if(!titles.length){ toast('Add at least one task'); document.getElementById('evMulti')?.focus(); return; }
+      titles.forEach(title=>{ events.push({id:uid(),type:'task',title,when,day,date,endDate,start,end,desc,cat,checklist:[],notify,lead,done:false}); });
+      if(typeof saveEvents==='function'){try{saveEvents();}catch(e){}} try{if(typeof pySave==='function')pySave();}catch(e){}
+      if(typeof closeOverlays==='function')closeOverlays(); else {$$('.overlay').forEach(o=>o.hidden=true);}
+      if(typeof render==='function')render(false);
+      toast(titles.length===1 ? 'Task saved' : (titles.length+' tasks saved'));
+      return;
+    }
+
+    const title=($('#evName').value||'').trim();if(!title){toast('Give it a title first');$('#evName').focus();return}
+    const data={type,title,when,day,date,endDate,start,end,desc,cat,checklist:(ckDraft||[]).map(x=>({id:x.id,text:x.text,done:!!x.done})),notify,lead,done:evEditCtx?!!evEditCtx.done:false};
     if(evEditCtx){Object.assign(evEditCtx,data)}else{events.push(Object.assign({id:uid()},data))}
     if(typeof saveEvents==='function'){try{saveEvents();}catch(e){}} try{if(typeof pySave==='function')pySave();}catch(e){}
     if(typeof closeOverlays==='function')closeOverlays(); else {$$('.overlay').forEach(o=>o.hidden=true);}
     if(typeof render==='function')render(false);
-    toast(when==='weekly'?'Saved  '+(data.notify?' will notify':''):`Saved  ${fmtDateShort(date)}${endDate?'  '+fmtDateShort(endDate):''}`);
+    toast('Saved');
   }catch(err){console.error(err);toast('Error saving event');}
 };
 $('#evDelete').onclick=()=>{deleteEvent(evEditCtx?evEditCtx.id:null)};
@@ -1848,9 +1923,9 @@ function openEvView(id){
   const ev=events.find(x=>x.id===id);if(!ev)return;viewEvId=id;
   $('#vvTitle').textContent=ev.title;
   const t=$('#vvType');t.textContent=(ev.when==='date'||ev.when==='range')?'DATE':(ev.type==='task'?'TASK':'EVENT');t.className='ev-type'+((ev.when==='date'||ev.when==='range')?' date':'');
-  const when=(ev.when==='date'||ev.when==='range')?`${fmtDateShort(ev.date)}${ev.endDate&&ev.endDate!==ev.date?'  '+fmtDateShort(ev.endDate):''} (${ev.day})`:`Every ${ev.day}`;
-  $('#vvWhen').textContent=`${when}  ${fmt12(ev.start)}${ev.end?'  '+fmt12(ev.end):''}${ev.notify?'   notifies':''}`;
-  $('#vvDesc').textContent=ev.desc||'No description.';
+  const when=(ev.when==='date'||ev.when==='range')?(${fmtDateShort(ev.date)} + (ev.endDate&&ev.endDate!==ev.date?('  '+fmtDateShort(ev.endDate)):'') +  ()) : (ev.when==='weekly'?Every :'No date set');
+  const hasStart = !!(ev.start && ev.start!=='00:00');
+  #vvWhen.textContent=${when};
   renderCkLive();
   if(!$('#ovDayList').hidden)$('#ovDayList').hidden=true;
   $('#ovEvView').hidden=false;
