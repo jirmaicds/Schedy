@@ -654,9 +654,9 @@ function schoolOnDate(s,iso){
 function itemsOnDate(iso){
   const d=new Date(iso+'T00:00:00');const dow=DAYS[(d.getDay()+6)%7];
   const out=[];
-  schedule[dow].forEach(c=>{const eff=effectiveClass(c,iso);if(eff)out.push({id:c.id,type:'class',title:eff.subject,color:eff.color||colorFor(eff.subject||eff.code),time:eff.start,exc:eff._exc})});
-  events.forEach(ev=>{if(eventOnDate(ev,iso,dow))out.push({id:ev.id,type:ev.type,title:ev.title,color:catColor(ev),time:ev.start,ev})});
-  schoolCal.forEach(s=>{if(schoolOnDate(s,iso))out.push({id:s.id,type:'school',title:s.title,color:s.color,time:'00:00'})});
+  schedule[dow].forEach(c=>{const eff=effectiveClass(c,iso);if(eff)out.push({id:c.id,type:'class',title:eff.subject,color:eff.color||colorFor(eff.subject||eff.code),time:eff.start,end:eff.end,exc:eff._exc})});
+  events.forEach(ev=>{if(eventOnDate(ev,iso,dow))out.push({id:ev.id,type:ev.type,title:ev.title,color:catColor(ev),time:ev.start,end:ev.end,ev})});
+  schoolCal.forEach(s=>{if(schoolOnDate(s,iso))out.push({id:s.id,type:'school',title:s.title,color:s.color,time:'00:00',end:''})});
   return out;
 }
 function eventsOnDate(iso){
@@ -665,7 +665,7 @@ function eventsOnDate(iso){
 function eventCardHTML(day,it,i,animate){
   const col=it.color||'#ff5d55';
   const label = it.type==='school'?'DATE':(it.type==='task'?'TASK':'EVENT');
-  const time = (it.time && it.time!=='00:00') ? fmt12(it.time) : 'All day';
+  const time = (it.time && it.time!=='00:00') ? (fmt12(it.time) + (it.end ? ' - ' + fmt12(it.end) : '')) : 'All day';
   const meta = it.type==='school' ? '<div class="c-meta"><span class="c-inst">School calendar</span></div>' : (it.ev && it.ev.desc ? '<div class="c-meta"><span class="c-inst">'+esc(it.ev.desc)+'</span></div>' : '');
   return '<article class="card" data-view="'+it.id+'" data-type="'+it.type+'" '+(it.type==='school'?'data-school="1"':'')+' style="--c:'+col+';'+(animate?('animation-delay:'+(i*35)+'ms'):'animation:none')+'"><div class="c-top">'+(settings.showTime?('<span class="c-time">'+esc(time)+'</span>'):'<span class="c-time" style="color:'+col+'"></span>')+'<span class="ev-type'+(it.type==='school'?' date':'')+'">'+label+'</span></div><h3 class="c-subj">'+esc(it.title||'Untitled')+'</h3>'+meta+'</article>';
 }
@@ -673,7 +673,7 @@ function eventRowHTML(it,i,animate){
   const col=it.color||'#ff5d55';
   const label = it.type==='school'?'DATE':(it.type==='task'?'TASK':'EVENT');
   const when = it.ev ? (it.ev.when==='weekly'?('Every '+it.ev.day):(it.ev.when==='range'&&it.ev.endDate?(fmtDateShort(it.ev.date)+' - '+fmtDateShort(it.ev.endDate)):fmtDateShort(it.ev.date||''))) : (it.type==='school'?'School date':'');
-  const time = (it.time && it.time!=='00:00') ? fmt12(it.time) : 'All day';
+  const time = (it.time && it.time!=='00:00') ? (fmt12(it.time) + (it.end ? ' - ' + fmt12(it.end) : '')) : 'All day';
   return '<div class="trow" data-view="'+it.id+'" data-type="'+it.type+'" '+(it.type==='school'?'data-school="1"':'')+' style="--c:'+col+';'+(animate?('animation-delay:'+(i*60)+'ms'):'animation:none')+'"><div class="t-time">'+(settings.showTime?esc(time):'-')+'</div><div class="t-node"><i></i></div><div class="t-body"><div class="t-top"><h3>'+esc(it.title||'Untitled')+'</h3><span class="ev-type'+(it.type==='school'?' date':'')+'">'+label+'</span></div><div class="c-meta"><span class="c-inst">'+esc(when)+'</span></div></div></div>';
 }
 function eventIsToday(ev){return eventOnDate(ev,todayISO(),DAYS[idxToday()])}
@@ -1276,7 +1276,7 @@ $('#dlList').innerHTML=items.length?items.map(it=>{
 const extra=it.exc?` - <span class="exc-badge ${it.exc.type}">${it.exc.type==='cancel'?'CANCELLED':it.exc.type==='online'?'ONLINE':it.exc.type==='time'?'RESCHEDULED':'ROOM CHANGED'}</span>`:'';
   const clickable=(it.type==='event'||it.type==='task'||it.type==='class'||it.type==='school');
   const titleMap={class:'Tap to edit',event:'Tap to edit',task:'Tap to edit',school:'Tap to manage'};
-  return `<div class="ev-row" ${clickable?`data-view="${it.id}" data-type="${it.type}" title="${titleMap[it.type]||'Tap'}"`:'style="cursor:default"'}><span class="ev-dot" style="background:${it.color}"></span><div class="ev-main"><b>${esc(it.title)}</b><span class="ev-time">${it.time&&it.time!=='00:00'?fmt12(it.time):'All day'}${extra}</span></div><span class="ev-type${it.type==='school'?' date':''}">${it.type==='class'?'CLASS':(it.type==='task'?'TASK':(it.type==='school'?'DATE':'EVENT'))}</span></div>`;
+  return `<div class="ev-row" ${clickable?`data-view="${it.id}" data-type="${it.type}" title="${titleMap[it.type]||'Tap'}"`:'style="cursor:default"'}><span class="ev-dot" style="background:${it.color}"></span><div class="ev-main"><b>${esc(it.title)}</b><span class="ev-time">${(it.time&&it.time!=='00:00') ? (fmt12(it.time) + (it.end ? ' - ' + fmt12(it.end) : '')) : 'All day'}${extra}</span></div><span class="ev-type${it.type==='school'?' date':''}">${it.type==='class'?'CLASS':(it.type==='task'?'TASK':(it.type==='school'?'DATE':'EVENT'))}</span></div>`;
 }).join(''):'<p class="ev-none">Nothing on this date.</p>';
 $('#ovDayList').hidden=false;
 }

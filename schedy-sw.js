@@ -1,7 +1,7 @@
 ﻿/* Schedy service worker - offline app shell + last-known schedule.
    The schedule itself lives in localStorage, so caching the page and the
    Supabase/Tesseract scripts is enough to boot and view it offline. */
-const CACHE = 'schedy-shell-v30';
+const CACHE = 'schedy-shell-v31';
 const SHELL = [
   './',
   './index.html',
@@ -94,6 +94,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(cacheFirst(request));
   }
 });
+
 
 
 
