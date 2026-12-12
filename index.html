@@ -41,8 +41,8 @@ main{padding:24px 28px 28px}.board-scroll{overflow-x:auto;padding-bottom:10px;ov
 .notes-hint{font:500 11px var(--mono);color:var(--muted);margin:-2px 0 8px}
 .notes-list{display:flex;flex-direction:column;gap:8px}
 .note-empty{padding:12px;border:1.5px dashed #c9cdbb;border-radius:8px;background:#fbfbf4;color:var(--muted);font:500 12px var(--body)}
-#taskList,#reminderList{display:flex}
-#taskList.collapsed,#reminderList.collapsed{display:none}
+#taskList{display:flex}
+#taskList.collapsed{display:none}
 .ev-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:8px;cursor:pointer;transition:.15s}.ev-row:hover{border-color:var(--ink);transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(15,27,51,.15)}.ev-row.done{opacity:.55}.ev-row.done b{text-decoration:line-through}.ev-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);flex:none}.ev-done{width:18px;height:18px;accent-color:var(--ink);flex:none}.ev-main{flex:1;min-width:0;display:flex;flex-direction:column}.ev-main b{font:700 13.5px var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ev-time{font:600 10.5px var(--mono);color:var(--muted)}.ev-type{font:700 8.5px var(--mono);letter-spacing:.12em;border:1px solid var(--ink);border-radius:5px;padding:2px 6px;background:var(--amber);flex:none}.ev-type.date{background:var(--blue);color:#fff}.ev-cat{font:700 8.5px var(--mono);letter-spacing:.1em;border-radius:5px;padding:2px 6px;color:#fff;flex:none;text-transform:uppercase}.ev-bell{font-size:12px;flex:none}.ck-count{font:700 10px var(--mono);color:var(--green);border:1px solid var(--green);border-radius:5px;padding:2px 6px;flex:none}.ev-acts{display:flex;gap:4px;flex:none}.ev-acts button{width:26px;height:26px;border:1px solid var(--ink);background:#fff;border-radius:6px;font-size:11px}.ev-acts button:hover{background:var(--amber)}.ev-none{font:500 12.5px var(--body);color:var(--muted);padding:4px 2px}
 .ck-box{border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:8px;margin-top:5px}.ck-add{display:flex;gap:6px}.ck-add input{flex:1;min-width:0;border:1.5px solid #c6cabb;border-radius:6px;padding:6px 8px;font:500 12.5px var(--body)}.ck-list{display:block;max-height:240px;overflow:auto;margin-top:6px}.ck-item{position:relative;display:block;padding:9px 82px 9px 32px;border:1.5px solid var(--line);border-radius:7px;background:#fbfbf4;margin-bottom:5px;min-height:36px}.ck-item>input[type=checkbox]{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:16px;height:16px;accent-color:var(--green)}.ck-text{display:block;width:100%;font:500 12.5px/1.45 var(--body);color:var(--ink-soft);word-break:break-word}.ck-item.done .ck-text{text-decoration:line-through;opacity:.6}.ck-acts{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;gap:4px}.ck-acts button{width:22px;height:22px;border:1px solid var(--ink);background:#fff;border-radius:5px;font-size:10px}.ck-acts button:hover{background:var(--amber)}.ck-empty{font:500 12px var(--body);color:var(--muted);padding:4px 2px}
 .cat-list{display:flex;flex-direction:column;gap:6px}.cat-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cat-row input[type=color]{width:38px;height:34px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;padding:2px;cursor:pointer;flex:none}.cat-row input[type=text]{flex:1;min-width:120px;border:1.5px solid #c6cabb;border-radius:6px;padding:7px 8px;font:500 13px var(--body)}.cat-row input[type=date]{flex:0 1 auto;border:1.5px solid #c6cabb;border-radius:6px;padding:7px 6px;font:600 11.5px var(--mono);background:#fffef8;width:130px}.cat-row button{width:26px;height:26px;border:1px solid var(--ink);background:#fff;border-radius:6px;flex:none}.cat-row button:hover{background:var(--red);color:#fff}
@@ -128,7 +128,7 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
       <div class="band-nav" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         <button class="btn sm amber" id="btnJumpSchedule" type="button">Schedule</button>
         <button class="btn sm" id="btnJumpEvents" type="button">Event</button>
-        <button class="btn sm" id="btnJumpNotes" type="button">Note</button>
+        <button class="btn sm" id="btnJumpNotes" type="button">Task</button>
       </div>
       <span class="kicker">Today is</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><h2 id="bigDay">-</h2><div class="clock" id="clock">--:-- --</div><span class="next-chip idle" id="nextChip"></span></div><span class="date-line" id="dateLine"></span>
     </div>
@@ -149,23 +149,16 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
   <section id="notesPanel" class="notes-panel" aria-label="Notes">
     <div class="notes-head">
       <div>
-        <h2>Tasks &amp; Reminders</h2>
+        <h2>Task</h2>
       </div>
       <div class="notes-head-actions">
-        <button class="btn sm" id="btnAddEvent" type="button">+ Note</button>
         <button class="btn sm primary" id="btnAddTask" type="button">+ Task</button>
-        <button class="btn sm" id="btnAddReminder" type="button">+ Reminder</button>
       </div>
     </div>
     <div class="notes-grid">
-      <div class="notes-col">
-        <div class="notes-col-head"><h3>Tasks</h3><span class="day-count" id="taskCount">0</span></div>
+      <div class="notes-col" style="grid-column:1/-1">
+        <div class="notes-col-head"><h3>Checklist</h3><span class="day-count" id="taskCount">0</span></div>
         <div id="taskList" class="notes-list open"></div>
-      </div>
-      <div class="notes-col">
-        <div class="notes-col-head"><h3>Reminders</h3><span class="day-count" id="reminderCount">0</span></div>
-        <p class="notes-hint">A reminder is a note with a time.</p>
-        <div id="reminderList" class="notes-list open"></div>
       </div>
     </div>
   </section>
@@ -1407,26 +1400,20 @@ function renderEmpty(){
   hd.ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/')){openExtract();runOCR(f)}};
 }
 function renderNotes(){
-  const taskList = $('#taskList'), remList=$('#reminderList');
-  if(!taskList||!remList) return;
-  const tasks = events.filter(e=>e.type==='task' && !e.notify);
-  const reminders = events.filter(e=>e.type==='task' && !!e.notify);
-  const sortFn = (a,b)=> Number(!!a.done)-Number(!!b.done) || (a.date||'').localeCompare(b.date||'') || (a.start||'').localeCompare(b.start||'') || (a.title||'').localeCompare(b.title||'');
-  tasks.sort(sortFn); reminders.sort(sortFn);
+  const taskList = $('#taskList');
+  if(!taskList) return;
+  const tasks = events.filter(e=>e.type==='task').sort((a,b)=> Number(!!a.done)-Number(!!b.done) || (a.date||'').localeCompare(b.date||'') || (a.start||'').localeCompare(b.start||'') || (a.title||'').localeCompare(b.title||''));
   const tc=$('#taskCount'); if(tc) tc.textContent=tasks.length;
-  const rc=$('#reminderCount'); if(rc) rc.textContent=reminders.length;
-  const row = (ev,isReminder)=>{
-    const when = ev.when==='weekly' ? ('Every '+ev.day) : (ev.when==='range'&&ev.endDate ? (fmtDateShort(ev.date)+' - '+fmtDateShort(ev.endDate)) : (ev.date?fmtDateShort(ev.date):'No date'));
-    const time = (ev.start && ev.start!=='00:00') ? (fmt12(ev.start) + (ev.end?(' - '+fmt12(ev.end)):'')) : 'No time';
-    const meta = isReminder ? (when+' - '+time + (ev.lead?(' - '+ev.lead+' min before'):' - at time')) : ((ev.desc||'').trim() ? esc((ev.desc||'').trim()).slice(0,90) : (when + ((ev.start&&ev.start!=='00:00')?(' - '+time):'')));
+  taskList.innerHTML = tasks.length ? tasks.map(ev=>{
+    const when = ev.when==='weekly' ? ('Every '+ev.day) : (ev.when==='range'&&ev.endDate ? (fmtDateShort(ev.date)+' - '+fmtDateShort(ev.endDate)) : (ev.date?fmtDateShort(ev.date):''));
+    const time = (ev.start && ev.start!=='00:00') ? (fmt12(ev.start) + (ev.end?(' - '+fmt12(ev.end)):'')) : '';
+    const note = ((ev.desc||'').trim() ? esc((ev.desc||'').trim()).slice(0,90) : '');
+    const meta = [note, when, time].filter(Boolean).join(' • ');
     return '<div class="note-item '+(ev.done?'done':'')+'" data-view="'+ev.id+'" title="Tap to edit">'
       + '<input type="checkbox" class="note-check" data-evdone="'+ev.id+'" '+(ev.done?'checked':'')+'>'
-      + '<div class="note-main"><span class="note-title">'+esc(ev.title||'Untitled')+'</span><span class="note-meta">'+meta+'</span></div>'
-      + '<span class="note-badge '+(isReminder?'reminder':'')+'">'+(isReminder?'REMINDER':'TASK')+'</span>'
+      + '<div class="note-main"><span class="note-title">'+esc(ev.title||'Untitled')+'</span>'+(meta?'<span class="note-meta">'+meta+'</span>':'')+'</div>'
       + '</div>';
-  };
-  taskList.innerHTML = tasks.length ? tasks.map(e=>row(e,false)).join('') : '<div class="note-empty">No tasks yet. Add one for things to do.</div>';
-  remList.innerHTML = reminders.length ? reminders.map(e=>row(e,true)).join('') : '<div class="note-empty">No reminders yet. Add one for a note with a time.</div>';
+  }).join('') : '<div class="note-empty">No tasks yet. Add one.</div>';
 }
 function render(animate=true){
   renderNotes();
@@ -1457,12 +1444,12 @@ function updateNowMarks(){
     if(day!==today){ if(bar) bar.style.width='0%'; return; }
     const s=toMin(n.dataset.start),e=toMin(n.dataset.end);
     if(cur&&n.dataset.id===cur.id){n.classList.add('is-now');if(badge){badge.hidden=false;badge.textContent='NOW - ENDS '+fmt12(n.dataset.end)}if(bar)bar.style.width=Math.min(100,(nowMin-s)/(e-s)*100)+'%'}
-    else if(nxt&&n.dataset.id===nxt.id){n.classList.add('is-next');if(badge){badge.hidden=false;badge.textContent='NEXT - '+fmtIn(toMin(n.dataset.start)-nowMin).toUpperCase()}if(bar)bar.style.width='0%'}
+    else if(nxt&&n.dataset.id===nxt.id){n.classList.add('is-next');if(badge){badge.hidden=false;badge.textContent='NEXT CLASS - '+fmtIn(toMin(n.dataset.start)-nowMin).toUpperCase()}if(bar)bar.style.width='0%'}
     else{if(nowMin>=e){n.classList.add('is-done'); if(blurPast) n.classList.add('is-past'); if(bar)bar.style.width='100%'}else if(bar)bar.style.width='0%'}
   });
   const chip=$('#nextChip');
-  if(cur){chip.className='next-chip now';chip.textContent=`LIVE - ${cur.subject}${cur.code?' ['+cur.code+']':''} - ends ${fmt12(cur.end)} (${fmtIn(toMin(cur.end)-nowMin)})`}
-  else{const nx=findNext(now);if(nx){chip.className='next-chip';chip.textContent=`NEXT - ${nx.cls.subject}${nx.cls.code?' ['+nx.cls.code+']':''} - ${nx.label} - ${fmtIn(nx.in)}`}else{chip.className='next-chip idle';chip.textContent=totalClasses()?'No more classes this week':'Add classes to bring this board to life'}}
+  if(cur){chip.className='next-chip now';chip.textContent=`LIVE CLASS - ${cur.subject}${cur.code?' ['+cur.code+']':''} - ends ${fmt12(cur.end)} (${fmtIn(toMin(cur.end)-nowMin)})`}
+  else{const nx=findNext(now);if(nx){chip.className='next-chip';chip.textContent=`NEXT CLASS - ${nx.cls.subject}${nx.cls.code?' ['+nx.cls.code+']':''} - ${nx.label} - ${fmtIn(nx.in)}`}else{chip.className='next-chip idle';chip.textContent=totalClasses()?'No more classes this week':'Add classes to bring this board to life'}}
 }
 function setDayHeader(){const now=manilaNow();$('#bigDay').textContent=now.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase();$('#dateLine').textContent='';}
 function setTicker(force){const list=displayListApplied(DAYS[idxToday()],todayISO());const txt=list.length?list.map(c=>`${fmt12(c.start)} ${c.subject}${c.code?' ['+c.code+']':''}`).join('   *   '):FREE_MSG[idxToday()];const full=(txt+'   *   ').repeat(Math.max(2,Math.ceil(160/txt.length)));if(!force&&full===lastTicker)return;lastTicker=full;$('#tk1').textContent=full;$('#tk2').textContent=full;$('#tickerTrack').style.setProperty('--td',Math.max(22,full.length*0.24)+'s')}
@@ -1547,9 +1534,7 @@ $('#controls').addEventListener('click',e=>{
 function layoutExtract(){const split=!$('#review').hidden&&!$('#tabImg').hidden;$('#extractGrid').classList.toggle('split',split)}
 function openExtract(){$('#ovExtract').hidden=false;$('#review').hidden=true;$('#tabImg').hidden=false;$('#tabTxt').hidden=true;$('#dz').hidden=false;$('#ocrBox').hidden=true;$('#retryBtn').hidden=true;$('#rawWrap').hidden=true;$$('#ovExtract [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab==='img'));layoutExtract()}
 $$('#ovExtract [data-tab]').forEach(b=>b.onclick=()=>{$$('#ovExtract [data-tab]').forEach(x=>x.classList.toggle('on',x===b));$('#tabImg').hidden=b.dataset.tab!=='img';$('#tabTxt').hidden=b.dataset.tab!=='txt';layoutExtract()});
-const btnAddEvent=$('#btnAddEvent'); if(btnAddEvent) btnAddEvent.onclick=()=>openEventEditor(null,'event');
 const btnAddTask=$('#btnAddTask'); if(btnAddTask) btnAddTask.onclick=()=>openEventEditor(null,'task');
-const btnAddReminder=$('#btnAddReminder'); if(btnAddReminder) btnAddReminder.onclick=()=>openEventEditor(null,'reminder');
 // Tasks and reminders are always visible in Notes view.
 let contentMode='classes';
 function setMainView(view){
