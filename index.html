@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BlockBoard - photo to live timetable</title>
+<title>Schedy - your schedule, live</title>
 <meta name="theme-color" content="#0f1b33">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="BlockBoard">
+<meta name="apple-mobile-web-app-title" content="Schedy">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23ffc531'/><rect x='18' y='18' width='28' height='28' fill='%230f1b33'/><rect x='54' y='18' width='28' height='28' fill='%23ff5d55'/><rect x='18' y='54' width='28' height='28' fill='%232b6cff'/><rect x='54' y='54' width='28' height='28' fill='%2314a865'/></svg>">
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -97,10 +97,10 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 </style>
 </head>
 <body class="auth-locked">
-<div class="auth-screen" id="authScreen" role="dialog" aria-modal="true" aria-label="Sign in to BlockBoard">
+<div class="auth-screen" id="authScreen" role="dialog" aria-modal="true" aria-label="Sign in to Schedy">
   <div class="auth-card">
     <div class="auth-brand"><span class="logo"><i></i><i></i><i></i><i></i></span>
-      <div><h2>BlockBoard</h2><p class="auth-tag">CLOUD ACCOUNT</p></div></div>
+      <div><h2>Schedy</h2><p class="auth-tag">CLOUD ACCOUNT</p></div></div>
     <h1 id="authTitle">Unlock your schedule</h1>
     <p class="auth-sub" id="authSub">Enter your username and PIN to continue.</p>
     <form id="authForm" novalidate>
@@ -119,7 +119,7 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 <header class="masthead">
   <div class="brand-row">
     <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>
-      <div><h1>BlockBoard</h1><p class="tag">snap it - extract it - live it</p></div></div>
+      <div><h1>Schedy</h1><p class="tag">plan it - track it - live it</p></div></div>
     <input type="file" id="importFile" accept=".json,.csv,application/json,text/csv" hidden>
     <button class="menu-toggle" id="btnMenu" type="button" aria-expanded="false" aria-label="Open settings" title="Settings"><span></span><span></span><span></span></button>
   </div>
@@ -1423,6 +1423,7 @@ function render(animate=true){
   setTicker(false);updateNowMarks();
 }
 function findNext(now){const tIdx=idxToday(),nowMin=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;for(let off=0;off<8;off++){const idx=(tIdx+off)%7;const day=DAYS[idx];const dn=new Date(now);dn.setDate(now.getDate()+off);const dayISO=isoOf(dn.getFullYear(),dn.getMonth(),dn.getDate());for(const c of displayListApplied(day,dayISO)){const diff=off*1440+toMin(c.start)-nowMin;if(diff>0){const label=off===0?fmt12(c.start):off===1?'tomorrow '+fmt12(c.start):ABBR[idx]+' '+fmt12(c.start);return {cls:c,in:diff,label}}}}return null}
+function findNextEvent(now){const tIdx=idxToday(),nowMin=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;for(let off=0;off<8;off++){const idx=(tIdx+off)%7;const dn=new Date(now);dn.setDate(now.getDate()+off);const iso=isoOf(dn.getFullYear(),dn.getMonth(),dn.getDate());const list=itemsOnDate(iso).filter(it=>it.type==='event'&&it.time&&it.time!=='00:00').sort((a,b)=>(a.time||'').localeCompare(b.time||''));for(const ev of list){const diff=off*1440+toMin(ev.time)-nowMin;if(diff>0){const label=off===0?fmt12(ev.time):off===1?'tomorrow '+fmt12(ev.time):ABBR[idx]+' '+fmt12(ev.time);return {ev,in:diff,label}}}}return null}
 function updateNowMarks(){
   const now=manilaNow(),tIdx=idxToday(),today=DAYS[tIdx],iso=todayISO();
   const nowMin=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
@@ -1448,8 +1449,18 @@ function updateNowMarks(){
     else{if(nowMin>=e){n.classList.add('is-done'); if(blurPast) n.classList.add('is-past'); if(bar)bar.style.width='100%'}else if(bar)bar.style.width='0%'}
   });
   const chip=$('#nextChip');
-  if(cur){chip.className='next-chip now';chip.textContent=`LIVE CLASS - ${cur.subject}${cur.code?' ['+cur.code+']':''} - ends ${fmt12(cur.end)} (${fmtIn(toMin(cur.end)-nowMin)})`}
-  else{const nx=findNext(now);if(nx){chip.className='next-chip';chip.textContent=`NEXT CLASS - ${nx.cls.subject}${nx.cls.code?' ['+nx.cls.code+']':''} - ${nx.label} - ${fmtIn(nx.in)}`}else{chip.className='next-chip idle';chip.textContent=totalClasses()?'No more classes this week':'Add classes to bring this board to life'}}
+  if(contentMode==='events'){
+    const evs=itemsOnDate(todayISO()).filter(it=>it.type==='event'&&it.time&&it.time!=='00:00').sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+    const curEv=evs.find(ev=>ev.end ? (toMin(ev.time)<=nowMin&&nowMin<toMin(ev.end)) : false);
+    const nxtEvToday=evs.find(ev=>toMin(ev.time)>nowMin);
+    const nxEv=nxtEvToday ? {ev:nxtEvToday,in:toMin(nxtEvToday.time)-nowMin,label:fmt12(nxtEvToday.time)} : findNextEvent(now);
+    if(curEv){ chip.className='next-chip now'; chip.textContent=`LIVE EVENT - ${curEv.title}${curEv.end?` - ends ${fmt12(curEv.end)} (${fmtIn(toMin(curEv.end)-nowMin)})`:''}`; }
+    else if(nxEv){ chip.className='next-chip'; chip.textContent=`NEXT EVENT - ${nxEv.ev.title} - ${nxEv.label} - ${fmtIn(nxEv.in)}`; }
+    else { chip.className='next-chip idle'; chip.textContent='No more events this week'; }
+  } else {
+    if(cur){chip.className='next-chip now';chip.textContent=`LIVE CLASS - ${cur.subject}${cur.code?' ['+cur.code+']':''} - ends ${fmt12(cur.end)} (${fmtIn(toMin(cur.end)-nowMin)})`}
+    else{const nx=findNext(now);if(nx){chip.className='next-chip';chip.textContent=`NEXT CLASS - ${nx.cls.subject}${nx.cls.code?' ['+nx.cls.code+']':''} - ${nx.label} - ${fmtIn(nx.in)}`}else{chip.className='next-chip idle';chip.textContent=totalClasses()?'No more classes this week':'Add classes to bring this board to life'}}
+  }
 }
 function setDayHeader(){const now=manilaNow();$('#bigDay').textContent=now.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase();$('#dateLine').textContent='';}
 function setTicker(force){const list=displayListApplied(DAYS[idxToday()],todayISO());const txt=list.length?list.map(c=>`${fmt12(c.start)} ${c.subject}${c.code?' ['+c.code+']':''}`).join('   *   '):FREE_MSG[idxToday()];const full=(txt+'   *   ').repeat(Math.max(2,Math.ceil(160/txt.length)));if(!force&&full===lastTicker)return;lastTicker=full;$('#tk1').textContent=full;$('#tk2').textContent=full;$('#tickerTrack').style.setProperty('--td',Math.max(22,full.length*0.24)+'s')}
