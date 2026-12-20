@@ -310,11 +310,10 @@ body.auth-locked .ticker,body.auth-locked .masthead,body.auth-locked .controls,b
 <div class="overlay" id="ovEvView" hidden onclick="if(event.target===this)this.hidden=true">
   <div class="modal" role="dialog" aria-label="Event details">
     <div class="modal-head"><h3 id="vvTitle">Event</h3><button type="button" class="x" onclick="bbClose(this)"></button></div>
-    <p style="margin-bottom:10px"><span class="ev-type" id="vvType">EVENT</span></p>
     <p class="mono-note" id="vvWhen" style="margin-bottom:10px"></p>
     <p class="ev-sub" id="vvDesc" style="margin-bottom:14px"></p>
-    <p class="ev-sub" id="vvCkHead" style="margin:0 0 6px">CHECKLIST</p>
-    <div class="ck-box">
+    <p class="ev-sub" id="vvCkHead" style="margin:0 0 6px;display:none">CHECKLIST</p>
+    <div class="ck-box" id="vvCkBox" style="display:none">
       <div class="ck-list" id="vvCkList"></div>
     </div>
     <div class="ed-foot" style="margin-top:14px">
@@ -1936,17 +1935,26 @@ $('#evDelete').onclick=()=>{deleteEvent(evEditCtx?evEditCtx.id:null)};
 function deleteEvent(id){if(!id)return;const ev=events.find(x=>x.id===id);if(!ev)return;askConfirm(`Delete "${ev.title}"? This cannot be undone.`,()=>{events=events.filter(x=>x.id!==id);saveEvents();$('#ovEvView').hidden=true;render(false);toast('Deleted')})}
 function openEvView(id){
   const ev=events.find(x=>x.id===id);if(!ev)return;viewEvId=id;
-  $('#vvTitle').textContent=ev.title;
-  const t=$('#vvType');t.textContent=(ev.when==='date'||ev.when==='range')?'DATE':(ev.type==='task'?'TASK':'EVENT');t.className='ev-type'+((ev.when==='date'||ev.when==='range')?' date':'');
-  const when=(ev.when==='date'||ev.when==='range')?`${fmtDateShort(ev.date)}${ev.endDate&&ev.endDate!==ev.date?' - '+fmtDateShort(ev.endDate):''}`:(ev.when==='weekly'?'Every '+ev.day:'No date set');
+  const vvTitle=document.getElementById('vvTitle'); if(vvTitle) vvTitle.textContent=ev.title;
+  const t=document.getElementById('vvType'); if(t){ t.textContent=(ev.when==='date'||ev.when==='range')?'DATE':(ev.type==='task'?'TASK':'EVENT'); t.className='ev-type'+((ev.when==='date'||ev.when==='range')?' date':''); }
+  const vvTypeWrap=document.getElementById('vvTypeWrap'); if(vvTypeWrap) vvTypeWrap.style.display='none';
+  const when=(ev.when==='date'||ev.when==='range') ? (fmtDateShort(ev.date) + (ev.endDate&&ev.endDate!==ev.date ? ' - '+fmtDateShort(ev.endDate) : '')) : (ev.when==='weekly' ? ('Every '+ev.day) : '');
   const hasStart = !!(ev.start && ev.start!=='00:00');
-  document.getElementById('vvWhen').textContent = when + (hasStart ? (' • ' + fmt12(ev.start) + (ev.end ? ' - ' + fmt12(ev.end) : '')) : '');
+  const vvWhen=document.getElementById('vvWhen');
+  const whenText = (when || hasStart) ? (when + (hasStart ? ((when?' • ':'') + fmt12(ev.start) + (ev.end ? ' - ' + fmt12(ev.end) : '')) : '')) : '';
+  if(vvWhen){ vvWhen.textContent = whenText; vvWhen.style.display = whenText ? '' : 'none'; }
   const desc=(ev.desc||'').trim();
   const vvDesc=document.getElementById('vvDesc');
-  if(vvDesc){ vvDesc.textContent = desc || 'No description.'; vvDesc.style.display = desc ? '' : 'none'; }
-  renderCkLive();
-  if(!$('#ovDayList').hidden)$('#ovDayList').hidden=true;
-  $('#ovEvView').hidden=false;
+  if(vvDesc){ vvDesc.textContent = desc; vvDesc.style.display = desc ? '' : 'none'; }
+  const ck = ev.checklist || [];
+  const hasCk = ck.length > 0;
+  const vvCkHead=document.getElementById('vvCkHead');
+  const vvCkBox=document.getElementById('vvCkBox');
+  if(vvCkHead) vvCkHead.style.display = hasCk ? '' : 'none';
+  if(vvCkBox) vvCkBox.style.display = hasCk ? '' : 'none';
+  if(hasCk) renderCkLive();
+  const dayOv=document.getElementById('ovDayList'); if(dayOv && !dayOv.hidden) dayOv.hidden=true;
+  const evOv=document.getElementById('ovEvView'); if(evOv) evOv.hidden=false;
 }
 $('#vvEdit').onclick=()=>{$('#ovEvView').hidden=true;openEventEditor(viewEvId)};
 $('#vvDelete').onclick=()=>{deleteEvent(viewEvId)};
