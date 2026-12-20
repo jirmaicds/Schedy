@@ -1438,9 +1438,8 @@ function renderNotes(){
   taskList.innerHTML = tasks.length ? tasks.map(ev=>{
     const when = ev.when==='weekly' ? ('Every '+ev.day) : (ev.when==='range'&&ev.endDate ? (fmtDateShort(ev.date)+' - '+fmtDateShort(ev.endDate)) : (ev.date?fmtDateShort(ev.date):''));
     const time = (ev.start && ev.start!=='00:00') ? (fmt12(ev.start) + (ev.end?(' - '+fmt12(ev.end)):'')) : '';
-    const note = ((ev.desc||'').trim() ? esc((ev.desc||'').trim()).slice(0,90) : '');
-    const meta = [note, when, time].filter(Boolean).join(' • ');
-    return '<div class="note-item '+(ev.done?'done':'')+'" data-view="'+ev.id+'" title="Tap to edit">'
+    const meta = [when, time].filter(Boolean).join(' • ');
+    return '<div class="note-item '+(ev.done?'done':'')+'" data-view="'+ev.id+'" title="Tap to view">'
       + '<input type="checkbox" class="note-check" data-evdone="'+ev.id+'" '+(ev.done?'checked':'')+'>'
       + '<div class="note-main"><span class="note-title">'+esc(ev.title||'Untitled')+'</span>'+(meta?'<span class="note-meta">'+meta+'</span>':'')+'</div>'
       + '</div>';
@@ -1925,7 +1924,10 @@ function openEvView(id){
   const t=$('#vvType');t.textContent=(ev.when==='date'||ev.when==='range')?'DATE':(ev.type==='task'?'TASK':'EVENT');t.className='ev-type'+((ev.when==='date'||ev.when==='range')?' date':'');
   const when=(ev.when==='date'||ev.when==='range')?`${fmtDateShort(ev.date)}${ev.endDate&&ev.endDate!==ev.date?' - '+fmtDateShort(ev.endDate):''}`:(ev.when==='weekly'?'Every '+ev.day:'No date set');
   const hasStart = !!(ev.start && ev.start!=='00:00');
-  $('#vvWhen').textContent=when+(hasStart?` · ${fmt12(ev.start)}${ev.end?' - '+fmt12(ev.end):''}`:'');
+  document.getElementById('vvWhen').textContent = when + (hasStart ? (' • ' + fmt12(ev.start) + (ev.end ? ' - ' + fmt12(ev.end) : '')) : '');
+  const desc=(ev.desc||'').trim();
+  const vvDesc=document.getElementById('vvDesc');
+  if(vvDesc){ vvDesc.textContent = desc || 'No description.'; vvDesc.style.display = desc ? '' : 'none'; }
   renderCkLive();
   if(!$('#ovDayList').hidden)$('#ovDayList').hidden=true;
   $('#ovEvView').hidden=false;
@@ -2239,15 +2241,21 @@ try{registerSW()}catch(e){}
   try{
     const {data,error}=await supabaseClient.rpc('schedy_session',{p_token:authToken});
     if(error){
+      if(isUnauthorized(error)){tokenWrite('');authLock();authError('Session expired. Please sign in again.');return}
       if(isNetworkError(error)&&hasLocalData()){authUnlock(nameRead()||'Offline',null,true);return}
-      tokenWrite('');authLock();return;
+      if(hasLocalData()){authUnlock(nameRead()||'Offline',null,true);toast('Could not verify session - opened saved schedule offline.');return}
+      authLock();authError('Could not verify your session. '+authMessage(error));return;
     }
-    if(!data){tokenWrite('');authLock();return}
+    if(!data){
+      if(hasLocalData()){authUnlock(nameRead()||'Offline',null,true);toast('Session not found - opened saved schedule offline.');return}
+      tokenWrite('');authLock();authError('Session expired. Please sign in again.');return
+    }
     const account={id:data.id,username:data.username,displayName:data.displayName||data.username};
     authUnlock(account.displayName,account);
   }catch(e){
     if((isNetworkError(e)||navigator.onLine===false)&&hasLocalData()){authUnlock(nameRead()||'Offline',null,true);return}
-    tokenWrite('');authLock()
+    if(hasLocalData()){authUnlock(nameRead()||'Offline',null,true);toast('Sign-in check failed - opened saved schedule offline.');return}
+    tokenWrite('');authLock();authError('Sign-in check failed. '+(e&&e.message?e.message:'Check your connection and Supabase setup.'))
   }
 })();
 
